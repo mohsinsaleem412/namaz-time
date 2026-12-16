@@ -164,8 +164,8 @@ function homeHTML(t){
   const heroDate = next ? next.d : (tomorrowFajr ? timeToday(tomorrowFajr, 1) : null);
   h += '<div class="glass hero">'
     + '<div style="position:absolute;top:-70px;left:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),transparent 68%)"></div>'
-    + '<div style="font-size:15px;color:' + t.a + ';line-height:2.2">اگلی نماز</div>'
-    + '<div style="font-size:33px;font-weight:700;line-height:2">' + esc(heroName) + '</div>'
+    + '<div style="font-size:15px;color:' + t.a + ';line-height:1.85">اگلی نماز</div>'
+    + '<div style="font-size:33px;font-weight:700;line-height:1.75">' + esc(heroName) + '</div>'
     + '<div class="num" dir="ltr" style="text-align:right;font-size:58px;font-weight:800;line-height:1.05">' + esc(heroTime) + '</div>'
     + (heroDate ? '<div class="glass pill" id="countdown">' + countdownText(heroDate) + '</div>' : '')
     + '<div class="muted" style="margin-top:8px">' + esc(day.readable) + ' · ' + esc(day.timezone) + '</div></div>';
@@ -208,11 +208,11 @@ function aboutHTML(t){
   return '<div class="h1">تعارف</div>'
   + '<div class="glass hero" style="text-align:center">'
   + '<img src="./icons/icon-192.png" alt="" width="84" height="84" style="border-radius:26px">'
-  + '<div style="font-size:25px;font-weight:700;line-height:2.2">اوقاتِ نماز</div>'
-  + '<div style="font-size:16px;line-height:2.5;color:rgba(255,255,255,.94)">یہ ایپ موبائل کی اصل لوکیشن لے کر سورج کی پوزیشن کے حساب سے اسی جگہ کے نماز کے اوقات بتاتی ہے۔ اوقات مفت AlAdhan سروس سے آتے ہیں۔ اس میں کراچی میتھڈ، شافعی اور حنفی دونوں اوقات، ہجری تاریخ، اگلی نماز کا کاؤنٹ ڈاؤن اور خوبصورت گلاس تھیمز شامل ہیں۔ یہ اذان کے آغاز کے اوقات ہیں، ہر مسجد کی جماعت کا وقت اس کا اپنا ہوتا ہے۔</div></div>'
+  + '<div style="font-size:25px;font-weight:700;line-height:1.85">اوقاتِ نماز</div>'
+  + '<div style="font-size:16px;line-height:2;color:rgba(255,255,255,.94)">یہ ایپ موبائل کی اصل لوکیشن لے کر سورج کی پوزیشن کے حساب سے اسی جگہ کے نماز کے اوقات بتاتی ہے۔ اوقات مفت AlAdhan سروس سے آتے ہیں۔ اس میں کراچی میتھڈ، شافعی اور حنفی دونوں اوقات، ہجری تاریخ، اگلی نماز کا کاؤنٹ ڈاؤن اور خوبصورت گلاس تھیمز شامل ہیں۔ یہ اذان کے آغاز کے اوقات ہیں، ہر مسجد کی جماعت کا وقت اس کا اپنا ہوتا ہے۔</div></div>'
   + '<div class="glass card" style="text-align:center;padding:18px 20px 22px">'
   + '<div class="num" dir="ltr" style="font-size:15px;font-weight:700">Designed by Hafiz Mohsin Salfi</div>'
-  + '<div style="font-size:21px;font-weight:700;line-height:2.3">حافظ محسن سلفی</div>'
+  + '<div style="font-size:21px;font-weight:700;line-height:1.9">حافظ محسن سلفی</div>'
   + '<div class="muted">رابطہ</div>'
   + '<a class="num" dir="ltr" href="mailto:mohsinsaleem412@gmail.com" style="font-size:14px;font-weight:600;color:' + t.a + '">mohsinsaleem412@gmail.com</a></div>';
 }
