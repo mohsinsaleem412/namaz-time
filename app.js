@@ -209,7 +209,7 @@ function settingsHTML(){
     +METHODS.map(m=>'<button class="radio '+(prefs.method===m.v?'on':'')+'" data-method="'+m.v+'" title="'+esc(m.n)+'"><span>'+esc(m.s)+'</span><i></i></button>').join('')
     +'<div class="note">پاکستان کے لیے کراچی والا طریقہ درست ہے۔</div></div>';
   h+='<div class="wcard"><div class="cardhead"><h2>تھیمز</h2><span class="small">پوری ایپ پر لاگو ہوتی ہے</span></div>'
-    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:'+x.grad+'"><span class="thname">'+x.name+'</span>'
+    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:linear-gradient(165deg,'+x.mid+'3d,'+x.primary+'7a 58%,'+x.deep+'b8),url(./images/mosque-header.webp) 74% 82%/185% auto no-repeat"><span class="thname">'+x.name+'</span>'
       +(prefs.theme===i?'<span class="thactive">فعال</span>':'')+'</button>').join('')+'</div></div>';
   h+='<div class="wcard">';
   if(installed) h+='<div class="installhead">یہ ایپ پہلے سے انسٹال ہے</div>';

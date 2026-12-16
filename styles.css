@@ -16,14 +16,15 @@ a{color:var(--primary)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* ---- ہوم: گہرا سبز و سنہری ---- */
-.home{min-height:calc(100dvh - 106px);padding:calc(18px + env(safe-area-inset-top)) 16px 18px;color:#fff;background:radial-gradient(420px 280px at 85% -5%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 62%),radial-gradient(380px 320px at -10% 38%,color-mix(in srgb,var(--mid) 80%,transparent),transparent 65%),linear-gradient(165deg,var(--mid),var(--primary) 42%,var(--deep))}
+.home{position:relative;isolation:isolate;min-height:calc(100dvh - 106px);padding:calc(18px + env(safe-area-inset-top)) 16px 18px;color:#fff;background:radial-gradient(420px 280px at 85% -5%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 62%),radial-gradient(380px 320px at -10% 38%,color-mix(in srgb,var(--mid) 80%,transparent),transparent 65%),linear-gradient(165deg,var(--mid),var(--primary) 42%,var(--deep))}
+.home::before{content:"";position:absolute;z-index:-1;top:0;right:0;left:0;height:368px;background:linear-gradient(180deg,color-mix(in srgb,var(--deep) 52%,transparent) 0%,color-mix(in srgb,var(--primary) 20%,transparent) 42%,color-mix(in srgb,var(--primary) 12%,transparent) 72%,color-mix(in srgb,var(--deep) 55%,transparent) 100%),url('./images/mosque-header.webp') 74% 58%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 76%,transparent 100%);mask-image:linear-gradient(180deg,#000 76%,transparent 100%)}
 .toprow,.titlerow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.dpill{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);border-radius:999px;padding:1px 15px 7px;font-size:14px;line-height:1.85;color:rgba(255,255,255,.92)}
+.dpill{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.28);background:rgba(2,18,14,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:1px 15px 7px;font-size:14px;line-height:1.85;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.55)}
 .dpill svg{color:var(--accent)}
-.titlerow{margin-top:10px}
-.titlerow h1{margin:0;font-size:38px;line-height:1.8;color:var(--accent);font-weight:700}
+.titlerow{margin-top:10px;margin-bottom:126px}
+.titlerow h1{margin:0;font-size:38px;line-height:1.8;color:var(--accent);font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.6)}
 .fresh i{width:9px;height:9px;border-radius:50%;background:#57d98a;display:inline-block}
-.hero{margin-top:12px;border:1.5px solid color-mix(in srgb,var(--accent) 65%,transparent);border-radius:30px;padding:20px 20px 16px;text-align:center;background:radial-gradient(300px 200px at 15% 0%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 65%),linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.03));box-shadow:0 22px 48px rgba(0,0,0,.32)}
+.hero{margin-top:12px;border:1.5px solid color-mix(in srgb,var(--accent) 65%,transparent);border-radius:30px;padding:20px 20px 16px;text-align:center;background:radial-gradient(300px 200px at 15% 0%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 65%),linear-gradient(155deg,color-mix(in srgb,var(--deep) 62%,transparent),color-mix(in srgb,var(--deep) 44%,transparent));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 22px 48px rgba(0,0,0,.32)}
 .herobadge{display:inline-block;border:1px solid color-mix(in srgb,var(--accent) 70%,transparent);background:rgba(0,0,0,.28);color:var(--accent);border-radius:999px;padding:0 18px 6px;font-size:14px;line-height:1.85}
 .heroname{font-size:32px;font-weight:700;line-height:1.85;margin-top:4px}
 .herotime{font-size:46px;font-weight:800;line-height:1.2;color:var(--accent);letter-spacing:.5px}
@@ -46,7 +47,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .hbtn{flex:1;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;padding:3px 10px 9px;font-size:15px;line-height:1.9}
 .hbtn.gold{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));color:#241a05;font-weight:700;border-color:transparent;box-shadow:0 12px 26px rgba(0,0,0,.3)}
 .hbtn.wide,.pillbtn.wide{width:100%;margin-top:10px}
-.dcard{margin-top:14px;border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:14px 18px 18px;background:rgba(255,255,255,.05)}
+.dcard{margin-top:14px;border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:14px 18px 18px;background:color-mix(in srgb,var(--deep) 55%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .dcard h2{margin:0;font-size:19px;line-height:1.9}
 .dnote{font-size:14.5px;line-height:1.95;color:rgba(255,255,255,.85)}
 
@@ -74,8 +75,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .themegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .th{height:96px;border-radius:20px;border:2px solid transparent;position:relative;overflow:hidden;color:#fff;padding:0;box-shadow:inset 0 -34px 34px rgba(0,0,0,.35)}
 .th.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),inset 0 -34px 34px rgba(0,0,0,.35)}
-.thname{position:absolute;right:14px;bottom:5px;font-size:14px;line-height:1.85;text-shadow:0 1px 6px rgba(0,0,0,.7)}
-.thactive{position:absolute;left:14px;bottom:5px;font-size:12px;line-height:1.85;color:var(--accent);font-weight:700}
+.thname{position:absolute;right:14px;bottom:5px;font-size:14px;line-height:1.85;font-weight:700;text-shadow:0 1px 7px rgba(0,0,0,.9),0 1px 3px rgba(0,0,0,.8)}
+.thactive{position:absolute;left:14px;bottom:5px;font-size:12px;line-height:1.85;color:var(--accent);font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 
 /* تسبیح */
 .dhikrgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
