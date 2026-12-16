@@ -1,0 +1,21 @@
+{
+  "name": "اوقاتِ نماز — Namaz Time",
+  "short_name": "اوقاتِ نماز",
+  "description": "اصل لوکیشن کے حساب سے نماز کے اوقات، شافعی اور حنفی، اردو نستعلیق میں۔",
+  "lang": "ur",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0f2a",
+  "theme_color": "#064237",
+  "categories": ["lifestyle", "utilities"],
+  "icons": [
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
