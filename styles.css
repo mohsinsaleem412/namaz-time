@@ -33,3 +33,38 @@ select{width:100%;margin-top:8px;border:1px solid rgba(255,255,255,.4);border-ra
 .note{font-size:15px;line-height:1.9;color:rgba(255,255,255,.86)}
 a{color:inherit}
 button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.feathead{font-size:17px;font-weight:700;line-height:1.9;padding:0 6px;margin-top:18px}
+.featgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.feat{border-radius:26px;padding:14px 14px 12px;color:#fff;font-family:inherit;text-align:right;cursor:pointer;display:flex;flex-direction:column;gap:1px}
+.feat:active{transform:scale(.98)}
+.featic{display:block;line-height:0;margin-bottom:5px}
+.featn{font-size:18px;font-weight:700;line-height:1.85}
+.feats{font-size:13px;color:rgba(255,255,255,.78);line-height:1.8}
+.back{border-radius:999px;padding:2px 20px 8px;color:#fff;font-family:inherit;font-size:15px;line-height:1.85;cursor:pointer;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2px 16px 8px;background:rgba(255,255,255,.1);color:#fff;font-family:inherit;font-size:15px;line-height:1.85;cursor:pointer}
+.chip.on{background:linear-gradient(180deg,#fff,rgba(255,255,255,.82));color:#17202b;font-weight:700}
+.tapring{--p:0;width:196px;height:196px;border-radius:50%;border:0;margin:14px auto 10px;display:block;cursor:pointer;padding:9px;background:conic-gradient(rgba(255,255,255,.96) calc(var(--p)*1%),rgba(255,255,255,.16) 0);box-shadow:0 18px 40px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tapring:active{transform:scale(.975)}
+.tapin{width:100%;height:100%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(150deg,rgba(20,34,52,.92),rgba(8,16,34,.94));border:1px solid rgba(255,255,255,.35);color:#fff}
+#tas-count{font-size:58px;font-weight:800;line-height:1.1}
+input[type=number]{flex:1;min-width:0;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 18px;background:rgba(10,20,35,.55);color:#fff;font-size:16px}
+input[type=number]::placeholder{color:rgba(255,255,255,.65);font-family:'MohsinUrdu',serif}
+.bar{height:10px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;margin:10px 6px 2px}
+.bar span{display:block;height:100%;border-radius:999px;transition:width .35s}
+.trackrow{width:100%;color:#fff;font-family:inherit;cursor:pointer;text-align:right}
+.check{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:2px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#17202b}
+.check.on{background:linear-gradient(180deg,#fff,rgba(255,255,255,.82));border-color:#fff}
+.weekrow{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;border:0;border-radius:18px;padding:3px 12px 9px;margin-top:5px;background:transparent;color:#fff;font-family:inherit;font-size:15px;line-height:1.85;cursor:pointer}
+.weekrow.on{background:rgba(255,255,255,.18)}
+.dots{display:flex;gap:5px}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}
+.dots i.on{background:#fff}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.calhead span{text-align:center;font-size:11px;line-height:1.8;color:rgba(255,255,255,.78);overflow:hidden}
+.calcell{border-radius:15px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);min-height:56px;padding:5px 2px 3px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.calcell.today{background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(255,255,255,.78));color:#17202b;box-shadow:0 10px 22px rgba(0,0,0,.26)}
+.calbig{font-size:18px;font-weight:800;line-height:1.25}
+.calsmall{font-size:11px;line-height:1.3;opacity:.72}
+.calmon{font-size:10px;line-height:1.7;font-weight:700;white-space:nowrap}
+.makruhnow{border-color:rgba(255,255,255,.85);box-shadow:0 0 0 2px rgba(255,255,255,.45),0 18px 44px rgba(0,0,0,.26)}
