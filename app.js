@@ -20,12 +20,13 @@ const THEMES = [
   w1:'#1b0d38', w2:'#4c1d95', w3:'#7c3aed', w4:'#c084fc', horizon:'243,232,255', tint:'27,13,56', glow:'#ffe9a8'}
 ];
 const METHODS = [
- {v:1, n:'کراچی (پاکستان) — فجر/عشاء 18°', s:'کراچی (پاکستان)'},
- {v:3, n:'مسلم ورلڈ لیگ — 18°/17°', s:'مسلم ورلڈ لیگ'},
- {v:2, n:'ISNA شمالی امریکا — 15°/15°', s:'ISNA شمالی امریکا'},
- {v:4, n:'ام القریٰ مکہ — 18.5°، عشاء مغرب کے 90 منٹ بعد', s:'ام القریٰ مکہ'},
- {v:5, n:'مصری — 19.5°/17.5°', s:'مصری'}
+ {v:1, n:'کراچی (پاکستان) — فجر/عشاء 18°', s:'کراچی', sub:'پاکستان · 18°'},
+ {v:3, n:'مسلم ورلڈ لیگ — 18°/17°', s:'مسلم ورلڈ لیگ', sub:'18° / 17°'},
+ {v:2, n:'ISNA شمالی امریکا — 15°/15°', s:'ISNA', sub:'شمالی امریکا · 15°'},
+ {v:4, n:'ام القریٰ مکہ — 18.5°، عشاء مغرب کے 90 منٹ بعد', s:'ام القریٰ', sub:'مکہ · 18.5°'},
+ {v:5, n:'مصری — 19.5°/17.5°', s:'مصری', sub:'19.5° / 17.5°'}
 ];
+const METHOD_ICON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/><path d="m17.5 3.5.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6Z"/></svg>';
 const NAMES = {Fajr:'فجر', Sunrise:'طلوعِ آفتاب', Dhuhr:'ظہر', Asr:'عصر', Maghrib:'مغرب', Isha:'عشاء'};
 const FALLBACK = {lat:30.34, lon:73.39, label:'پاکپتن', source:'fallback'};
 const MORE_TAB = 'مزید';  // نئے سیکشن کا نام — محسن کے چننے پر صرف یہی بدلیں
@@ -247,16 +248,20 @@ function homeHTML(t){
 
 function settingsHTML(){
   const installed=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
-  let h='<div class="wcard"><div class="cardhead"><h2>مکتبِ فکر</h2><span class="small">فرق عصر میں آتا ہے</span></div>'
+  let h='<div class="wcard setcard"><div class="cardhead"><h2>مکتبِ فکر</h2><span class="small">فرق عصر میں آتا ہے</span></div>'
     +'<div class="twobtns"><button id="hanafi" class="pillbtn '+(prefs.school?'on':'')+'">حنفی</button>'
     +'<button id="shafi" class="pillbtn '+(prefs.school?'':'on')+'">شافعی</button></div>'
     +'<div class="note">حنفی عصر بعد میں ہوتی ہے۔</div></div>';
-  h+='<div class="wcard"><div class="cardhead"><h2>حساب کا طریقہ</h2></div>'
-    +METHODS.map(m=>'<button class="radio '+(prefs.method===m.v?'on':'')+'" data-method="'+m.v+'" title="'+esc(m.n)+'"><span>'+esc(m.s)+'</span><i></i></button>').join('')
+  h+='<div class="wcard setcard"><div class="cardhead"><h2>حساب کا طریقہ</h2><span class="small">فجر و عشاء کا زاویہ</span></div>'
+    +'<div class="methodgrid">'+METHODS.map(m=>'<button class="mcard '+(prefs.method===m.v?'on':'')+'" data-method="'+m.v+'" title="'+esc(m.n)+'" aria-pressed="'+(prefs.method===m.v)+'">'
+      +'<span class="micon" aria-hidden="true">'+METHOD_ICON+'</span>'
+      +'<span class="mname">'+esc(m.s)+'</span>'
+      +'<span class="msub num">'+esc(m.sub)+'</span>'
+      +(prefs.method===m.v?'<span class="mcheck" aria-hidden="true">✓</span>':'')+'</button>').join('')+'</div>'
     +'<div class="note">پاکستان کے لیے کراچی والا طریقہ درست ہے۔</div></div>';
-  h+='<div class="wcard"><div class="cardhead"><h2>تھیمز</h2><span class="small">پوری ایپ پر لاگو ہوتی ہے</span></div>'
-    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:linear-gradient(165deg,'+x.mid+'3d,'+x.primary+'7a 58%,'+x.deep+'b8),url(./images/wallpaper-'+x.wall+'.webp?v=20) center 72%/cover no-repeat"><span class="thname">'+x.name+'</span>'
-      +(prefs.theme===i?'<span class="thactive">فعال</span>':'')+'</button>').join('')+'</div></div>';
+  h+='<div class="wcard setcard"><div class="cardhead"><h2>تھیمز</h2><span class="small">پوری ایپ پر لاگو ہوتی ہے</span></div>'
+    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:linear-gradient(165deg,'+x.mid+'3d,'+x.primary+'7a 58%,'+x.deep+'b8),url(./images/wallpaper-'+x.wall+'.webp?v=21) center 72%/cover no-repeat"><span class="thname">'+x.name+'</span>'
+      +(prefs.theme===i?'<span class="thactive">✓ فعال</span>':'')+'</button>').join('')+'</div></div>';
   h+='<div class="wcard">';
   if(installed) h+='<div class="installhead">یہ ایپ پہلے سے انسٹال ہے</div>';
   else if(installPrompt) h+='<button class="bigbtn" id="install">موبائل پر انسٹال کریں</button><div class="note">ایک دبانے سے یہ ہوم اسکرین پر ایپ کی طرح آ جائے گی۔</div>';
@@ -835,7 +840,7 @@ function render(){
   const appEl = document.getElementById('app');
   ['primary','deep','mid','accent','soft','light','w1','w2','w3','w4','horizon','tint','glow']
     .forEach(k => { appEl.style.setProperty('--'+k, t[k]); document.documentElement.style.setProperty('--'+k, t[k]); });
-  document.documentElement.style.setProperty('--wall', "url('./images/wallpaper-" + t.wall + ".webp?v=20')");
+  document.documentElement.style.setProperty('--wall', "url('./images/wallpaper-" + t.wall + ".webp?v=21')");
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', t.deep);
   appEl.classList.toggle('dark', onboardSlide !== null || (tab === 0 && !feature));
