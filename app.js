@@ -281,6 +281,7 @@ const FEATURES = [
 ];
 
 function moreHTML(){
+  loadAzkarFont();
   const h='<div class="moregrid">'
     +FEATURES.map(f=>'<button class="morecard" data-feature="'+f.id+'">'
       +'<span class="moreic">'+f.svg+'</span>'
@@ -682,6 +683,17 @@ const AZKAR = [
  {m:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلّٰهِ رَبِّ الْعَالَمِينَ، اللّٰهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ، فَتْحَهُ وَنَصْرَهُ وَنُورَهُ وَبَرَكَتَهُ وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ',e:'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلّٰهِ رَبِّ الْعَالَمِينَ، اللّٰهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ، فَتْحَهَا وَنَصْرَهَا وَنُورَهَا وَبَرَكَتَهَا وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا',count:'1 مرتبہ',ref:'سنن ابی داؤد: 5084'},
  {m:'اللّٰهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللّٰهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ',e:'اللّٰهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللّٰهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ',count:'4 مرتبہ',ref:'سنن ابی داؤد: 5069'}
 ];
+
+let azkarFontPromise = null;
+function loadAzkarFont(){
+  if (!document.fonts || !document.fonts.load) return Promise.resolve();
+  if (!azkarFontPromise) {
+    azkarFontPromise = document.fonts.load('30px AzkarArabic', 'أَسْتَغْفِرُ اللّٰهَ')
+      .then(() => document.fonts.ready)
+      .catch(() => {});
+  }
+  return azkarFontPromise;
+}
 function azkarHTML(){
  if(!azkarPeriod){
   const h='<div class="azkar-toprow"><span class="herobadge azkar-badge">مسنون اذکار</span></div><p class="small center">آپ کس وقت کے اذکار پڑھنا چاہتے ہیں؟</p><div class="azkar-periods"><button class="azkar-period morning" data-azkar-period="morning"><span>☀</span><b>صبح کے اذکار</b></button><button class="azkar-period evening" data-azkar-period="evening"><span>☾</span><b>شام کے اذکار</b></button></div>';
@@ -703,9 +715,9 @@ function featureHTML(t){
 }
 function bindFeature(){
   document.querySelectorAll('[data-feature]').forEach(b => b.onclick = () => {
-    tab = 1; feature = b.dataset.feature; azkarPeriod = null; render(); window.scrollTo(0,0);
+    tab = 1; feature = b.dataset.feature; azkarPeriod = null; if (feature === 'azkar') loadAzkarFont(); render(); window.scrollTo(0,0);
   });
-  document.querySelectorAll('[data-azkar-period]').forEach(b => b.onclick = () => { azkarPeriod = b.dataset.azkarPeriod; render(); window.scrollTo(0,0); });
+  document.querySelectorAll('[data-azkar-period]').forEach(b => b.onclick = () => { azkarPeriod = b.dataset.azkarPeriod; loadAzkarFont().then(() => { if (feature === 'azkar' && azkarPeriod) render(); }); render(); window.scrollTo(0,0); });
   const azkarChange = document.getElementById('azkar-change');
   if (azkarChange) azkarChange.onclick = () => { azkarPeriod = null; render(); window.scrollTo(0,0); };
   document.querySelectorAll('[data-azkar-change]').forEach(b => b.onclick = () => { azkarPeriod = null; render(); window.scrollTo(0,0); });
@@ -811,7 +823,11 @@ window.addEventListener('appinstalled', () => { installPrompt = null; render(); 
 setInterval(() => { if (tab === 0 && !feature && onboardSlide === null && day) render(); }, 30000);
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .then(reg => reg.update())
+      .catch(() => {});
+  });
 }
 
 /* First run: use remembered location if there is one, otherwise ask on screen

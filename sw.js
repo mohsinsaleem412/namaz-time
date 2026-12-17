@@ -1,13 +1,19 @@
 /* اوقاتِ نماز service worker: caches the app shell so it opens offline.
    Prayer times themselves are cached by app.js in localStorage with their
-   date and place, and are labelled as last-saved when shown offline. */
-const CACHE = 'namaz-time-v12';
+   date and place, and are labelled as last-saved when shown offline.
+   v13: code, styles and fonts are network-first so an update (e.g. a new
+   font) reaches phones immediately instead of a stale cached copy being
+   served forever; images/icons stay cache-first. Query strings (?v=13)
+   are ignored when matching the cache so offline still works. */
+const CACHE = 'namaz-time-v13';
 const SHELL = [
-  './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
+  './', './index.html', './styles.css?v=13', './app.js?v=13', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-192.png', './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
-  './fonts/pdms-kalam.woff2', './fonts/pdms-saleem-quranfont.woff2',
+  './fonts/pdms-kalam.woff2',
+  './fonts/pdms-saleem-quranfont.woff2?v=13',
+  './fonts/pdms-saleem-quranfont.ttf?v=13',
   './images/mosque-header.webp'
 ];
 self.addEventListener('install', event => {
@@ -24,11 +30,22 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   if (url.origin !== self.location.origin) return; // AlAdhan: always network, never stale here
   if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request).catch(() => caches.match('./index.html')));
+    event.respondWith(fetch(event.request).catch(() => caches.match('./index.html', { ignoreSearch: true })));
+    return;
+  }
+  const networkFirst = /\.(?:css|js|woff2|ttf|html|webmanifest)$/.test(url.pathname);
+  if (networkFirst) {
+    event.respondWith(
+      fetch(event.request).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(event.request, copy));
+        return res;
+      }).catch(() => caches.match(event.request, { ignoreSearch: true }))
+    );
     return;
   }
   event.respondWith(
-    caches.match(event.request).then(hit => hit || fetch(event.request).then(res => {
+    caches.match(event.request, { ignoreSearch: true }).then(hit => hit || fetch(event.request).then(res => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(event.request, copy));
       return res;
