@@ -3,20 +3,20 @@
    date and place, and are labelled as last-saved when shown offline.
    v16: code, styles and fonts are network-first so an update (e.g. a new
    font) reaches phones immediately instead of a stale cached copy being
-   served forever; images/icons stay cache-first. Query strings (?v=23)
+   served forever; images/icons stay cache-first. Query strings (?v=24)
    are ignored when matching the cache so offline still works. */
-const CACHE = 'namaz-time-v23';
+const CACHE = 'namaz-time-v24';
 const SHELL = [
-  './', './index.html', './styles.css?v=23', './app.js?v=23', './manifest.webmanifest',
+  './', './index.html', './styles.css?v=24', './app.js?v=24', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-192.png', './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './fonts/pdms-kalam.woff2',
-  './fonts/pdms-saleem-quranfont.woff2?v=23',
-  './fonts/pdms-saleem-quranfont.ttf?v=23',
+  './fonts/pdms-saleem-quranfont.woff2?v=24',
+  './fonts/pdms-saleem-quranfont.ttf?v=24',
   './images/mosque-header.webp',
-  './images/wallpaper-emerald.webp?v=23', './images/wallpaper-sunset.webp?v=23',
-  './images/wallpaper-blue.webp?v=23', './images/wallpaper-purple.webp?v=23'
+  './images/wallpaper-emerald.webp?v=24', './images/wallpaper-sunset.webp?v=24',
+  './images/wallpaper-blue.webp?v=24', './images/wallpaper-purple.webp?v=24'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

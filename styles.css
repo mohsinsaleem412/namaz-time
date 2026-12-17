@@ -226,7 +226,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .aboutcard .pillbtn.wide{margin-top:14px}
 
 /* صبح و شام کے اذکار — عربی کے لیے الگ کتابی نسخ فونٹ */
-@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=23') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=23') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=24') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=24') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 .azkar-periods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
 .azkar-period{min-height:132px;border:1px solid color-mix(in srgb,var(--primary) 16%,#fff);border-radius:24px;background:linear-gradient(145deg,#fff,var(--soft));color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;box-shadow:0 10px 24px rgba(20,45,30,.08);font-size:17px}
 .azkar-period span{font-size:34px;line-height:1.2;color:var(--mid)}
@@ -541,3 +541,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--glow)}
 @media(max-width:360px){
   .mname{font-size:13px}.msub{font-size:10px}.th{height:78px}.thname{font-size:11.5px}
 }
+
+/* ===== v24: علاقے کے مستند طریقے کا بیج ===== */
+.methodgrid .mcard{justify-content:center}
+.mbadge{margin-top:3px;max-width:100%;font-size:10px;font-weight:800;line-height:1.75;
+  text-align:center;color:var(--primary);background:var(--glow);
+  border:1px solid rgba(255,255,255,.85);border-radius:999px;padding:0 7px 3px;
+  box-shadow:0 2px 9px rgba(var(--tint),.35)}
+.mcard.rec{border-color:color-mix(in srgb,var(--glow) 80%,transparent)}
+.setcard .methodnote{font-size:13px;line-height:2}
+.setcard .methodnote b{color:var(--glow)}
+@media(max-width:360px){.mbadge{font-size:9.5px;padding:0 5px 3px}}

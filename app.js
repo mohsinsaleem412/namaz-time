@@ -28,6 +28,19 @@ const METHODS = [
  {v:13, n:'ترکی (دیانت) — فجر/عشاء 18°/17°', s:'ترکی (دیانت)', sub:'18° / 17°'}
 ];
 const METHOD_ICON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/><path d="m17.5 3.5.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6Z"/></svg>';
+/* علاقے کا مستند طریقہ: موبائل کے ٹائم زون سے صرف رہنمائی/بیج کے لیے۔
+   صارف کا اپنا منتخب طریقہ اس سے کبھی خود نہیں بدلتا۔ */
+function recommendedMethod(){
+  let tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){}
+  if (tz === 'Asia/Karachi') return 1;                       // پاکستان: کراچی
+  if (tz === 'Asia/Riyadh') return 4;                        // سعودی عرب: ام القریٰ
+  if (tz === 'Europe/Istanbul' || tz === 'Asia/Istanbul') return 13; // ترکی: دیانت
+  if (tz === 'Africa/Cairo') return 5;                       // مصر: مصری
+  if (/^(US|Canada|Mexico)\//.test(tz) ||
+      /^America\/(New_York|Detroit|Chicago|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Yakutat|Nome|Adak|Atka|Metlakatla|Toronto|Montreal|Vancouver|Winnipeg|Edmonton|Halifax|St_Johns|Regina|Swift_Current|Yellowknife|Whitehorse|Dawson|Inuvik|Iqaluit|Rankin_Inlet|Resolute|Cambridge_Bay|Atikokan|Blanc-Sablon|Moncton|Glace_Bay|Goose_Bay|Mexico_City|Tijuana|Monterrey|Mazatlan|Chihuahua|Ciudad_Juarez|Hermosillo|Cancun|Merida|Indiana|Kentucky|North_Dakota|Puerto_Rico|Santo_Domingo|Havana|Port-au-Prince|Nassau|Jamaica|Panama|Costa_Rica|Guatemala|Tegucigalpa|Managua|El_Salvador|Belize)/.test(tz)) return 2; // شمالی امریکا: ISNA
+  return 3;                                                  // باقی دنیا: مسلم ورلڈ لیگ
+}
 const NAMES = {Fajr:'فجر', Sunrise:'طلوعِ آفتاب', Dhuhr:'ظہر', Asr:'عصر', Maghrib:'مغرب', Isha:'عشاء'};
 const FALLBACK = {lat:30.34, lon:73.39, label:'پاکپتن', source:'fallback'};
 const MORE_TAB = 'مزید';  // نئے سیکشن کا نام — محسن کے چننے پر صرف یہی بدلیں
@@ -253,15 +266,19 @@ function settingsHTML(){
     +'<div class="twobtns"><button id="hanafi" class="pillbtn '+(prefs.school?'on':'')+'">حنفی</button>'
     +'<button id="shafi" class="pillbtn '+(prefs.school?'':'on')+'">شافعی</button></div>'
     +'<div class="note">حنفی عصر بعد میں ہوتی ہے۔</div></div>';
+  const recMethod = recommendedMethod();
+  const recName = (METHODS.find(m=>m.v===recMethod) || METHODS[0]).s;
   h+='<div class="wcard setcard"><div class="cardhead"><h2>حساب کا طریقہ</h2><span class="small">فجر و عشاء کا زاویہ</span></div>'
-    +'<div class="methodgrid">'+METHODS.map(m=>'<button class="mcard '+(prefs.method===m.v?'on':'')+'" data-method="'+m.v+'" title="'+esc(m.n)+'" aria-pressed="'+(prefs.method===m.v)+'">'
+    +'<div class="methodgrid">'+METHODS.map(m=>'<button class="mcard '+(prefs.method===m.v?'on':'')+(m.v===recMethod?' rec':'')+'" data-method="'+m.v+'" title="'+esc(m.n)+(m.v===recMethod?' — آپ کے علاقے کے لیے مستند':'')+'" aria-pressed="'+(prefs.method===m.v)+'">'
       +'<span class="micon" aria-hidden="true">'+METHOD_ICON+'</span>'
       +'<span class="mname">'+esc(m.s)+'</span>'
       +'<span class="msub num">'+esc(m.sub)+'</span>'
+      +(m.v===recMethod?'<span class="mbadge">★ آپ کے علاقے کے لیے مستند</span>':'')
       +(prefs.method===m.v?'<span class="mcheck" aria-hidden="true">✓</span>':'')+'</button>').join('')+'</div>'
-    +'<div class="note">پاکستان کے لیے کراچی والا طریقہ درست ہے۔</div></div>';
+    +'<div class="note methodnote">آپ کے علاقے کے لیے مستند طریقہ: <b>'+esc(recName)+'</b> ★<br>'
+    +'اوقات آپ کی اصل جگہ (GPS) پر اسی طریقے کے سرکاری زاویوں سے حساب ہوتے ہیں؛ پاکستان میں کراچی والا مستند ہے۔ طریقہ بدلنے سے اوقات اسی طریقے کے زاویوں سے دوبارہ حساب ہوتے ہیں، اور آپ کا اپنا منتخب طریقہ خود نہیں بدلتا۔</div></div>';
   h+='<div class="wcard setcard"><div class="cardhead"><h2>تھیمز</h2><span class="small">پوری ایپ پر لاگو ہوتی ہے</span></div>'
-    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:linear-gradient(165deg,'+x.mid+'3d,'+x.primary+'7a 58%,'+x.deep+'b8),url(./images/wallpaper-'+x.wall+'.webp?v=23) center 72%/cover no-repeat"><span class="thname">'+x.name+'</span>'
+    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:linear-gradient(165deg,'+x.mid+'3d,'+x.primary+'7a 58%,'+x.deep+'b8),url(./images/wallpaper-'+x.wall+'.webp?v=24) center 72%/cover no-repeat"><span class="thname">'+x.name+'</span>'
       +(prefs.theme===i?'<span class="thactive">✓ فعال</span>':'')+'</button>').join('')+'</div></div>';
   h+='<div class="wcard">';
   if(installed) h+='<div class="installhead">یہ ایپ پہلے سے انسٹال ہے</div>';
@@ -841,7 +858,7 @@ function render(){
   const appEl = document.getElementById('app');
   ['primary','deep','mid','accent','soft','light','w1','w2','w3','w4','horizon','tint','glow']
     .forEach(k => { appEl.style.setProperty('--'+k, t[k]); document.documentElement.style.setProperty('--'+k, t[k]); });
-  document.documentElement.style.setProperty('--wall', "url('./images/wallpaper-" + t.wall + ".webp?v=23')");
+  document.documentElement.style.setProperty('--wall', "url('./images/wallpaper-" + t.wall + ".webp?v=24')");
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', t.deep);
   appEl.classList.toggle('dark', onboardSlide !== null || (tab === 0 && !feature));
