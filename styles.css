@@ -174,9 +174,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .qw{left:24px;top:50%;transform:translateY(-50%)}
 .qmarkerwrap{position:absolute;inset:0;pointer-events:none}
 .qline{position:absolute;top:16px;left:50%;width:3px;height:calc(50% - 16px);margin-left:-1.5px;border-radius:3px;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 25%,transparent))}
-.qkaaba{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:36px;height:32px;border-radius:5px;background:#15181a;box-shadow:0 4px 10px rgba(0,0,0,.3);overflow:hidden}
-.qkaaba i{position:absolute;top:7px;right:0;left:0;height:7px;background:var(--accent)}
-.qkaaba.small{position:relative;top:auto;left:auto;transform:none;width:30px;height:27px;margin:auto}
+.qkaaba{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:48px;height:42px;line-height:0;filter:drop-shadow(0 0 7px rgba(246,212,124,.95)) drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.qkaaba svg{display:block;overflow:visible}
+.qkaaba.small{position:relative;top:auto;left:auto;transform:none;width:38px;height:33px;margin:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
 .qcenter{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid #e2e7da;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(30,45,38,.12)}
 .qturn{font-size:17px;font-weight:700;line-height:1.95;color:var(--primary);margin-top:10px;min-height:34px}
 .qstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
@@ -226,7 +226,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .aboutcard .pillbtn.wide{margin-top:14px}
 
 /* صبح و شام کے اذکار — عربی کے لیے الگ کتابی نسخ فونٹ */
-@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=21') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=21') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=22') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=22') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 .azkar-periods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
 .azkar-period{min-height:132px;border:1px solid color-mix(in srgb,var(--primary) 16%,#fff);border-radius:24px;background:linear-gradient(145deg,#fff,var(--soft));color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;box-shadow:0 10px 24px rgba(20,45,30,.08);font-size:17px}
 .azkar-period span{font-size:34px;line-height:1.2;color:var(--mid)}

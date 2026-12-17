@@ -260,7 +260,7 @@ function settingsHTML(){
       +(prefs.method===m.v?'<span class="mcheck" aria-hidden="true">✓</span>':'')+'</button>').join('')+'</div>'
     +'<div class="note">پاکستان کے لیے کراچی والا طریقہ درست ہے۔</div></div>';
   h+='<div class="wcard setcard"><div class="cardhead"><h2>تھیمز</h2><span class="small">پوری ایپ پر لاگو ہوتی ہے</span></div>'
-    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:linear-gradient(165deg,'+x.mid+'3d,'+x.primary+'7a 58%,'+x.deep+'b8),url(./images/wallpaper-'+x.wall+'.webp?v=21) center 72%/cover no-repeat"><span class="thname">'+x.name+'</span>'
+    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:linear-gradient(165deg,'+x.mid+'3d,'+x.primary+'7a 58%,'+x.deep+'b8),url(./images/wallpaper-'+x.wall+'.webp?v=22) center 72%/cover no-repeat"><span class="thname">'+x.name+'</span>'
       +(prefs.theme===i?'<span class="thactive">✓ فعال</span>':'')+'</button>').join('')+'</div></div>';
   h+='<div class="wcard">';
   if(installed) h+='<div class="installhead">یہ ایپ پہلے سے انسٹال ہے</div>';
@@ -588,8 +588,8 @@ function qiblaHTML(t){
     + '<span class="qcardinal qw num" dir="ltr">W</span>'
     + '<div class="qmarkerwrap" style="transform:rotate(' + calc.bearing.toFixed(1) + 'deg)">'
     + '<div class="qline"></div><div class="qkaaba" id="qibla-marker" title="کعبہ" style="transform:translateX(-50%) rotate('
-    + (-calc.bearing).toFixed(1) + 'deg)"><i></i></div></div>'
-    + '<div class="qcenter"><div class="qkaaba small" id="qibla-center" aria-hidden="true"><i></i></div></div>'
+    + (-calc.bearing).toFixed(1) + 'deg)"><svg viewBox="0 0 64 56" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d47c"/><stop offset=".5" stop-color="#d9a93b"/><stop offset="1" stop-color="#a97b1e"/></linearGradient></defs><polygon points="32,3 57,15.5 32,28 7,15.5" fill="#2b2f33"/><polygon points="7,15.5 32,28 32,53 7,40.5" fill="#101214"/><polygon points="32,28 57,15.5 57,40.5 32,53" fill="#1b1e21"/><polygon points="7,21.5 32,34 32,40 7,27.5" fill="url(#kg)"/><polygon points="32,34 57,21.5 57,27.5 32,40" fill="url(#kg)"/><polygon points="7,29.5 32,42 32,43.6 7,31.1" fill="#c99b34" opacity=".85"/><polygon points="32,42 57,29.5 57,31.1 32,43.6" fill="#c99b34" opacity=".85"/><g fill="#7a5a12"><circle cx="15" cy="26.4" r="1.5"/><circle cx="23" cy="30.4" r="1.5"/><circle cx="41" cy="30.4" r="1.5"/><circle cx="49" cy="26.4" r="1.5"/></g><polygon points="43.5,36.5 50.5,33 50.5,44.5 43.5,48" fill="url(#kg)" stroke="#6e5010" stroke-width="1"/><line x1="47" y1="34.7" x2="47" y2="46.2" stroke="#6e5010" stroke-width="1"/><polygon points="32,3 57,15.5 32,28 7,15.5" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg></div></div>'
+    + '<div class="qcenter"><div class="qkaaba small" id="qibla-center" aria-hidden="true"><svg viewBox="0 0 64 56" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d47c"/><stop offset=".5" stop-color="#d9a93b"/><stop offset="1" stop-color="#a97b1e"/></linearGradient></defs><polygon points="32,3 57,15.5 32,28 7,15.5" fill="#2b2f33"/><polygon points="7,15.5 32,28 32,53 7,40.5" fill="#101214"/><polygon points="32,28 57,15.5 57,40.5 32,53" fill="#1b1e21"/><polygon points="7,21.5 32,34 32,40 7,27.5" fill="url(#kg)"/><polygon points="32,34 57,21.5 57,27.5 32,40" fill="url(#kg)"/><polygon points="7,29.5 32,42 32,43.6 7,31.1" fill="#c99b34" opacity=".85"/><polygon points="32,42 57,29.5 57,31.1 32,43.6" fill="#c99b34" opacity=".85"/><g fill="#7a5a12"><circle cx="15" cy="26.4" r="1.5"/><circle cx="23" cy="30.4" r="1.5"/><circle cx="41" cy="30.4" r="1.5"/><circle cx="49" cy="26.4" r="1.5"/></g><polygon points="43.5,36.5 50.5,33 50.5,44.5 43.5,48" fill="url(#kg)" stroke="#6e5010" stroke-width="1"/><line x1="47" y1="34.7" x2="47" y2="46.2" stroke="#6e5010" stroke-width="1"/><polygon points="32,3 57,15.5 32,28 7,15.5" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg></div></div>'
     + '</div></div>'
     + '<div class="qturn" id="qibla-turn"></div>'
     + '<div class="qstats">'
@@ -840,7 +840,7 @@ function render(){
   const appEl = document.getElementById('app');
   ['primary','deep','mid','accent','soft','light','w1','w2','w3','w4','horizon','tint','glow']
     .forEach(k => { appEl.style.setProperty('--'+k, t[k]); document.documentElement.style.setProperty('--'+k, t[k]); });
-  document.documentElement.style.setProperty('--wall', "url('./images/wallpaper-" + t.wall + ".webp?v=21')");
+  document.documentElement.style.setProperty('--wall', "url('./images/wallpaper-" + t.wall + ".webp?v=22')");
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', t.deep);
   appEl.classList.toggle('dark', onboardSlide !== null || (tab === 0 && !feature));
