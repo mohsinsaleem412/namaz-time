@@ -694,13 +694,21 @@ function loadAzkarFont(){
   }
   return azkarFontPromise;
 }
+function azkarTextHTML(text){
+  // PDMS Saleem's ayah-end glyph (U+06DD) is oversized with broken advance
+  // width on phones, so it overlaps the next word. Wrap it in its own
+  // small inline-block box (see .ayah-end) so it sits in its own space.
+  return String(text)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/۝/g,'<span class="ayah-end" aria-hidden="true">۝</span>');
+}
 function azkarHTML(){
  if(!azkarPeriod){
   const h='<div class="azkar-toprow"><span class="herobadge azkar-badge">مسنون اذکار</span></div><p class="small center">آپ کس وقت کے اذکار پڑھنا چاہتے ہیں؟</p><div class="azkar-periods"><button class="azkar-period morning" data-azkar-period="morning"><span>☀</span><b>صبح کے اذکار</b></button><button class="azkar-period evening" data-azkar-period="evening"><span>☾</span><b>شام کے اذکار</b></button></div>';
   return featureShell('صبح و شام کے اذکار',h);
  }
  const morning=azkarPeriod==='morning', title=morning?'صبح کے اذکار':'شام کے اذکار';
- const h='<div class="azkar-toprow end"><button class="azkar-switch" data-azkar-change>وقت تبدیل کریں</button></div><div class="azkar-list">'+AZKAR.map((z,i)=>'<article class="azkar-card"><div class="azkar-meta"><b>ذکر نمبر '+(i+1)+'</b><span>'+z.count+'</span></div><div class="azkar-ar" lang="ar" dir="rtl">'+z[ morning?'m':'e']+'</div><div class="azkar-ref">'+z.ref+'</div></article>').join('')+'</div>';
+ const h='<div class="azkar-toprow end"><button class="azkar-switch" data-azkar-change>وقت تبدیل کریں</button></div><div class="azkar-list">'+AZKAR.map((z,i)=>'<article class="azkar-card"><div class="azkar-meta"><b>ذکر نمبر '+(i+1)+'</b><span>'+z.count+'</span></div><div class="azkar-ar" lang="ar" dir="rtl">'+azkarTextHTML(z[morning?'m':'e'])+'</div><div class="azkar-ref">'+z.ref+'</div></article>').join('')+'</div>';
  return featureShell(title,h);
 }
 
