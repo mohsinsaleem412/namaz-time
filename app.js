@@ -168,10 +168,19 @@ function nextPrayer(){
   return null;
 }
 function countdownText(d){
-  let m = Math.max(0, Math.round((d - new Date()) / 60000));
-  if (m >= 60) return 'باقی ' + Math.floor(m/60) + ' گھنٹے ' + (m % 60) + ' منٹ';
-  return 'باقی ' + m + ' منٹ';
+  let s = Math.max(0, Math.floor((d - new Date()) / 1000));
+  const h = Math.floor(s / 3600); s %= 3600;
+  return h + ':' + pad(Math.floor(s / 60)) + ':' + pad(s % 60);
 }
+const PRAYER_ICONS = {
+  Fajr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 17a7 7 0 0 1 14 0"/><path d="M12 5V2.5M4.8 8.2 3 6.4M19.2 8.2 21 6.4M3 20.5h18M7 17h10"/></svg>',
+  Sunrise:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18a6 6 0 0 1 12 0"/><path d="M12 8V3M8.8 5.2 12 2l3.2 3.2M3 21h18M6 18h12"/></svg>',
+  Dhuhr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg>',
+  Asr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="4"/><path d="M12 3.5v2.2M4.2 7.5l1.6 1.6M19.8 7.5l-1.6 1.6M3 20.5h18"/></svg>',
+  Maghrib:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18a6 6 0 0 1 12 0"/><path d="M12 3v5M8.8 5.8 12 9l3.2-3.2M3 21h18M6 18h12"/></svg>',
+  Isha:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.5A8.5 8.5 0 1 1 8.5 4a7 7 0 0 0 11.5 11.5Z"/><path d="M18.5 3v3M17 4.5h3"/></svg>'
+};
+const PRAYER_SHORT = {Fajr:'فجر', Sunrise:'طلوع', Dhuhr:'ظہر', Asr:'عصر', Maghrib:'مغرب', Isha:'عشاء'};
 
 function fmt12(hhmm){
   const p=String(hhmm).split(':'); const h=+p[0];
@@ -190,8 +199,7 @@ function shell(title, body, back, extra){
 }
 
 function homeHTML(t){
-  let h='<div class="home"><div class="toprow"><span class="dpill">'+PIN+esc(locationNow?locationNow.label:'لوکیشن')+'</span>'
-    +(day?'<span class="dpill">'+esc(day.hijri)+'</span>':'')+'</div>'
+  let h='<div class="home">'
     +'<div class="titlerow"><h1>اوقاتِ نماز</h1>'
     +(day?'<span class="dpill fresh"><i></i>'+(status==='offline-cache'?'محفوظ اوقات':'تازہ اوقات')+'</span>':'')+'</div>';
   if(status==='need-location'){
@@ -211,16 +219,26 @@ function homeHTML(t){
   const heroName=next?next.label:(tomorrowFajr?'فجر (کل)':'آج کی نمازیں مکمل');
   const heroTime=next?next.time:(tomorrowFajr||day.times.Isha);
   const heroDate=next?next.d:(tomorrowFajr?timeToday(tomorrowFajr,1):null);
-  h+='<div class="hero"><span class="herobadge">اگلی نماز</span>'
-    +'<div class="heroname">'+esc(heroName)+'</div>'
-    +'<div class="herotime num" dir="ltr">'+esc(fmt12(heroTime))+'</div>'
-    +(heroDate?'<div class="count" id="countdown">باقی وقت: '+countdownText(heroDate).replace(/^باقی /,'')+'</div>':'')
-    +'<div class="herofoot"><span>'+urduDate(dayDateObj())+' • <span class="num" dir="ltr">'+esc(day.timezone)+'</span></span>'
-    +'<span>'+(next?(prefs.school?'حنفی':'شافعی'):'عشاء کے بعد کل کی فجر')+'</span></div></div>';
-  h+='<div class="plist">'+Object.keys(NAMES).map(k=>
-    '<div class="prow'+(next&&next.k===k?' hot':'')+'"><span class="pname">'+NAMES[k]
-    +(next&&next.k===k?' <span class="nextbadge">اگلی نماز</span>':'')+'</span>'
-    +'<span class="ptime num" dir="ltr">'+esc(fmt12(day.times[k]))+'</span></div>').join('')+'</div>';
+  const hotKey=next?next.k:(tomorrowFajr?'Fajr':null);
+  const nowMs=Date.now();
+  h+='<div class="prayerwidget">'
+    +'<div class="pwtop"><div class="pwnext"><span class="herobadge">اگلی نماز</span>'
+    +'<div class="pwname">'+esc(heroName)+'</div>'
+    +(heroDate?'<div class="pwcount">باقی <span class="num" dir="ltr" id="countdown" data-countdown-to="'+heroDate.getTime()+'">'+countdownText(heroDate)+'</span></div>'
+      :'<div class="pwcount">آج کی نمازیں مکمل</div>')
+    +'<div class="pwtime num" dir="ltr">'+esc(fmt12(heroTime))+'</div></div>'
+    +'<div class="pwplace"><div class="pwcity">'+PIN+esc(locationNow?locationNow.label:'لوکیشن')+'</div>'
+    +'<div class="pwhijri">'+esc(day.hijri)+'</div>'
+    +'<div class="pwdate">'+urduDate(dayDateObj())+'</div></div></div>'
+    +'<div class="pgrid">'+Object.keys(NAMES).map(k=>{
+      const passed=!next||timeToday(day.times[k],0).getTime()<=nowMs;
+      return '<div class="pcard'+(hotKey===k?' hot':'')+(passed&&hotKey!==k?' passed':'')+'" title="'+NAMES[k]+' '+esc(fmt12(day.times[k]))+'">'
+        +'<span class="pcname">'+PRAYER_SHORT[k]+'</span>'
+        +'<span class="pcicon" aria-hidden="true">'+PRAYER_ICONS[k]+'</span>'
+        +'<span class="pctime num" dir="ltr">'+esc(day.times[k])+'</span></div>';
+    }).join('')+'</div>'
+    +'<div class="pwfoot"><span class="num" dir="ltr">'+esc(day.timezone)+'</span>'
+    +'<span>'+(next?(prefs.school?'حنفی اوقات':'شافعی اوقات'):'عشاء کے بعد کل کی فجر')+'</span></div></div>';
   if(statusNote) h+='<div class="dcard"><div class="dnote">'+statusNote+'</div></div>';
   h+='<div class="hbtns"><button class="hbtn" id="gps">لوکیشن دوبارہ لیں</button>'
     +'<button class="hbtn" id="retry">اوقات تازہ کریں</button></div></div>';
@@ -237,7 +255,7 @@ function settingsHTML(){
     +METHODS.map(m=>'<button class="radio '+(prefs.method===m.v?'on':'')+'" data-method="'+m.v+'" title="'+esc(m.n)+'"><span>'+esc(m.s)+'</span><i></i></button>').join('')
     +'<div class="note">پاکستان کے لیے کراچی والا طریقہ درست ہے۔</div></div>';
   h+='<div class="wcard"><div class="cardhead"><h2>تھیمز</h2><span class="small">پوری ایپ پر لاگو ہوتی ہے</span></div>'
-    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:linear-gradient(165deg,'+x.mid+'3d,'+x.primary+'7a 58%,'+x.deep+'b8),url(./images/wallpaper-'+x.wall+'.webp?v=19) center 72%/cover no-repeat"><span class="thname">'+x.name+'</span>'
+    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:linear-gradient(165deg,'+x.mid+'3d,'+x.primary+'7a 58%,'+x.deep+'b8),url(./images/wallpaper-'+x.wall+'.webp?v=20) center 72%/cover no-repeat"><span class="thname">'+x.name+'</span>'
       +(prefs.theme===i?'<span class="thactive">فعال</span>':'')+'</button>').join('')+'</div></div>';
   h+='<div class="wcard">';
   if(installed) h+='<div class="installhead">یہ ایپ پہلے سے انسٹال ہے</div>';
@@ -346,18 +364,30 @@ function tasbeehToday(){
 }
 function tasbeehCount(){ return tasbeeh.counts[tasbeeh.dhikr] || 0; }
 
+const TASBEEH_BEADS = 33;
+function tasbeehBeadsFilled(c, target){
+  return Math.min(TASBEEH_BEADS, Math.round(Math.min(c, target) / target * TASBEEH_BEADS));
+}
 function tasbeehHTML(t){
   const d=ADHKAR.find(x=>x.id===tasbeeh.dhikr)||ADHKAR[0];
   const c=tasbeehCount(), target=tasbeeh.target||33;
-  const pct=Math.min(100,Math.round(c/target*100));
+  const filled=tasbeehBeadsFilled(c,target);
+  const round=c>0?Math.floor((c-1)/target)+1:1;
   let h='<div class="dhikrgrid">'
     +ADHKAR.map(x=>'<button class="chip '+(x.id===d.id?'on':'')+'" data-dhikr="'+x.id+'">'+x.n+'</button>').join('')+'</div>';
-  h+='<div class="wcard tascard"><div class="dhikrtext">'+d.text+'</div>'
-    +'<button id="tas-tap" class="tapring" style="--p:'+pct+'" aria-label="گنتی بڑھائیں">'
-    +'<span class="tapin"><span id="tas-count" class="num">'+c+'</span>'
-    +'<span class="tastarget num" dir="ltr">/ '+target+'</span></span></button>'
-    +'<div id="tas-done" class="note center">'+(c>=target?'گنتی مکمل ہو گئی ہے۔ چاہیں تو جاری رکھیں یا دوبارہ شروع کریں۔':'')+'</div>'
-    +'<div class="todaylabel">آج کا کل ذکر</div><div class="todaynum num" id="tas-total">'+tasbeehToday().total+'</div></div>';
+  h+='<div class="wcard tascard">'
+    +'<div class="tashead"><span>تسبیح</span><span id="tas-round">چکر <span class="num">'+round+'</span></span></div>'
+    +'<div class="tasmain"><div class="tascountwrap">'
+    +'<div id="tas-count" class="num digits-'+String(c).length+'">'+c+'</div>'
+    +'<div class="tastarget">از <span class="num">'+target+'</span></div></div>'
+    +'<button id="tas-tap" class="tapring" aria-label="گنتی بڑھائیں">'
+    +'<span class="beadring" aria-hidden="true">'
+    +Array.from({length:TASBEEH_BEADS},(_,i)=>'<i class="bead'+(i<filled?' on':'')+'" style="--i:'+i+'"></i>').join('')
+    +'</span><span class="tapin" aria-hidden="true">+</span></button></div>'
+    +'<div class="dhikrtext'+(d.text.length>18?' long':'')+'">'+d.text+'</div>'
+    +'<div id="tas-done" class="tasdone">'+(c>=target?'✓ مکمل <span class="num">'+target+'</span> — چاہیں تو جاری رکھیں یا دوبارہ شروع کریں':'')+'</div>'
+    +'<div class="tasfoot"><span class="todaylabel">آج کا کل ذکر</span>'
+    +'<span class="todaynum num" id="tas-total">'+tasbeehToday().total+'</span></div></div>';
   h+='<div class="targetlabel">ہدف</div><div class="targetrow">'
     +[33,99,100].map(n=>'<button class="pillbtn num '+(target===n?'on':'')+'" data-target="'+n+'">'+n+'</button>').join('')
     +'<button class="pillbtn '+([33,99,100].indexOf(target)<0?'on':'')+'" id="tas-custom-btn">اپنا ہدف</button></div>'
@@ -369,11 +399,14 @@ function tasbeehHTML(t){
 }
 function updateTasbeehDOM(){
   const c=tasbeehCount(), target=tasbeeh.target||33;
-  const n=document.getElementById('tas-count'), ring=document.getElementById('tas-tap');
+  const n=document.getElementById('tas-count');
   const done=document.getElementById('tas-done'), total=document.getElementById('tas-total');
-  if(n) n.textContent=c;
-  if(ring) ring.style.setProperty('--p',Math.min(100,Math.round(c/target*100)));
-  if(done) done.textContent=c>=target?'گنتی مکمل ہو گئی ہے۔ چاہیں تو جاری رکھیں یا دوبارہ شروع کریں۔':'';
+  const round=document.getElementById('tas-round');
+  if(n){ n.textContent=c; n.className='num digits-'+String(c).length; }
+  const filled=tasbeehBeadsFilled(c,target);
+  document.querySelectorAll('.beadring .bead').forEach((b,i)=>b.classList.toggle('on',i<filled));
+  if(round) round.innerHTML='چکر <span class="num">'+(c>0?Math.floor((c-1)/target)+1:1)+'</span>';
+  if(done) done.innerHTML=c>=target?'✓ مکمل <span class="num">'+target+'</span> — چاہیں تو جاری رکھیں یا دوبارہ شروع کریں':'';
   if(total) total.textContent=tasbeehToday().total;
 }
 
@@ -802,7 +835,7 @@ function render(){
   const appEl = document.getElementById('app');
   ['primary','deep','mid','accent','soft','light','w1','w2','w3','w4','horizon','tint','glow']
     .forEach(k => { appEl.style.setProperty('--'+k, t[k]); document.documentElement.style.setProperty('--'+k, t[k]); });
-  document.documentElement.style.setProperty('--wall', "url('./images/wallpaper-" + t.wall + ".webp?v=19')");
+  document.documentElement.style.setProperty('--wall', "url('./images/wallpaper-" + t.wall + ".webp?v=20')");
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', t.deep);
   appEl.classList.toggle('dark', onboardSlide !== null || (tab === 0 && !feature));
@@ -840,7 +873,14 @@ function render(){
 
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; if (tab === 2) render(); });
 window.addEventListener('appinstalled', () => { installPrompt = null; render(); });
-setInterval(() => { if (tab === 0 && !feature && onboardSlide === null && day) render(); }, 30000);
+setInterval(() => {
+  if (tab !== 0 || feature || onboardSlide !== null || !day) return;
+  const el = document.getElementById('countdown');
+  if (!el) return;
+  const target = +el.dataset.countdownTo;
+  if (!target || target <= Date.now()) { render(); return; }
+  el.textContent = countdownText(new Date(target));
+}, 1000);
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
