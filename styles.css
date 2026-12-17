@@ -588,3 +588,58 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--glow)}
   text-shadow:0 1px 8px rgba(var(--tint),.55)}
 .azkar-period{color:#fff;background-color:rgba(var(--tint),.34);
   text-shadow:0 1px 8px rgba(var(--tint),.55)}
+
+/* ===== v26: شہر تلاش، ٹائم ٹیبل، روزہ ٹریکر، چاند، مسجد تلاش =====
+   وہی Liquid Glass؛ مزید کے 11 کارڈ: 2 کالم، آخری کارڈ پوری چوڑائی میں
+   متوازن، متن سفید اور ہر تھیم پر واضح۔ */
+.moregrid .morecard:last-child{grid-column:1/-1}
+.moregrid .morecard:last-child .moretext{flex:0 1 auto}
+.citynow{display:flex;align-items:center;gap:8px;color:#fff;font-size:19px;line-height:1.9;margin-top:4px}
+.citynow svg{color:var(--glow)}
+.searchrow{display:flex;gap:10px;align-items:stretch;margin-top:10px}
+.searchinput{flex:1;min-width:0;border-radius:999px;border:1px solid rgba(255,255,255,.55);
+  background:rgba(var(--tint),.30);color:#fff;font:inherit;font-size:16px;
+  padding:6px 18px 10px;line-height:1.9;outline:none;
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.searchinput::placeholder{color:rgba(255,255,255,.72)}
+.searchinput:focus{border-color:var(--glow);box-shadow:0 0 0 2px var(--glow)}
+.searchbtn{width:auto;flex:0 0 104px}
+.citylist{margin-top:12px}
+.cityrow .wname{display:flex;align-items:center;gap:9px;min-width:0}
+.cityrow svg{color:var(--glow);flex:0 0 auto}
+.citysub{display:block;font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.88)}
+.ttcard{padding:14px 10px 16px}
+.ttscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:20px}
+.tttable{width:100%;border-collapse:collapse;color:#fff;font-size:14.5px;min-width:340px}
+.tttable th{color:var(--glow);font-weight:700;padding:6px 4px 10px;
+  border-bottom:1px solid rgba(255,255,255,.45);line-height:1.8;white-space:nowrap}
+.tttable td{text-align:center;padding:5px 4px 8px;line-height:1.7;
+  border-bottom:1px solid rgba(255,255,255,.16);white-space:nowrap}
+.tttable tr.today td{background:rgba(255,255,255,.24);color:var(--glow);font-weight:800}
+.tttable tr.today td:first-child{border-radius:0 14px 14px 0}
+.tttable tr.today td:last-child{border-radius:14px 0 0 14px}
+.fastcard{text-align:center}
+.fastrow{display:flex;gap:12px}
+.fastbox{flex:1;border-radius:24px;padding:10px 8px 12px;color:#fff;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.06) 50%,rgba(255,255,255,0));
+  background-color:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.48);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.fastbox small{display:block;font-size:13px;line-height:1.85;color:rgba(255,255,255,.92)}
+.fastbox b{font-size:25px;line-height:1.6;color:var(--glow)}
+.fastcount{margin:14px 0 12px;color:#fff;font-size:17px;line-height:2}
+.fastcount .num{color:var(--glow);font-weight:800;font-size:21px}
+.fastcell{border:0;background:transparent;font:inherit;cursor:pointer;width:100%}
+.fastcell.fasted{background:rgba(255,255,255,.30);box-shadow:inset 0 0 0 1.5px var(--glow)}
+.fastcell.fasted .calsmall{color:var(--glow);opacity:1;font-weight:700}
+.fastcell.today{background:rgba(255,255,255,.9);color:var(--primary)}
+.fastcell.today.fasted .calsmall{color:var(--primary)}
+.fastcell:disabled{opacity:.45;cursor:default}
+.mooncard{text-align:center;padding-top:22px}
+.moonsvg{width:168px;height:168px;filter:drop-shadow(0 10px 26px rgba(var(--tint),.45))}
+.moonname{color:#fff;font-size:26px;font-weight:800;line-height:1.9;margin-top:8px}
+.moonstats{margin-top:14px}
+.mosquerow{text-decoration:none}
+.mosquerow .wname{display:flex;align-items:center;gap:9px;min-width:0}
+.mosquerow svg{color:var(--glow);flex:0 0 auto}
+.mosquedist{color:var(--glow);font-weight:800;white-space:nowrap;font-size:15px}

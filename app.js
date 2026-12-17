@@ -63,7 +63,7 @@ let tomorrowFajr = null; // only when today's prayers are over
 let status = 'loading';  // loading | ready | offline-cache | error | need-location
 let statusNote = '';
 let installPrompt = null;
-let feature = null;      // null | tasbeeh | tracker | calendar | makruh | qibla | azkar
+let feature = null;      // null | tasbeeh | tracker | calendar | makruh | qibla | azkar | city | timetable | fasting | moon | mosques
 let azkarPeriod = null;   // morning | evening
 let trackerDate = null;  // date key being viewed in the tracker (default today)
 let calYear = null, calMonth = null, calHijriBig = false;
@@ -95,7 +95,7 @@ function apiDate(offset){
 }
 
 async function fetchDay(loc, offset){
-  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'Asia/Karachi';
+  const tz = loc.timezone || (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'Asia/Karachi';
   const url = 'https://api.aladhan.com/v1/timings/' + apiDate(offset)
     + '?latitude=' + encodeURIComponent(loc.lat)
     + '&longitude=' + encodeURIComponent(loc.lon)
@@ -157,7 +157,8 @@ function requestLocation(){
   navigator.geolocation.getCurrentPosition(p => {
     locationNow = {lat:p.coords.latitude, lon:p.coords.longitude,
       label:'میری لوکیشن', source:'gps', accuracy:Math.round(p.coords.accuracy || 0)};
-    try{ localStorage.setItem('namaz-location', JSON.stringify(locationNow)); }catch(e){}
+    try{ localStorage.setItem('namaz-location', JSON.stringify(locationNow));
+         localStorage.removeItem('namaz-city'); }catch(e){}
     statusNote = ''; loadTimes();
   }, () => {
     locationNow = FALLBACK;
@@ -278,7 +279,7 @@ function settingsHTML(){
     +'<div class="note methodnote">آپ کے علاقے کے لیے مستند طریقہ: <b>'+esc(recName)+'</b> ★<br>'
     +'اوقات آپ کی اصل جگہ (GPS) پر اسی طریقے کے سرکاری زاویوں سے حساب ہوتے ہیں؛ پاکستان میں کراچی والا مستند ہے۔ طریقہ بدلنے سے اوقات اسی طریقے کے زاویوں سے دوبارہ حساب ہوتے ہیں، اور آپ کا اپنا منتخب طریقہ خود نہیں بدلتا۔</div></div>';
   h+='<div class="wcard setcard"><div class="cardhead"><h2>تھیمز</h2><span class="small">پوری ایپ پر لاگو ہوتی ہے</span></div>'
-    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:linear-gradient(165deg,'+x.mid+'3d,'+x.primary+'7a 58%,'+x.deep+'b8),url(./images/wallpaper-'+x.wall+'.webp?v=25) center 72%/cover no-repeat"><span class="thname">'+x.name+'</span>'
+    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:linear-gradient(165deg,'+x.mid+'3d,'+x.primary+'7a 58%,'+x.deep+'b8),url(./images/wallpaper-'+x.wall+'.webp?v=26) center 72%/cover no-repeat"><span class="thname">'+x.name+'</span>'
       +(prefs.theme===i?'<span class="thactive">✓ فعال</span>':'')+'</button>').join('')+'</div></div>';
   h+='<div class="wcard">';
   if(installed) h+='<div class="installhead">یہ ایپ پہلے سے انسٹال ہے</div>';
@@ -292,7 +293,7 @@ function aboutHTML(t){
   const h='<div class="wcard aboutcard">'
   +'<img src="./icons/icon-192.png" alt="" width="92" height="92" class="abouticon">'
   +'<div class="abouttitle">اوقاتِ نماز</div>'
-  +'<p class="abouttext">یہ ایپ موبائل کی اصل لوکیشن لے کر مفت AlAdhan سروس سے اسی جگہ کے نماز کے اوقات بتاتی ہے۔ اس میں کراچی میتھڈ، شافعی اور حنفی دونوں اوقات، ہجری تاریخ، اگلی نماز کا کاؤنٹ ڈاؤن، تسبیح، نماز ٹریکر، ہجری اور انگریزی کیلنڈر، مکروہ اوقات، قبلہ کمپاس اور صبح و شام کے اذکار نیچے والے ”'+MORE_TAB+'“ حصے میں ہیں، اور چار خوبصورت تھیمز شامل ہیں۔</p>'
+  +'<p class="abouttext">یہ ایپ موبائل کی اصل لوکیشن لے کر مفت AlAdhan سروس سے اسی جگہ کے نماز کے اوقات بتاتی ہے۔ اس میں کراچی میتھڈ، شافعی اور حنفی دونوں اوقات، ہجری تاریخ، اگلی نماز کا کاؤنٹ ڈاؤن، تسبیح، نماز ٹریکر، ہجری اور انگریزی کیلنڈر، مکروہ اوقات، قبلہ کمپاس، صبح و شام کے اذکار، شہر تلاش، مہینے کا ٹائم ٹیبل، روزہ ٹریکر، چاند کی حالت اور مسجد تلاش نیچے والے ”'+MORE_TAB+'“ حصے میں ہیں، اور چار خوبصورت تھیمز شامل ہیں۔</p>'
   +'<div class="aboutnote">یہ اذان کے آغاز کے اوقات ہیں، ہر مسجد کی جماعت کا وقت اس کا اپنا ہوتا ہے۔</div>'
   +'<button class="pillbtn wide" id="onboard-again">ایپ کا تعارف دوبارہ دیکھیں</button></div>'
   +'<div class="wcard credit"><div class="num creditname" dir="ltr">Designed by Hafiz Mohsin Salfi</div>'
@@ -326,7 +327,17 @@ const FEATURES = [
  {id:'qibla', n:'قبلہ کمپاس', s:'کعبہ کی سمت',
   svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg>'},
  {id:'azkar', n:'صبح و شام کے اذکار', s:'مسنون اذکار',
-  svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 4.5v17M9 7h7M9 11h7M9 15h5"/></svg>'}
+  svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 4.5v17M9 7h7M9 11h7M9 15h5"/></svg>'},
+ {id:'city', n:'شہر تلاش', s:'کسی شہر کے اوقات',
+  svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg>'},
+ {id:'timetable', n:'مہینے کا ٹائم ٹیبل', s:'پورا مہینہ ایک نظر میں',
+  svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 9.5h18M3 15h18M9 9.5V21M15.5 9.5V21"/></svg>'},
+ {id:'fasting', n:'روزہ ٹریکر', s:'سحری و افطاری',
+  svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 15.5A8.5 8.5 0 1 1 8.5 4a7 7 0 0 0 11.5 11.5Z"/><path d="M17.5 3.5v3M16 5h3"/></svg>'},
+ {id:'moon', n:'چاند کی حالت', s:'آج کا چاند',
+  svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17 6.5 8.5 0 0 0 0-17Z"/></svg>'},
+ {id:'mosques', n:'مسجد تلاش', s:'قریب کی مساجد',
+  svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><path d="M12 6.5v5M9.8 9h4.4M8 13.5a4 4 0 0 1 8 0"/></svg>'}
 ];
 
 function moreHTML(){
@@ -349,7 +360,7 @@ function onboardingHTML(){
      text:'اپنی جگہ کے درست نماز اوقات، اگلی نماز اور اس میں باقی وقت، ہجری تاریخ کے ساتھ۔ لوکیشن کی اجازت دیں تو اوقات آپ کی اصل جگہ کے آئیں گے۔',
      body:'<div class="onchips">'+['فجر','ظہر','عصر','مغرب','عشاء'].map(n=>'<span>'+n+'</span>').join('')+'</div>'},
     {badge:'نیچے والا ”'+MORE_TAB+'“ حصہ', title:MORE_TAB+' سہولتیں',
-     text:'چھ مفت سہولتیں ایک ہی جگہ، اور ان کا ریکارڈ اسی موبائل میں رہتا ہے۔',
+     text:'گیارہ مفت سہولتیں ایک ہی جگہ، اور ان کا ریکارڈ اسی موبائل میں رہتا ہے۔',
      body:'<div class="onfeats">'+FEATURES.map(f=>'<span class="onfeat"><span class="moreic">'+f.svg+'</span>'+f.n+'</span>').join('')+'</div>'},
     {badge:'اپنی پسند', title:'سیٹنگز',
      text:'شافعی یا حنفی اوقات، حساب کا طریقہ اور چار خوبصورت تھیمز، جو پوری ایپ پر لاگو ہوتی ہیں۔ ایپ موبائل پر انسٹال بھی ہو سکتی ہے۔',
@@ -587,8 +598,9 @@ function qiblaHTML(t){
   const calc = qiblaCalc(loc);
   qiblaBearing = calc.bearing;
   const isGps = !!(locationNow && locationNow.source === 'gps');
-  const locLabel = isGps ? 'میری لوکیشن' : 'پاکپتن';
-  const locNote = isGps ? 'GPS سے لی گئی جگہ' : 'لوکیشن نہیں ملی، اسی جگہ سے حساب ہے';
+  const locLabel = isGps ? 'میری لوکیشن' : loc.label;
+  const locNote = isGps ? 'GPS سے لی گئی جگہ'
+    : (loc.source === 'city' ? 'منتخب شہر سے حساب ہے' : 'لوکیشن نہیں ملی، اسی جگہ سے حساب ہے');
   let ticks = '';
   for (let i = 0; i < 12; i++) {
     ticks += '<span class="qtick' + (i % 3 === 0 ? ' big' : '')
@@ -776,6 +788,433 @@ function azkarHTML(){
  return featureShell(title,h);
 }
 
+
+/* ===== v26 نئی مفت سہولتیں: شہر تلاش، مہینے کا ٹائم ٹیبل، روزہ ٹریکر،
+   چاند کی حالت، مسجد تلاش =====
+   سب مفت اور بغیر چابی کے: Open-Meteo geocoding (شہر)، AlAdhan (ٹائم ٹیبل)،
+   OpenStreetMap Nominatim/Overpass (مساجد)۔ چاند اور روزہ ٹریکر ایپ کے اندر
+   حساب/ریکارڈ سے چلتے ہیں۔ ہر ناکامی پر صاف اردو پیغام اور دوبارہ کوشش کا
+   بٹن آتا ہے، کوئی ڈمی ڈیٹا نہیں دکھایا جاتا۔ */
+
+function haversineKm(aLat, aLon, bLat, bLon){
+  const rad = d => d * Math.PI / 180;
+  const dLat = rad(bLat - aLat), dLon = rad(bLon - aLon);
+  const a = Math.sin(dLat/2)**2 + Math.cos(rad(aLat)) * Math.cos(rad(bLat)) * Math.sin(dLon/2)**2;
+  return 6371 * 2 * Math.asin(Math.sqrt(a));
+}
+function fetchJSON(url, opts, timeoutMs){
+  const ctrl = ('AbortController' in window) ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs || 20000) : null;
+  return fetch(url, Object.assign({headers:{'Accept':'application/json'}},
+      opts || {}, ctrl ? {signal:ctrl.signal} : {}))
+    .then(res => { if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+    .catch(e => { if (timer) clearTimeout(timer); throw e; });
+}
+function methodName(){ const m = METHODS.find(x => x.v === prefs.method); return m ? m.s : ''; }
+function schoolName(){ return prefs.school ? 'حنفی' : 'شافعی'; }
+function currentLoc(){ return locationNow || FALLBACK; }
+function locIsCity(){ return !!(locationNow && locationNow.source === 'city'); }
+function locDesc(){
+  const loc = currentLoc();
+  if (loc.source === 'city') return 'منتخب شہر';
+  if (loc.source === 'gps') return 'میری لوکیشن';
+  return 'لوکیشن نہیں ملی، پاکپتن سے حساب';
+}
+
+/* ----- 1) شہر تلاش ----- */
+let cityQuery = '', cityResults = null, cityState = 'idle'; // idle|loading|done|error
+function cityHTML(){
+  const loc = currentLoc();
+  let h = '<div class="wcard"><div class="cardhead"><h2>موجودہ جگہ</h2>'
+    + '<span class="small">' + locDesc() + '</span></div>'
+    + '<div class="citynow">' + PIN + '<b>' + esc(loc.label) + '</b>'
+    + (loc.country ? '<span class="small">' + esc(loc.country) + '</span>' : '') + '</div>'
+    + '<div class="note">اوقات اسی جگہ کے مقامی وقت کے مطابق ہیں، طریقہ: ' + esc(methodName())
+    + '، ' + schoolName() + '۔ شہر بدلنے سے اوقات اس شہر کے ہو جائیں گے۔</div>'
+    + '<div class="hbtns"><button class="hbtn gold" id="gps">میری لوکیشن پر واپس</button></div></div>';
+  h += '<div class="wcard"><div class="cardhead"><h2>شہر تلاش کریں</h2>'
+    + '<span class="small">انگریزی یا اردو نام</span></div>'
+    + '<div class="searchrow"><input id="city-input" class="searchinput" type="search" '
+    + 'placeholder="مثلاً Lahore، Makkah، لاہور" value="' + esc(cityQuery) + '" autocomplete="off">'
+    + '<button class="bigbtn searchbtn" id="city-search">تلاش</button></div>'
+    + '<div id="city-results">' + cityResultsHTML() + '</div></div>';
+  h += '<div class="notepill">شہر کی تلاش مفت Open-Meteo سروس سے ہے؛ منتخب شہر یاد رہتا ہے۔</div>';
+  return featureShell('شہر تلاش', h);
+}
+function cityResultsHTML(){
+  if (cityState === 'loading') return '<div class="note center">شہر تلاش ہو رہے ہیں…</div>';
+  if (cityState === 'error') return '<div class="note center">تلاش نہیں ہو سکی۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔</div>'
+    + '<button class="pillbtn wide" id="city-retry">دوبارہ تلاش کریں</button>';
+  if (cityState !== 'done') return '<div class="note center">شہر کا نام لکھ کر تلاش دبائیں۔</div>';
+  if (!cityResults || !cityResults.length)
+    return '<div class="note center">اس نام کا کوئی شہر نہیں ملا۔ ہجے بدل کر، مثلاً انگریزی میں لکھ کر دیکھیں۔</div>';
+  return '<div class="wlist citylist">' + cityResults.map((c, i) =>
+    '<button class="wrow cityrow" data-city="' + i + '"><span class="wname">' + PIN
+    + '<span>' + esc(c.name) + '<small class="citysub">'
+    + esc([c.admin1, c.country].filter(Boolean).join('، ')) + '</small></span></span>'
+    + '<span class="morechev" aria-hidden="true">‹</span></button>').join('') + '</div>';
+}
+async function searchCity(){
+  const input = document.getElementById('city-input');
+  cityQuery = input ? input.value.trim() : cityQuery;
+  if (cityQuery.length < 2) {
+    cityState = 'done'; cityResults = []; render(); return;
+  }
+  cityState = 'loading'; render();
+  try {
+    const url = 'https://geocoding-api.open-meteo.com/v1/search?name='
+      + encodeURIComponent(cityQuery) + '&count=10&language=en&format=json';
+    const json = await fetchJSON(url, null, 15000);
+    cityResults = (json.results || []).map(r => ({
+      name:r.name, lat:r.latitude, lon:r.longitude, country:r.country || '',
+      admin1:r.admin1 || '', timezone:r.timezone || ''
+    }));
+    cityState = 'done';
+  } catch(e) { cityState = 'error'; cityResults = null; }
+  if (feature === 'city') render();
+}
+function pickCity(c){
+  locationNow = {lat:c.lat, lon:c.lon, label:c.name, source:'city',
+    country:c.country, admin1:c.admin1, timezone:c.timezone};
+  try {
+    localStorage.setItem('namaz-location', JSON.stringify(locationNow));
+    localStorage.setItem('namaz-city', JSON.stringify(locationNow));
+  } catch(e){}
+  feature = null; tab = 0; loadTimes(); window.scrollTo(0,0);
+}
+
+/* ----- 2) مہینے کا ٹائم ٹیبل -----
+   پہلے AlAdhan calendar (ایک درخواست)؛ وہ ناکام ہو تو اسی مہینے کے ہر دن
+   کے اوقات الگ الگ (محدود متوازی) لے کر وہی اصل جدول بنایا جاتا ہے۔
+   نتیجہ اسی موبائل میں محفوظ رہتا ہے تاکہ دوبارہ کھولنے پر فوراً آئے۔ */
+let ttYear = null, ttMonth = null, ttState = 'idle', ttRows = null, ttKey = '';
+function ttCacheKey(y, m){
+  const loc = currentLoc();
+  return [y, m, loc.lat.toFixed(3), loc.lon.toFixed(3), prefs.method, prefs.school].join('|');
+}
+function timetableHTML(){
+  const now = new Date();
+  if (ttYear === null) { ttYear = now.getFullYear(); ttMonth = now.getMonth(); }
+  const key = ttCacheKey(ttYear, ttMonth);
+  if (key !== ttKey) { ttKey = key; ttRows = null; ttState = 'idle'; }
+  const loc = currentLoc();
+  let h = '<div class="locpill"><span>' + PIN + esc(loc.label) + '</span>'
+    + '<span class="small">' + esc(methodName()) + ' · ' + schoolName() + '</span></div>';
+  h += '<div class="wcard monthcard"><button class="arrow" dir="ltr" data-tt="-1" aria-label="پچھلا مہینہ">›</button>'
+    + '<div class="monthtitle"><div>' + GREG_MONTHS[ttMonth] + ' <span class="num">' + ttYear + '</span></div>'
+    + '<small>' + esc(loc.label) + ' کے اوقات</small></div>'
+    + '<button class="arrow" dir="ltr" data-tt="1" aria-label="اگلا مہینہ">‹</button></div>';
+  if (ttState === 'loading' || ttState === 'idle') {
+    h += '<div class="wcard"><div class="note center">پورے مہینے کے اوقات لائے جا رہے ہیں…</div></div>';
+  } else if (ttState === 'error') {
+    h += '<div class="wcard"><div class="note center">ٹائم ٹیبل نہیں آ سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔</div>'
+      + '<button class="bigbtn" id="tt-retry">دوبارہ کوشش کریں</button></div>';
+  } else if (ttRows && ttRows.length) {
+    const todayK = dateKey(now);
+    h += '<div class="wcard ttcard"><div class="ttscroll"><table class="tttable"><thead><tr>'
+      + '<th>تاریخ</th>' + Object.keys(NAMES).map(k => '<th>' + PRAYER_SHORT[k] + '</th>').join('')
+      + '</tr></thead><tbody>'
+      + ttRows.map(r => '<tr class="' + (r.key === todayK ? 'today' : '') + '">'
+        + '<td class="num">' + r.day + '</td>'
+        + Object.keys(NAMES).map(k => '<td class="num" dir="ltr">' + esc(r.times[k]) + '</td>').join('')
+        + '</tr>').join('')
+      + '</tbody></table></div>'
+      + '<div class="note center">آج کی قطار نمایاں ہے۔ اوقات ' + esc(loc.label)
+      + ' کے مقامی وقت کے مطابق ہیں۔</div>'
+      + '<button class="bigbtn" id="tt-download">تصویر محفوظ کریں (PNG)</button></div>';
+  }
+  return featureShell('مہینے کا ٹائم ٹیبل', h);
+}
+async function loadTimetable(){
+  const y = ttYear, m = ttMonth, key = ttCacheKey(y, m);
+  const cached = readJSON('namaz-timetable', null);
+  if (cached && cached.key === key && cached.rows && cached.rows.length) {
+    ttRows = cached.rows; ttState = 'done'; render(); return;
+  }
+  ttState = 'loading'; render();
+  const loc = currentLoc();
+  const tz = loc.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Karachi';
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const clean = t => { const o = {}; Object.keys(NAMES).forEach(k => o[k] = String(t[k]).split(' ')[0].trim()); return o; };
+  try {
+    let rows = null;
+    try {
+      const url = 'https://api.aladhan.com/v1/calendar/' + y + '/' + (m + 1)
+        + '?latitude=' + encodeURIComponent(loc.lat) + '&longitude=' + encodeURIComponent(loc.lon)
+        + '&method=' + prefs.method + '&school=' + prefs.school
+        + '&timezonestring=' + encodeURIComponent(tz) + '&latitudeAdjustmentMethod=3';
+      const json = await fetchJSON(url, null, 20000);
+      if (Array.isArray(json.data) && json.data.length >= 28) {
+        rows = json.data.map((d, i) => ({day:i + 1, key:dateKey(new Date(y, m, i + 1)), times:clean(d.timings)}));
+      }
+    } catch(e) { rows = null; }
+    if (!rows) {
+      rows = new Array(daysInMonth);
+      let next = 1;
+      const worker = async () => {
+        while (next <= daysInMonth) {
+          const d = next++;
+          const dateStr = pad(d) + '-' + pad(m + 1) + '-' + y;
+          const url = 'https://api.aladhan.com/v1/timings/' + dateStr
+            + '?latitude=' + encodeURIComponent(loc.lat) + '&longitude=' + encodeURIComponent(loc.lon)
+            + '&method=' + prefs.method + '&school=' + prefs.school
+            + '&timezonestring=' + encodeURIComponent(tz) + '&latitudeAdjustmentMethod=3';
+          const json = await fetchJSON(url, null, 20000);
+          rows[d - 1] = {day:d, key:dateKey(new Date(y, m, d)), times:clean(json.data.timings)};
+        }
+      };
+      await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
+    }
+    if (ttKey !== key) return;               // صارف مہینہ بدل چکا ہے
+    ttRows = rows; ttState = 'done';
+    try { localStorage.setItem('namaz-timetable', JSON.stringify({key, rows})); } catch(e){}
+  } catch(e) {
+    if (ttKey !== key) return;
+    ttRows = null; ttState = 'error';
+  }
+  if (feature === 'timetable') render();
+}
+function downloadTimetablePNG(){
+  if (!ttRows || !ttRows.length) return;
+  const loc = currentLoc();
+  const cols = ['تاریخ'].concat(Object.keys(NAMES).map(k => PRAYER_SHORT[k]));
+  const W = 1080, rowH = 44, headH = 150;
+  const H = headH + (ttRows.length + 1) * rowH + 70;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d');
+  const t = THEMES[prefs.theme] || THEMES[0];
+  const grad = x.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, t.primary); grad.addColorStop(1, t.deep);
+  x.fillStyle = grad; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#ffffff'; x.textAlign = 'center';
+  x.font = '700 46px "PDMS Kalam", sans-serif';
+  x.fillText('اوقاتِ نماز — ' + GREG_MONTHS[ttMonth] + ' ' + ttYear, W/2, 66);
+  x.font = '30px "PDMS Kalam", sans-serif'; x.globalAlpha = .92;
+  x.fillText(loc.label + ' · ' + methodName() + ' · ' + schoolName(), W/2, 116);
+  x.globalAlpha = 1;
+  const colW = W / cols.length, todayK = dateKey(new Date());
+  const drawRow = (cells, y, bold, highlight) => {
+    if (highlight) { x.fillStyle = 'rgba(255,255,255,.22)'; x.fillRect(18, y - 32, W - 36, rowH); }
+    x.fillStyle = highlight ? (t.glow || '#ffe9a8') : '#ffffff';
+    x.font = (bold ? '700 ' : '') + '27px "PDMS Kalam", sans-serif';
+    cells.forEach((c, i) => x.fillText(c, W - colW * i - colW/2, y));
+  };
+  drawRow(cols, headH + 34, true, false);
+  ttRows.forEach((r, i) => drawRow(
+    [String(r.day)].concat(Object.keys(NAMES).map(k => r.times[k])),
+    headH + 34 + (i + 1) * rowH, false, r.key === todayK));
+  x.font = '24px "PDMS Kalam", sans-serif'; x.globalAlpha = .85; x.fillStyle = '#fff';
+  x.fillText('Designed by Hafiz Mohsin Salfi', W/2, H - 26);
+  const a = document.createElement('a');
+  a.download = 'namaz-timetable-' + ttYear + '-' + pad(ttMonth + 1) + '.png';
+  a.href = cv.toDataURL('image/png');
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ----- 3) روزہ ٹریکر ----- */
+let fasting = readJSON('namaz-fasting', {});   // {'2026-12-17': true}
+let fastYear = null, fastMonth = null, tomorrowSehri = null;
+function saveFasting(){ try{ localStorage.setItem('namaz-fasting', JSON.stringify(fasting)); }catch(e){} }
+function fastingStreak(todayK){
+  let key = fasting[todayK] ? todayK : shiftKey(todayK, -1), n = 0;
+  while (fasting[key] && n < 3650) { n++; key = shiftKey(key, -1); }
+  return n;
+}
+function fastingHTML(){
+  const now = new Date(), todayK = dateKey(now);
+  if (fastYear === null) { fastYear = now.getFullYear(); fastMonth = now.getMonth(); }
+  const loc = currentLoc();
+  let h = '<div class="locpill"><span>' + PIN + esc(loc.label) + '</span>'
+    + '<span class="small">' + urduDate(now) + (day && day.hijri ? ' · ' + esc(day.hijri) : '') + '</span></div>';
+  if (day && day.forDate === apiDate(0)) {
+    const fajr = timeToday(day.times.Fajr, 0), maghrib = timeToday(day.times.Maghrib, 0);
+    let label, target, targetTime;
+    if (now < fajr) { label = 'سحری ختم ہونے میں باقی'; target = fajr; targetTime = day.times.Fajr; }
+    else if (now < maghrib) { label = 'افطاری میں باقی'; target = maghrib; targetTime = day.times.Maghrib; }
+    else if (tomorrowSehri) { label = 'کل سحری ختم ہونے میں باقی'; target = timeToday(tomorrowSehri, 1); targetTime = tomorrowSehri; }
+    h += '<div class="wcard fastcard"><div class="fastrow">'
+      + '<div class="fastbox"><small>سحری ختم (فجر)</small><b class="num" dir="ltr">' + esc(fmt12(day.times.Fajr)) + '</b></div>'
+      + '<div class="fastbox"><small>افطاری (مغرب)</small><b class="num" dir="ltr">' + esc(fmt12(day.times.Maghrib)) + '</b></div></div>'
+      + (target ? '<div class="fastcount">' + label + ' <span class="num" dir="ltr" id="fast-countdown" data-countdown-to="'
+          + target.getTime() + '">' + countdownText(target) + '</span>'
+          + ' <span class="small num" dir="ltr">(' + esc(fmt12(targetTime)) + ')</span></div>'
+        : '<div class="fastcount">آج کی افطاری ہو چکی، کل کی سحری کے اوقات آ رہے ہیں…</div>')
+      + '<button class="bigbtn" id="fast-today">' + (fasting[todayK] ? '✓ آج کا روزہ رکھا ہوا ہے' : 'آج کا روزہ نشان لگائیں') + '</button>'
+      + '<div class="note center">مسلسل روزے: ' + fastingStreak(todayK) + ' دن</div></div>';
+  } else {
+    h += '<div class="wcard"><div class="note center">سحری و افطاری آج کے اصل اوقات سے آتے ہیں، اور آج کے اوقات ابھی نہیں آئے۔</div>'
+      + '<button class="bigbtn" id="gps">میری لوکیشن کے اوقات لاؤ</button>'
+      + '<button class="pillbtn wide" id="retry">اوقات تازہ کریں</button></div>';
+  }
+  const y = fastYear, m = fastMonth, days = new Date(y, m + 1, 0).getDate();
+  const firstWeekday = new Date(y, m, 1).getDay();
+  const monthCount = Object.keys(fasting).filter(k => {
+    const d = keyToDate(k); return fasting[k] && d.getFullYear() === y && d.getMonth() === m;
+  }).length;
+  h += '<div class="wcard monthcard"><button class="arrow" dir="ltr" data-fast="-1" aria-label="پچھلا مہینہ">›</button>'
+    + '<div class="monthtitle"><div>' + GREG_MONTHS[m] + ' <span class="num">' + y + '</span></div>'
+    + '<small>اس مہینے روزے: ' + monthCount + '</small></div>'
+    + '<button class="arrow" dir="ltr" data-fast="1" aria-label="اگلا مہینہ">‹</button></div>'
+    + '<div class="wcard calcard"><div class="calgrid calhead">'
+    + ['اتوار','پیر','منگل','بدھ','جمعرات','جمعہ','ہفتہ'].map(x => '<span>' + x + '</span>').join('')
+    + '</div><div class="calgrid">';
+  for (let i = 0; i < firstWeekday; i++) h += '<span></span>';
+  for (let d = 1; d <= days; d++) {
+    const key = dateKey(new Date(y, m, d));
+    const future = key > todayK;
+    h += '<button class="calcell fastcell' + (fasting[key] ? ' fasted' : '')
+      + (key === todayK ? ' today' : '') + '" data-fastday="' + key + '"'
+      + (future ? ' disabled' : '') + '><span class="num calbig">' + d + '</span>'
+      + '<span class="calsmall">' + (fasting[key] ? '✓ روزہ' : (future ? '' : '—')) + '</span></button>';
+  }
+  h += '</div></div><div class="notepill">کسی دن پر دبا کر روزہ لگائیں یا ہٹائیں۔ ریکارڈ صرف اسی موبائل میں رہتا ہے۔</div>';
+  return featureShell('روزہ ٹریکر', h);
+}
+async function ensureTomorrowSehri(){
+  if (tomorrowSehri || !day || day.forDate !== apiDate(0)) return;
+  if (new Date() < timeToday(day.times.Maghrib, 0)) return;
+  try {
+    const t = await fetchDay(currentLoc(), 1);
+    tomorrowSehri = t.times.Fajr;
+    if (feature === 'fasting') render();
+  } catch(e) {}
+}
+
+/* ----- 4) چاند کی حالت (ایپ کے اندر حساب) ----- */
+function moonInfo(date){
+  const synodic = 29.53058867;
+  const knownNew = Date.UTC(2000, 0, 6, 18, 14) / 86400000;
+  let age = ((date.getTime() / 86400000 - knownNew) % synodic + synodic) % synodic;
+  const illum = (1 - Math.cos(2 * Math.PI * age / synodic)) / 2;
+  const names = ['نیا چاند','بڑھتا ہلال','پہلا ربع (آدھا چاند)','بڑھتا چاند',
+                 'پورا چاند (بدر)','گھٹتا چاند','آخری ربع (آدھا چاند)','گھٹتا ہلال'];
+  const idx = Math.floor(((age / synodic) * 8 + 0.5)) % 8;
+  const nextNew = new Date(date.getTime() + (synodic - age) * 86400000);
+  const toFull = ((synodic / 2 - age) % synodic + synodic) % synodic;
+  const nextFull = new Date(date.getTime() + toFull * 86400000);
+  return {age, illum, name:names[idx], idx, nextNew, nextFull};
+}
+function moonHTML(){
+  const now = new Date(), mi = moonInfo(now);
+  const hp = hijriParts(now.getFullYear(), now.getMonth(), now.getDate());
+  /* چاند کی تصویر: روشن حصہ عمر کے حساب سے، SVG ماسک سے */
+  const phase = mi.age / 29.53058867;              // 0 نیا، .5 پورا
+  const rx = Math.abs(Math.cos(2 * Math.PI * phase)) * 46;
+  const waxing = phase < 0.5;
+  const litSide = waxing ? 1 : -1;                 // بڑھتا چاند دائیں سے روشن (شمالی نصف کرہ)
+  const sweep = (phase < 0.25 || phase > 0.75) ? 0 : 1;
+  const moonSvg = '<svg viewBox="0 0 100 100" class="moonsvg" aria-hidden="true">'
+    + '<circle cx="50" cy="50" r="46" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.55)"/>'
+    + '<path d="M50 4 A46 46 0 0 ' + (litSide > 0 ? 1 : 0) + ' 50 96 A' + rx.toFixed(1)
+    + ' 46 0 0 ' + (waxing ? sweep : 1 - sweep) + ' 50 4 Z" fill="#ffeeb8"/></svg>';
+  let h = '<div class="wcard mooncard">' + moonSvg
+    + '<div class="moonname">' + mi.name + '</div>'
+    + '<div class="note center">' + urduDate(now)
+    + (hp ? ' · ' + hp.day + ' ' + HIJRI_MONTHS[hp.month - 1] + ' ' + hp.year + 'ھ' : '') + '</div>'
+    + '<div class="qstats moonstats">'
+    + '<div class="qstat"><small>روشن حصہ</small><b class="num" dir="ltr">' + Math.round(mi.illum * 100) + '%</b><span>چاند کا</span></div>'
+    + '<div class="qstat"><small>چاند کی عمر</small><b class="num" dir="ltr">' + mi.age.toFixed(1) + '</b><span>دن</span></div>'
+    + '<div class="qstat"><small>اگلا پورا چاند</small><b>' + mi.nextFull.getDate() + ' ' + GREG_MONTHS[mi.nextFull.getMonth()] + '</b><span>اندازہ</span></div>'
+    + '</div>'
+    + '<div class="note center">اگلا نیا چاند تقریباً ' + mi.nextNew.getDate() + ' '
+    + GREG_MONTHS[mi.nextNew.getMonth()] + ' ' + mi.nextNew.getFullYear() + ' کو ہوگا۔</div></div>';
+  h += '<div class="notepill">نوٹ: یہ فلکیاتی حساب کا اندازہ ہے۔ ہجری مہینے کا آغاز چاند دیکھنے سے ہوتا ہے، اس لیے ایک دن کا فرق آ سکتا ہے۔</div>';
+  return featureShell('چاند کی حالت', h);
+}
+
+/* ----- 5) مسجد تلاش -----
+   پہلے OpenStreetMap Overpass (اصل amenity ڈیٹا)، ناکام ہو تو Nominatim
+   تلاش؛ دونوں مفت، بغیر چابی۔ فاصلہ سیدھی لکیر کا ہے، راستہ نقشے میں کھلتا ہے۔ */
+let mosqueState = 'idle', mosqueList = null, mosqueRadius = 5000, mosqueKey = '';
+function mosqueHTML(){
+  const loc = currentLoc();
+  const isGps = loc.source === 'gps';
+  let h = '<div class="locpill"><span>' + PIN + esc(loc.label) + '</span>'
+    + '<span class="small">' + (isGps ? 'GPS سے لی گئی جگہ' : locDesc()) + '</span></div>';
+  h += '<div class="segwrap">' + [2000, 5000, 10000].map(r =>
+    '<button class="seg ' + (mosqueRadius === r ? 'on' : '') + '" data-radius="' + r + '">'
+    + (r / 1000) + ' کلومیٹر</button>').join('') + '</div>';
+  if (mosqueState === 'loading' || mosqueState === 'idle') {
+    h += '<div class="wcard"><div class="note center">قریب کی مساجد تلاش ہو رہی ہیں…</div></div>';
+  } else if (mosqueState === 'error') {
+    h += '<div class="wcard"><div class="note center">مساجد کی تلاش نہیں ہو سکی۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔</div>'
+      + '<button class="bigbtn" id="mosque-retry">دوبارہ تلاش کریں</button></div>';
+  } else if (!mosqueList || !mosqueList.length) {
+    h += '<div class="wcard"><div class="note center">اس دائرے میں نقشے پر کوئی مسجد درج نہیں ملی۔ بڑا دائرہ چن کر دیکھیں؛ '
+      + 'OpenStreetMap پر ہر مسجد درج نہیں ہوتی۔</div>'
+      + '<button class="pillbtn wide" id="mosque-retry">دوبارہ تلاش کریں</button></div>';
+  } else {
+    h += '<div class="wlist">' + mosqueList.map(ms =>
+      '<a class="wrow mosquerow" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='
+      + ms.lat + ',' + ms.lon + '"><span class="wname">' + PIN
+      + '<span>' + esc(ms.name) + (ms.addr ? '<small class="citysub">' + esc(ms.addr) + '</small>' : '')
+      + '</span></span><span class="mosquedist num" dir="ltr">'
+      + (ms.dist < 1 ? Math.round(ms.dist * 1000) + ' m' : ms.dist.toFixed(1) + ' km')
+      + '</span></a>').join('') + '</div>'
+      + '<div class="note center">کسی مسجد پر دبائیں تو راستہ نقشے میں کھل جائے گا۔ فاصلہ سیدھی لکیر کا ہے۔</div>';
+  }
+  if (!isGps) h += '<button class="bigbtn" id="gps">میری لوکیشن سے تلاش کریں</button>';
+  h += '<div class="notepill">مساجد کا ڈیٹا OpenStreetMap سے ہے؛ نام یا جگہ میں فرق ہو سکتا ہے۔</div>';
+  return featureShell('مسجد تلاش', h);
+}
+async function loadMosques(){
+  const loc = currentLoc();
+  const key = [loc.lat.toFixed(3), loc.lon.toFixed(3), mosqueRadius].join('|');
+  mosqueKey = key; mosqueState = 'loading'; mosqueList = null; render();
+  const found = new Map();
+  let overpassFailed = false, nominatimFailed = 0;
+  const add = (name, addr, lat, lon) => {
+    if (!isFinite(lat) || !isFinite(lon)) return;
+    const dist = haversineKm(loc.lat, loc.lon, lat, lon);
+    if (dist * 1000 > mosqueRadius + 500) return;
+    const k = lat.toFixed(4) + ',' + lon.toFixed(4);
+    if (!found.has(k)) found.set(k, {name:name || 'مسجد', addr:addr || '', lat, lon, dist});
+  };
+  try {
+    try {
+      const q = '[out:json][timeout:20];nwr["amenity"="place_of_worship"]["religion"="muslim"](around:'
+        + mosqueRadius + ',' + loc.lat + ',' + loc.lon + ');out center 60;';
+      const json = await fetchJSON('https://overpass-api.de/api/interpreter',
+        {method:'POST', body:'data=' + encodeURIComponent(q),
+         headers:{'Accept':'application/json','Content-Type':'application/x-www-form-urlencoded'}}, 18000);
+      (json.elements || []).forEach(el => {
+        const lat = el.lat != null ? el.lat : (el.center && el.center.lat);
+        const lon = el.lon != null ? el.lon : (el.center && el.center.lon);
+        const tags = el.tags || {};
+        add(tags['name:ur'] || tags.name, [tags['addr:street'], tags['addr:city']].filter(Boolean).join('، '), lat, lon);
+      });
+    } catch(e) { overpassFailed = true; /* Nominatim متبادل نیچے ہے */ }
+    if (!found.size) {
+      const dLat = mosqueRadius / 111320;
+      const dLon = mosqueRadius / (111320 * Math.max(.2, Math.cos(loc.lat * Math.PI / 180)));
+      const viewbox = [loc.lon - dLon, loc.lat + dLat, loc.lon + dLon, loc.lat - dLat].join(',');
+      for (const term of ['mosque', 'مسجد']) {
+        try {
+          const url = 'https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(term)
+            + '&format=jsonv2&limit=30&viewbox=' + viewbox + '&bounded=1';
+          const arr = await fetchJSON(url, null, 15000);
+          (arr || []).forEach(r => {
+            if (r.category === 'amenity' && r.type === 'place_of_worship')
+              add(r.name, '', +r.lat, +r.lon);
+          });
+        } catch(e) { nominatimFailed++; }
+        if (found.size) break;
+      }
+    }
+    if (mosqueKey !== key) return;
+    if (!found.size && overpassFailed && nominatimFailed >= 2)
+      throw new Error('mosque search offline');
+    mosqueList = Array.from(found.values()).sort((a, b) => a.dist - b.dist).slice(0, 25);
+    mosqueState = 'done';
+  } catch(e) {
+    if (mosqueKey !== key) return;
+    mosqueList = null; mosqueState = 'error';
+  }
+  if (feature === 'mosques') render();
+}
+
+
 function featureHTML(t){
   if (feature === 'tasbeeh') return tasbeehHTML(t);
   if (feature === 'tracker') return trackerHTML(t);
@@ -783,11 +1222,21 @@ function featureHTML(t){
   if (feature === 'makruh') return makruhHTML(t);
   if (feature === 'qibla') return qiblaHTML(t);
   if (feature === 'azkar') return azkarHTML();
+  if (feature === 'city') return cityHTML();
+  if (feature === 'timetable') return timetableHTML();
+  if (feature === 'fasting') return fastingHTML();
+  if (feature === 'moon') return moonHTML();
+  if (feature === 'mosques') return mosqueHTML();
   return homeHTML(t);
 }
 function bindFeature(){
   document.querySelectorAll('[data-feature]').forEach(b => b.onclick = () => {
-    tab = 1; feature = b.dataset.feature; azkarPeriod = null; if (feature === 'azkar') loadAzkarFont(); render(); window.scrollTo(0,0);
+    tab = 1; feature = b.dataset.feature; azkarPeriod = null;
+    if (feature === 'azkar') loadAzkarFont();
+    render(); window.scrollTo(0,0);
+    if (feature === 'timetable' && ttState === 'idle') loadTimetable();
+    if (feature === 'mosques' && mosqueState === 'idle') loadMosques();
+    if (feature === 'fasting') ensureTomorrowSehri();
   });
   document.querySelectorAll('[data-azkar-period]').forEach(b => b.onclick = () => { azkarPeriod = b.dataset.azkarPeriod; loadAzkarFont().then(() => { if (feature === 'azkar' && azkarPeriod) render(); }); render(); window.scrollTo(0,0); });
   const azkarChange = document.getElementById('azkar-change');
@@ -850,6 +1299,38 @@ function bindFeature(){
     } catch (e) { qiblaPermission = 'denied'; }
     render();
   });
+  on('city-search', searchCity);
+  on('city-retry', searchCity);
+  const cityInput = document.getElementById('city-input');
+  if (cityInput) cityInput.addEventListener('keydown', e => { if (e.key === 'Enter') searchCity(); });
+  document.querySelectorAll('[data-city]').forEach(b => b.onclick = () => {
+    const c = cityResults && cityResults[+b.dataset.city]; if (c) pickCity(c);
+  });
+  document.querySelectorAll('[data-tt]').forEach(b => b.onclick = () => {
+    const d = new Date(ttYear, ttMonth + (+b.dataset.tt), 1);
+    ttYear = d.getFullYear(); ttMonth = d.getMonth(); ttState = 'idle'; ttRows = null;
+    render(); loadTimetable();
+  });
+  on('tt-retry', () => { ttState = 'idle'; loadTimetable(); });
+  on('tt-download', downloadTimetablePNG);
+  on('fast-today', () => {
+    const k = dateKey(new Date());
+    if (fasting[k]) delete fasting[k]; else fasting[k] = true;
+    saveFasting(); render();
+  });
+  document.querySelectorAll('[data-fast]').forEach(b => b.onclick = () => {
+    const d = new Date(fastYear, fastMonth + (+b.dataset.fast), 1);
+    fastYear = d.getFullYear(); fastMonth = d.getMonth(); render();
+  });
+  document.querySelectorAll('[data-fastday]').forEach(b => b.onclick = () => {
+    const k = b.dataset.fastday;
+    if (fasting[k]) delete fasting[k]; else fasting[k] = true;
+    saveFasting(); render();
+  });
+  document.querySelectorAll('[data-radius]').forEach(b => b.onclick = () => {
+    mosqueRadius = +b.dataset.radius; mosqueState = 'idle'; loadMosques();
+  });
+  on('mosque-retry', loadMosques);
   if (feature === 'qibla') initQibla();
 }
 
@@ -858,7 +1339,7 @@ function render(){
   const appEl = document.getElementById('app');
   ['primary','deep','mid','accent','soft','light','w1','w2','w3','w4','horizon','tint','glow']
     .forEach(k => { appEl.style.setProperty('--'+k, t[k]); document.documentElement.style.setProperty('--'+k, t[k]); });
-  document.documentElement.style.setProperty('--wall', "url('./images/wallpaper-" + t.wall + ".webp?v=25')");
+  document.documentElement.style.setProperty('--wall', "url('./images/wallpaper-" + t.wall + ".webp?v=26')");
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', t.deep);
   appEl.classList.toggle('dark', onboardSlide !== null || (tab === 0 && !feature));
@@ -897,7 +1378,16 @@ function render(){
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; if (tab === 2) render(); });
 window.addEventListener('appinstalled', () => { installPrompt = null; render(); });
 setInterval(() => {
-  if (tab !== 0 || feature || onboardSlide !== null || !day) return;
+  if (onboardSlide !== null || !day) return;
+  if (feature === 'fasting') {
+    const fel = document.getElementById('fast-countdown');
+    if (!fel) return;
+    const ft = +fel.dataset.countdownTo;
+    if (!ft || ft <= Date.now()) { render(); ensureTomorrowSehri(); return; }
+    fel.textContent = countdownText(new Date(ft));
+    return;
+  }
+  if (tab !== 0 || feature) return;
   const el = document.getElementById('countdown');
   if (!el) return;
   const target = +el.dataset.countdownTo;
