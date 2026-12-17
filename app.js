@@ -20,8 +20,10 @@ const METHODS = [
 ];
 const NAMES = {Fajr:'فجر', Sunrise:'طلوعِ آفتاب', Dhuhr:'ظہر', Asr:'عصر', Maghrib:'مغرب', Isha:'عشاء'};
 const FALLBACK = {lat:30.34, lon:73.39, label:'پاکپتن', source:'fallback'};
+const MORE_TAB = 'مزید';  // نئے سیکشن کا نام — محسن کے چننے پر صرف یہی بدلیں
 const ICONS = [
  '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>',
+ '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
  '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>',
  '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'
 ];
@@ -169,14 +171,14 @@ function homeHTML(t){
     return h+'<div class="dcard"><h2>پہلی بار لوکیشن کی اجازت</h2>'
       +'<div class="dnote">درست اوقات کے لیے موبائل کی لوکیشن چاہیے۔ لوکیشن صرف نماز کے اوقات لانے کے لیے استعمال ہوگی۔</div>'
       +'<div class="hbtns"><button class="hbtn gold" id="gps">میری لوکیشن کے اوقات لاؤ</button>'
-      +'<button class="hbtn" id="fallback">پاکپتن کے اوقات دکھاؤ</button></div></div>'+featureGridHTML(t)+'</div>';
+      +'<button class="hbtn" id="fallback">پاکپتن کے اوقات دکھاؤ</button></div></div>'+'</div>';
   }
   if(status==='loading'&&!day){
-    return h+'<div class="dcard"><div class="dnote">'+esc(statusNote||'اوقات لائے جا رہے ہیں…')+'</div></div>'+featureGridHTML(t)+'</div>';
+    return h+'<div class="dcard"><div class="dnote">'+esc(statusNote||'اوقات لائے جا رہے ہیں…')+'</div></div>'+'</div>';
   }
   if(!day){
     return h+'<div class="dcard"><div class="dnote">'+esc(statusNote)+'</div>'
-      +'<button class="hbtn gold wide" id="retry">دوبارہ کوشش کریں</button></div>'+featureGridHTML(t)+'</div>';
+      +'<button class="hbtn gold wide" id="retry">دوبارہ کوشش کریں</button></div>'+'</div>';
   }
   const next=nextPrayer();
   const heroName=next?next.label:(tomorrowFajr?'فجر (کل)':'آج کی نمازیں مکمل');
@@ -188,7 +190,6 @@ function homeHTML(t){
     +(heroDate?'<div class="count" id="countdown">باقی وقت: '+countdownText(heroDate).replace(/^باقی /,'')+'</div>':'')
     +'<div class="herofoot"><span>'+urduDate(dayDateObj())+' • <span class="num" dir="ltr">'+esc(day.timezone)+'</span></span>'
     +'<span>'+(next?(prefs.school?'حنفی':'شافعی'):'عشاء کے بعد کل کی فجر')+'</span></div></div>';
-  h+=featureGridHTML(t);
   h+='<div class="plist">'+Object.keys(NAMES).map(k=>
     '<div class="prow'+(next&&next.k===k?' hot':'')+'"><span class="pname">'+NAMES[k]
     +(next&&next.k===k?' <span class="nextbadge">اگلی نماز</span>':'')+'</span>'
@@ -223,7 +224,7 @@ function aboutHTML(t){
   const h='<div class="wcard aboutcard">'
   +'<img src="./icons/icon-192.png" alt="" width="92" height="92" class="abouticon">'
   +'<div class="abouttitle">اوقاتِ نماز</div>'
-  +'<p class="abouttext">یہ ایپ موبائل کی اصل لوکیشن لے کر مفت AlAdhan سروس سے اسی جگہ کے نماز کے اوقات بتاتی ہے۔ اس میں کراچی میتھڈ، شافعی اور حنفی دونوں اوقات، ہجری تاریخ، اگلی نماز کا کاؤنٹ ڈاؤن، تسبیح، نماز ٹریکر، ہجری اور انگریزی کیلنڈر، مکروہ اوقات، قبلہ کمپاس اور چار خوبصورت تھیمز شامل ہیں۔</p>'
+  +'<p class="abouttext">یہ ایپ موبائل کی اصل لوکیشن لے کر مفت AlAdhan سروس سے اسی جگہ کے نماز کے اوقات بتاتی ہے۔ اس میں کراچی میتھڈ، شافعی اور حنفی دونوں اوقات، ہجری تاریخ، اگلی نماز کا کاؤنٹ ڈاؤن، تسبیح، نماز ٹریکر، ہجری اور انگریزی کیلنڈر، مکروہ اوقات اور قبلہ کمپاس نیچے والے ”'+MORE_TAB+'“ حصے میں ہیں، اور چار خوبصورت تھیمز شامل ہیں۔</p>'
   +'<div class="aboutnote">یہ اذان کے آغاز کے اوقات ہیں، ہر مسجد کی جماعت کا وقت اس کا اپنا ہوتا ہے۔</div></div>'
   +'<div class="wcard credit"><div class="num creditname" dir="ltr">Designed by Hafiz Mohsin Salfi</div>'
   +'<div class="crediturdu">حافظ محسن سلفی</div><hr>'
@@ -257,11 +258,15 @@ const FEATURES = [
   svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg>'}
 ];
 
-function featureGridHTML(t){
-  return '<div class="featgrid">'
-    +FEATURES.map(f=>'<button class="feat" data-feature="'+f.id+'">'
-      +'<span class="featic">'+f.svg+'</span><span class="featn">'+f.n+'</span></button>').join('')
-    +'</div>';
+function moreHTML(){
+  const h='<div class="moregrid">'
+    +FEATURES.map(f=>'<button class="morecard" data-feature="'+f.id+'">'
+      +'<span class="moreic">'+f.svg+'</span>'
+      +'<span class="moretext"><span class="moren">'+f.n+'</span>'
+      +'<span class="mores">'+f.s+'</span></span>'
+      +'<span class="morechev" aria-hidden="true">‹</span></button>').join('')
+    +'</div><div class="note center">یہ سہولتیں مفت ہیں اور ان کا ریکارڈ اسی موبائل میں رہتا ہے</div>';
+  return shell(MORE_TAB+' سہولتیں',h,false);
 }
 function featureShell(title, body, extra){ return shell(title, body, true, extra); }
 
@@ -616,7 +621,7 @@ function featureHTML(t){
 }
 function bindFeature(){
   document.querySelectorAll('[data-feature]').forEach(b => b.onclick = () => {
-    feature = b.dataset.feature; render(); window.scrollTo(0,0);
+    tab = 1; feature = b.dataset.feature; render(); window.scrollTo(0,0);
   });
   document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
     stopQibla(); feature = null; render(); window.scrollTo(0,0);
@@ -683,9 +688,9 @@ function render(){
   const appEl = document.getElementById('app');
   ['primary','deep','mid','accent','soft','light'].forEach(k => appEl.style.setProperty('--'+k, t[k]));
   appEl.classList.toggle('dark', tab === 0 && !feature);
-  document.getElementById('screen').innerHTML =
-    tab === 0 ? (feature ? featureHTML(t) : homeHTML(t)) : tab === 1 ? settingsHTML() : aboutHTML(t);
-  const labels = ['ہوم','سیٹنگز','تعارف'];
+  document.getElementById('screen').innerHTML = feature ? featureHTML(t)
+    : tab === 0 ? homeHTML(t) : tab === 1 ? moreHTML() : tab === 2 ? settingsHTML() : aboutHTML(t);
+  const labels = ['ہوم',MORE_TAB,'سیٹنگز','تعارف'];
   document.getElementById('nav').style.display = feature ? 'none' : 'flex';
   document.getElementById('nav').innerHTML = labels.map((x,i) =>
     '<button class="tab ' + (tab === i ? 'on' : '') + '" data-tab="' + i + '">' + ICONS[i] + x + '</button>').join('');
@@ -711,7 +716,7 @@ function render(){
   });
 }
 
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; if (tab === 1) render(); });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; if (tab === 2) render(); });
 window.addEventListener('appinstalled', () => { installPrompt = null; render(); });
 setInterval(() => { if (tab === 0 && !feature && day) render(); }, 30000);
 
