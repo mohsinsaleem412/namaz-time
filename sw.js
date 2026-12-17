@@ -1,19 +1,19 @@
 /* اوقاتِ نماز service worker: caches the app shell so it opens offline.
    Prayer times themselves are cached by app.js in localStorage with their
    date and place, and are labelled as last-saved when shown offline.
-   v14: code, styles and fonts are network-first so an update (e.g. a new
+   v15: code, styles and fonts are network-first so an update (e.g. a new
    font) reaches phones immediately instead of a stale cached copy being
-   served forever; images/icons stay cache-first. Query strings (?v=14)
+   served forever; images/icons stay cache-first. Query strings (?v=15)
    are ignored when matching the cache so offline still works. */
-const CACHE = 'namaz-time-v14';
+const CACHE = 'namaz-time-v15';
 const SHELL = [
-  './', './index.html', './styles.css?v=14', './app.js?v=14', './manifest.webmanifest',
+  './', './index.html', './styles.css?v=15', './app.js?v=15', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-192.png', './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './fonts/pdms-kalam.woff2',
-  './fonts/pdms-saleem-quranfont.woff2?v=14',
-  './fonts/pdms-saleem-quranfont.ttf?v=14',
+  './fonts/pdms-saleem-quranfont.woff2?v=15',
+  './fonts/pdms-saleem-quranfont.ttf?v=15',
   './images/mosque-header.webp'
 ];
 self.addEventListener('install', event => {
