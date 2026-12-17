@@ -228,7 +228,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .aboutcard .pillbtn.wide{margin-top:14px}
 
 /* صبح و شام کے اذکار — عربی کے لیے الگ کتابی نسخ فونٹ */
-@font-face{font-family:'AzkarArabic';src:url('./fonts/noto-naskh-arabic.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 .azkar-periods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
 .azkar-period{min-height:132px;border:1px solid color-mix(in srgb,var(--primary) 16%,#fff);border-radius:24px;background:linear-gradient(145deg,#fff,var(--soft));color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;box-shadow:0 10px 24px rgba(20,45,30,.08);font-size:17px}
 .azkar-period span{font-size:34px;line-height:1.2;color:var(--mid)}
@@ -237,7 +237,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .azkar-card{background:#fff;border:1px solid #e5e9df;border-radius:20px;padding:15px 15px 11px;box-shadow:0 7px 20px rgba(22,38,28,.055)}
 .azkar-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--primary);font-size:14px}
 .azkar-meta span{background:var(--soft);border-radius:999px;padding:2px 11px 5px;font-size:13px;white-space:nowrap}
-.azkar-ar{font-family:'AzkarArabic','Noto Naskh Arabic',serif;font-size:25px;line-height:2.05;text-align:justify;text-align-last:center;color:#17251e;margin:13px 0 8px;unicode-bidi:plaintext;word-spacing:1px}
+.azkar-ar{font-family:'AzkarArabic',serif;font-size:30px;line-height:2.0;text-align:justify;text-align-last:center;color:#17251e;margin:13px 0 8px;unicode-bidi:plaintext;word-spacing:1px}
 .azkar-ref{border-top:1px solid #edf0e9;padding-top:7px;text-align:left;direction:rtl;color:#64736a;font-size:12.5px;line-height:1.8}
 .azkar-switch{border:1px solid color-mix(in srgb,var(--primary) 25%,#fff);border-radius:999px;padding:6px 14px;background:#fff;color:var(--primary);font-size:13px}
 .azkar-toprow{display:flex;justify-content:center;margin:4px 0 10px}

@@ -1,13 +1,13 @@
 /* اوقاتِ نماز service worker: caches the app shell so it opens offline.
    Prayer times themselves are cached by app.js in localStorage with their
    date and place, and are labelled as last-saved when shown offline. */
-const CACHE = 'namaz-time-v11';
+const CACHE = 'namaz-time-v12';
 const SHELL = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-192.png', './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
-  './fonts/pdms-kalam.woff2', './fonts/noto-naskh-arabic.ttf',
+  './fonts/pdms-kalam.woff2', './fonts/pdms-saleem-quranfont.woff2',
   './images/mosque-header.webp'
 ];
 self.addEventListener('install', event => {
