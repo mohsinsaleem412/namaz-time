@@ -226,7 +226,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .aboutcard .pillbtn.wide{margin-top:14px}
 
 /* صبح و شام کے اذکار — عربی کے لیے الگ کتابی نسخ فونٹ */
-@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=17') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=17') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=18') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=18') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 .azkar-periods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
 .azkar-period{min-height:132px;border:1px solid color-mix(in srgb,var(--primary) 16%,#fff);border-radius:24px;background:linear-gradient(145deg,#fff,var(--soft));color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;box-shadow:0 10px 24px rgba(20,45,30,.08);font-size:17px}
 .azkar-period span{font-size:34px;line-height:1.2;color:var(--mid)}
@@ -243,3 +243,173 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .azkar-toprow.end{justify-content:flex-end;margin-bottom:0}
 
 .azkar-badge{background:var(--soft);color:var(--primary);border:1px solid color-mix(in srgb,var(--primary) 25%,#fff)}
+
+/* ===== Liquid Glass — چاروں تھیمز پر (v18) =====
+   ویڈیو والا انداز: سیر شدہ لہریا وال پیپر (ہر تھیم کا اپنا رنگ)،
+   شیشہ تقریباً شفاف: سفید فل 8٪، backdrop blur + saturate، روشن کنارہ،
+   اوپر سفید اندرونی چمک، نیچے ہلکا سیاہ سایہ، بڑے گول کونے،
+   بھاری بیرونی سایہ نہیں۔ متن والے کارڈز پر تھیم کا ہلکا گہرا رنگ
+   تاکہ سفید متن ہلکی افق پر بھی صاف پڑھا جائے۔ مسجد والی ہیڈر
+   تصویر ہٹا دی ہے تاکہ وال پیپر نظر آئے؛ تھیم کارڈز میں وہی تصویر
+   تھیم کے رنگ کے ساتھ رہتی ہے۔ */
+:root{--primary:#07382d;--deep:#041f19;--mid:#0d5240;--accent:#e7ba54;--soft:#d9eadf;--light:#f3f6ec;
+  --w1:#022c22;--w2:#047857;--w3:#0da678;--w4:#2dd4bf;--horizon:247,231,189;--tint:3,35,27;--glow:#ffe9a8}
+html{background:var(--w1)}
+body{background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:0;background:
+  radial-gradient(120% 36% at 50% 116%,rgba(var(--horizon),.98) 0%,rgba(var(--horizon),.55) 34%,transparent 62%),
+  radial-gradient(90% 30% at 108% 66%,color-mix(in srgb,var(--w4) 95%,transparent) 0%,color-mix(in srgb,var(--w4) 45%,transparent) 42%,transparent 68%),
+  radial-gradient(95% 34% at -12% 34%,color-mix(in srgb,var(--w3) 95%,transparent) 0%,color-mix(in srgb,var(--w3) 45%,transparent) 44%,transparent 70%),
+  radial-gradient(80% 30% at 92% -4%,color-mix(in srgb,var(--w4) 80%,#fff) 0%,color-mix(in srgb,var(--w4) 40%,transparent) 46%,transparent 70%),
+  radial-gradient(85% 32% at 4% 88%,color-mix(in srgb,var(--w3) 85%,transparent) 0%,transparent 66%),
+  linear-gradient(168deg,var(--w1) 0%,var(--w2) 30%,var(--w3) 58%,var(--w4) 84%,color-mix(in srgb,var(--w4) 55%,#fff) 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:0;opacity:.75;pointer-events:none;background:
+  radial-gradient(360px 110px at 80% 18%,rgba(255,255,255,.55),transparent 70%),
+  radial-gradient(440px 130px at 8% 50%,rgba(255,255,255,.42),transparent 70%),
+  radial-gradient(400px 120px at 88% 76%,rgba(255,255,255,.5),transparent 70%),
+  radial-gradient(300px 90px at 30% 96%,rgba(var(--horizon),.65),transparent 70%)}
+
+.nmz{position:relative;z-index:1;background:transparent;color:#fff;box-shadow:none}
+.nmz.dark{background:transparent}
+.home,.phead,.lbody,.onboard{background:transparent}
+.home::before,.onboard::before{display:none}
+.lbody{margin-top:0;border-radius:0}
+.titlerow{margin-bottom:16px}
+.titlerow h1{color:#fff;font-size:40px;text-shadow:0 2px 14px rgba(var(--tint),.45)}
+.onhero{margin:26px 0 30px}
+
+/* ---- شیشے کا مٹیریل ---- */
+.hero,.plist,.dcard,.morecard,.wcard,.wlist,.azkar-card,.azkar-period,.oncard,
+.notepill,.locpill,#nav,.dpill,.backpill,.todaypill,.hbtn,.pillbtn,.radio,.chip,
+.azkar-switch,.segwrap,.arrow,.qstat,.calcell,.onfeat,.aboutnote,.oncredit,.qstatus,.qcenter{
+  background-image:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.06) 42%,rgba(255,255,255,0) 62%);
+  background-color:rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(18px) saturate(170%);
+  backdrop-filter:blur(18px) saturate(170%);
+  border:1px solid rgba(255,255,255,.48);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(var(--tint),.22),
+    inset 1px 0 0 rgba(255,255,255,.38),inset -1px 0 0 rgba(255,255,255,.38),
+    0 8px 24px rgba(var(--tint),.16)}
+/* متن والے کارڈز: تھیم کا ہلکا گہرا رنگ، پڑھنا صاف رہے */
+.azkar-card,.wcard,.wlist,.plist{background-color:rgba(var(--tint),.20)}
+.hero{border-radius:36px}
+.plist,.dcard,.wcard,.wlist,.oncard{border-radius:32px}
+.morecard{border-radius:30px;color:#fff}
+.azkar-card{border-radius:28px}
+.azkar-period{border-radius:30px;color:#fff}
+.azkar-period.evening{color:#fff}
+.azkar-period span{color:#fff}
+#nav{border-radius:999px;margin:14px 14px 0;padding:6px;background-color:rgba(var(--tint),.34)}
+.tab{color:rgba(255,255,255,.88);border-radius:999px;text-shadow:0 1px 6px rgba(var(--tint),.45)}
+.tab.on{background:rgba(255,255,255,.30);border-color:rgba(255,255,255,.65);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(var(--tint),.18)}
+.dpill,.backpill,.todaypill{color:#fff}
+.dpill svg{color:var(--glow)}
+.todaypill{color:var(--glow)}
+.moreic{background:rgba(255,255,255,.26);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(var(--tint),.15),inset 0 0 0 1px rgba(255,255,255,.5)}
+.moren{color:#fff}
+.mores{color:rgba(255,255,255,.82)}
+.morechev{color:rgba(255,255,255,.75)}
+
+/* ---- ہوم ---- */
+.herobadge{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:var(--glow)}
+.heroname{color:#fff}
+.herotime{color:#fff;text-shadow:0 2px 16px rgba(var(--tint),.4)}
+.count{color:rgba(255,255,255,.94)}
+.herofoot{border-top:1px solid rgba(255,255,255,.28);color:rgba(255,255,255,.85)}
+.prow{border-bottom:1px solid rgba(255,255,255,.20)}
+.pname{color:#fff;font-weight:700}
+.ptime{color:#fff}
+.prow.hot{background:rgba(255,255,255,.20)}
+.prow.hot .pname,.prow.hot .ptime{color:var(--glow)}
+.nextbadge{border-color:color-mix(in srgb,var(--glow) 80%,transparent);color:var(--glow);background:rgba(255,255,255,.12)}
+.hbtn{color:#fff;border-radius:999px;background-color:rgba(var(--tint),.22)}
+.hbtn.gold{background-image:linear-gradient(135deg,color-mix(in srgb,var(--glow) 55%,transparent),rgba(255,200,90,.30));
+  background-color:rgba(255,205,100,.28);color:#fff;font-weight:700;border-color:color-mix(in srgb,var(--glow) 70%,#fff)}
+.dcard h2{color:#fff}
+.dnote{color:rgba(255,255,255,.92)}
+.fresh i{background:#5ff2a0}
+
+/* ---- باقی اسکرینز بھی شیشے کی ---- */
+.wcard h2,.sechead,.abouttitle,.crediturdu,.tracklabel,.trackcount,.makname,
+.dhikrtext,.todaynum,.monthtitle,.qturn,.oncard h1{color:#fff}
+.note,.small,.streak,.todaylabel,.targetlabel,.tastarget{color:rgba(255,255,255,.88)}
+.abouttext,.oncard p{color:rgba(255,255,255,.94)}
+.creditname,.contact{color:rgba(255,255,255,.92)}
+.contact a{color:var(--glow);text-decoration:underline}
+hr{border-top:1px solid rgba(255,255,255,.30)}
+.pillbtn{color:#fff;border-radius:999px}
+.pillbtn.on{background:rgba(255,255,255,.88);color:var(--primary);border-color:rgba(255,255,255,.9);font-weight:700}
+.pillbtn.plus{background:rgba(255,255,255,.26);color:#fff}
+.bigbtn,.installhead{background-image:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.10) 55%);
+  background-color:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(var(--tint),.2),0 8px 22px rgba(var(--tint),.18)}
+.radio{color:#fff;border-radius:999px}
+.radio i{border-color:rgba(255,255,255,.75)}
+.radio.on{background-color:rgba(255,255,255,.30);border-color:rgba(255,255,255,.75)}
+.radio.on i{border-color:#fff;background:radial-gradient(circle,#fff 0 42%,transparent 46%)}
+.th{border-radius:26px;border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -26px 30px rgba(var(--tint),.35)}
+.th.on{border-color:var(--glow);box-shadow:0 0 0 2px var(--glow),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -26px 30px rgba(var(--tint),.35)}
+.thactive{color:var(--glow)}
+.chip{color:#fff;border-radius:999px}
+.chip.on{background:rgba(255,255,255,.88);color:var(--primary);border-color:#fff}
+.tapring{background:conic-gradient(var(--glow) calc(var(--p)*1%),rgba(255,255,255,.30) 0)}
+.tapin{background:rgba(255,255,255,.16);color:#fff;
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(var(--tint),.18)}
+.wrow,.weekrow{color:#fff;border-bottom:1px solid rgba(255,255,255,.20)}
+.wtime,.weekday small{color:rgba(255,255,255,.85)}
+.check{border-color:rgba(255,255,255,.8);border-radius:50%}
+.check.on{background:rgba(255,255,255,.9);border-color:#fff;color:var(--primary)}
+.weekrow.on{background:rgba(255,255,255,.16)}
+.dots i{background:rgba(255,255,255,.38)}
+.dots i.on{background:var(--glow)}
+.weekpill{background:rgba(255,255,255,.22);color:#fff}
+.weekpill.full{background:rgba(255,255,255,.88);color:var(--primary)}
+.bar{background:rgba(255,255,255,.28)}
+.bar span{background:var(--glow)}
+.arrow{color:#fff}
+.monthtitle small{color:rgba(255,255,255,.88)}
+.seg{color:rgba(255,255,255,.9)}
+.seg.on{background:rgba(255,255,255,.9);color:var(--primary)}
+.calhead{border-bottom:1px solid rgba(255,255,255,.30)}
+.calhead span{color:rgba(255,255,255,.88)}
+.calcell{color:#fff;border-radius:16px}
+.calcell.hstart{background-color:rgba(255,255,255,.26)}
+.calcell.today{background:rgba(255,255,255,.9);color:var(--primary);box-shadow:inset 0 0 0 2px var(--glow)}
+.calmon{color:var(--glow)}
+.calcell.today .calmon{color:var(--primary)}
+.notepill{color:rgba(255,255,255,.92)}
+.locpill{color:#fff}
+.makicon{background:rgba(255,255,255,.26);color:#fff;border-radius:50%}
+.maktime{color:var(--glow)}
+.makbadge{background:color-mix(in srgb,var(--glow) 28%,transparent);color:var(--glow);border:1px solid color-mix(in srgb,var(--glow) 65%,transparent)}
+.qstatus{color:#fff}
+.qaligned .qstatus{background:rgba(255,255,255,.88);color:var(--primary)}
+.qstat small,.qstat span{color:rgba(255,255,255,.85)}
+.qstat b{color:#fff}
+.qdial{border:1px solid rgba(255,255,255,.55);background:radial-gradient(circle,rgba(255,255,255,.20) 0 58%,rgba(255,255,255,.08) 100%);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(var(--tint),.2),inset 0 0 0 8px rgba(255,255,255,.10)}
+.qtick i{background:rgba(255,255,255,.55)}
+.qtick.big i{background:#fff}
+.qcardinal{color:#fff}
+.qn{color:var(--glow)}
+.qpointer{border-top-color:var(--glow)}
+.onchips span{background:rgba(255,255,255,.24);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.onfeat{color:#fff;border-radius:24px}
+.ondots i{background:rgba(255,255,255,.45)}
+.ondots i.on{background:#fff}
+.abouticon{box-shadow:0 0 0 2px rgba(255,255,255,.7),0 14px 30px rgba(var(--tint),.3)}
+a{color:var(--glow)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--glow)}
+
+/* ---- اذکار ---- */
+.azkar-meta{color:#fff}
+.azkar-meta span,.azkar-badge{background:rgba(255,255,255,.24);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.azkar-ar{color:#fff;text-shadow:0 1px 10px rgba(var(--tint),.35)}
+.azkar-ref{border-top:1px solid rgba(255,255,255,.28);color:rgba(255,255,255,.82)}
+.azkar-switch{color:#fff;border-radius:999px}
