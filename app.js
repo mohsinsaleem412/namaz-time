@@ -38,7 +38,7 @@ let tomorrowFajr = null; // only when today's prayers are over
 let status = 'loading';  // loading | ready | offline-cache | error | need-location
 let statusNote = '';
 let installPrompt = null;
-let feature = null;      // null | tasbeeh | tracker | calendar | makruh
+let feature = null;      // null | tasbeeh | tracker | calendar | makruh | qibla
 let trackerDate = null;  // date key being viewed in the tracker (default today)
 let calYear = null, calMonth = null, calHijriBig = false;
 
@@ -223,7 +223,7 @@ function aboutHTML(t){
   const h='<div class="wcard aboutcard">'
   +'<img src="./icons/icon-192.png" alt="" width="92" height="92" class="abouticon">'
   +'<div class="abouttitle">اوقاتِ نماز</div>'
-  +'<p class="abouttext">یہ ایپ موبائل کی اصل لوکیشن لے کر مفت AlAdhan سروس سے اسی جگہ کے نماز کے اوقات بتاتی ہے۔ اس میں کراچی میتھڈ، شافعی اور حنفی دونوں اوقات، ہجری تاریخ، اگلی نماز کا کاؤنٹ ڈاؤن، تسبیح، نماز ٹریکر، ہجری اور انگریزی کیلنڈر، مکروہ اوقات اور چار خوبصورت تھیمز شامل ہیں۔</p>'
+  +'<p class="abouttext">یہ ایپ موبائل کی اصل لوکیشن لے کر مفت AlAdhan سروس سے اسی جگہ کے نماز کے اوقات بتاتی ہے۔ اس میں کراچی میتھڈ، شافعی اور حنفی دونوں اوقات، ہجری تاریخ، اگلی نماز کا کاؤنٹ ڈاؤن، تسبیح، نماز ٹریکر، ہجری اور انگریزی کیلنڈر، مکروہ اوقات، قبلہ کمپاس اور چار خوبصورت تھیمز شامل ہیں۔</p>'
   +'<div class="aboutnote">یہ اذان کے آغاز کے اوقات ہیں، ہر مسجد کی جماعت کا وقت اس کا اپنا ہوتا ہے۔</div></div>'
   +'<div class="wcard credit"><div class="num creditname" dir="ltr">Designed by Hafiz Mohsin Salfi</div>'
   +'<div class="crediturdu">حافظ محسن سلفی</div><hr>'
@@ -252,7 +252,9 @@ const FEATURES = [
  {id:'calendar', n:'کیلنڈر', s:'ہجری اور انگریزی',
   svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'},
  {id:'makruh', n:'مکروہ اوقات', s:'احتیاط کے اوقات',
-  svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="4.5"/><path d="M12 3v2.5M4.5 6l1.8 1.8M19.5 6l-1.8 1.8M2.5 20.5h19"/></svg>'}
+  svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="4.5"/><path d="M12 3v2.5M4.5 6l1.8 1.8M19.5 6l-1.8 1.8M2.5 20.5h19"/></svg>'},
+ {id:'qibla', n:'قبلہ کمپاس', s:'کعبہ کی سمت',
+  svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg>'}
 ];
 
 function featureGridHTML(t){
@@ -429,11 +431,187 @@ function makruhHTML(t){
   return featureShell('مکروہ اوقات',h);
 }
 
+/* ----- قبلہ کمپاس -----
+   سمت کا حساب اسی جگہ سے ہوتا ہے جو ایپ استعمال کر رہی ہے (GPS، ورنہ پاکپتن)۔
+   کمپاس موبائل کے اپنے سینسر سے چلتا ہے؛ سینسر نہ ہو یا اجازت نہ ملے تو
+   شمال سے درجے دکھا دیے جاتے ہیں۔ سینسر کی درستگی محدود ہوتی ہے۔ */
+const KAABA = {lat:21.4225, lon:39.8262};
+let qiblaHeading = null;     // موبائل کی موجودہ سمت، شمال سے درجے
+let qiblaBearing = null;     // قبلہ کی سمت، شمال سے درجے
+let qiblaAligned = false;
+let qiblaListening = false;
+let qiblaAbsoluteSeen = false;
+let qiblaPermission = 'unknown';  // unknown | granted | denied (صرف iOS پر چاہیے)
+let qiblaTimer = null;
+
+function qiblaCalc(loc){
+  const rad = d => d * Math.PI / 180;
+  const p1 = rad(loc.lat), p2 = rad(KAABA.lat), dl = rad(KAABA.lon - loc.lon);
+  const y = Math.sin(dl);
+  const x = Math.cos(p1) * Math.tan(p2) - Math.sin(p1) * Math.cos(dl);
+  const bearing = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  const a = Math.sin((p2 - p1) / 2) ** 2
+    + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+  return {bearing, distance: 6371 * 2 * Math.asin(Math.sqrt(a))};
+}
+function angleDiff(a, b){ return ((a - b + 540) % 360) - 180; }
+function compassName(h){
+  return ['شمال','شمال مشرق','مشرق','جنوب مشرق','جنوب','جنوب مغرب','مغرب','شمال مغرب'][Math.round(h / 45) % 8];
+}
+function qiblaNeedsPermit(){
+  return typeof DeviceOrientationEvent !== 'undefined'
+    && typeof DeviceOrientationEvent.requestPermission === 'function'
+    && qiblaPermission !== 'granted';
+}
+
+function qiblaHTML(t){
+  const loc = locationNow || FALLBACK;
+  const calc = qiblaCalc(loc);
+  qiblaBearing = calc.bearing;
+  const isGps = !!(locationNow && locationNow.source === 'gps');
+  const locLabel = isGps ? 'میری لوکیشن' : 'پاکپتن';
+  const locNote = isGps ? 'GPS سے لی گئی جگہ' : 'لوکیشن نہیں ملی، اسی جگہ سے حساب ہے';
+  let ticks = '';
+  for (let i = 0; i < 12; i++) {
+    ticks += '<span class="qtick' + (i % 3 === 0 ? ' big' : '')
+      + '" style="transform:rotate(' + (i * 30) + 'deg)"><i></i></span>';
+  }
+  let h = '<div class="locpill"><span>' + PIN + esc(locLabel) + '</span>'
+    + '<span class="small">' + locNote + '</span></div>';
+  h += '<div class="wcard qcard" id="qibla-card">'
+    + '<div class="qstatus" id="qibla-status">کمپاس تیار ہو رہا ہے…</div>'
+    + '<div class="qdialwrap"><div class="qpointer" aria-hidden="true"></div>'
+    + '<div class="qdial" id="qibla-dial">' + ticks
+    + '<span class="qcardinal qn num" dir="ltr">N</span>'
+    + '<span class="qcardinal qe num" dir="ltr">E</span>'
+    + '<span class="qcardinal qs num" dir="ltr">S</span>'
+    + '<span class="qcardinal qw num" dir="ltr">W</span>'
+    + '<div class="qmarkerwrap" style="transform:rotate(' + calc.bearing.toFixed(1) + 'deg)">'
+    + '<div class="qline"></div><div class="qkaaba" id="qibla-marker" title="کعبہ" style="transform:translateX(-50%) rotate('
+    + (-calc.bearing).toFixed(1) + 'deg)"><i></i></div></div>'
+    + '<div class="qcenter"><div class="qkaaba small" id="qibla-center" aria-hidden="true"><i></i></div></div>'
+    + '</div></div>'
+    + '<div class="qturn" id="qibla-turn"></div>'
+    + '<div class="qstats">'
+    + '<div class="qstat"><small>قبلہ کی سمت</small>'
+    + '<b class="num" dir="ltr">' + calc.bearing.toFixed(1) + '°</b>'
+    + '<span>' + compassName(calc.bearing) + ' کی طرف</span></div>'
+    + '<div class="qstat"><small>موجودہ سمت</small>'
+    + '<b class="num" dir="ltr" id="qibla-heading">—</b>'
+    + '<span id="qibla-heading-name">کمپاس کا انتظار</span></div>'
+    + '<div class="qstat"><small>مکہ سے فاصلہ</small>'
+    + '<b class="num" dir="ltr">' + Math.round(calc.distance).toLocaleString('en-US') + '</b>'
+    + '<span>کلومیٹر</span></div>'
+    + '</div>';
+  if (qiblaNeedsPermit() && qiblaPermission !== 'denied') {
+    h += '<button class="bigbtn qpermit" id="qibla-permit">کمپاس آن کریں</button>'
+      + '<div class="note center">فون کمپاس کی اجازت مانگے گا، اجازت دیں تو ڈائل خود گھومے گا۔</div>';
+  }
+  h += '</div>';
+  h += '<div class="wcard"><div class="cardhead"><h2>صحیح سمت کے لیے</h2></div>'
+    + '<div class="note">فون کو سیدھا (زمین کے برابر) پکڑ کر آہستہ گھمائیں۔ اوپر والا سنہری نشان فون کی سمت ہے؛ جب کعبہ والا نشان اس کے نیچے آ جائے تو قبلہ اسی سمت ہے۔</div>'
+    + '<div class="note">سمت ہلتی رہے تو فون کو ہوا میں 8 کی شکل میں چند بار گھمائیں، اس سے کمپاس درست ہو جاتا ہے۔ لوہے، مقناطیس اور بجلی کی تاروں سے دور رہیں۔ موبائل کمپاس کی درستگی محدود ہوتی ہے، اس لیے چند درجے کا فرق آ سکتا ہے۔</div>'
+    + '<button class="pillbtn wide" id="gps">لوکیشن دوبارہ لیں</button></div>';
+  return featureShell('قبلہ کمپاس', h);
+}
+
+function updateQiblaDOM(){
+  const dial = document.getElementById('qibla-dial');
+  if (!dial || qiblaBearing === null) return;
+  const status = document.getElementById('qibla-status');
+  const turn = document.getElementById('qibla-turn');
+  const headingEl = document.getElementById('qibla-heading');
+  const headingName = document.getElementById('qibla-heading-name');
+  const card = document.getElementById('qibla-card');
+  if (qiblaHeading === null) {
+    dial.style.transform = 'rotate(0deg)';
+    if (headingEl) headingEl.textContent = '—';
+    if (headingName) headingName.textContent = 'کمپاس کا انتظار';
+    if (turn) turn.textContent = 'شمال سے ' + qiblaBearing.toFixed(1)
+      + ' درجے (' + compassName(qiblaBearing) + ') کی سمت قبلہ ہے۔';
+    return;
+  }
+  dial.style.transform = 'rotate(' + (-qiblaHeading).toFixed(1) + 'deg)';
+  const marker = document.getElementById('qibla-marker');
+  if (marker) marker.style.transform = 'translateX(-50%) rotate('
+    + (qiblaHeading - qiblaBearing).toFixed(1) + 'deg)';
+  const center = document.getElementById('qibla-center');
+  if (center) center.style.transform = 'rotate(' + qiblaHeading.toFixed(1) + 'deg)';
+  if (headingEl) headingEl.textContent = Math.round(qiblaHeading) + '°';
+  if (headingName) headingName.textContent = compassName(qiblaHeading);
+  const diff = angleDiff(qiblaBearing, qiblaHeading);
+  const aligned = Math.abs(diff) <= 5;
+  if (card) card.classList.toggle('qaligned', aligned);
+  if (status) status.textContent = aligned ? 'قبلہ اسی سمت ہے ✓' : 'کمپاس چل رہا ہے';
+  if (turn) turn.textContent = aligned
+    ? 'قبلہ اسی سمت ہے، اسی رخ نماز پڑھیں۔'
+    : (diff > 0 ? 'دائیں طرف ' : 'بائیں طرف ') + Math.round(Math.abs(diff)) + ' درجے مڑیں۔';
+  if (aligned && !qiblaAligned && navigator.vibrate) navigator.vibrate([70, 50, 70]);
+  qiblaAligned = aligned;
+}
+
+function onQiblaOrientation(e){
+  if (e.type === 'deviceorientationabsolute') qiblaAbsoluteSeen = true;
+  else if (qiblaAbsoluteSeen) return;
+  let h = null;
+  if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) {
+    h = e.webkitCompassHeading;
+  } else if (e.alpha !== null && e.alpha !== undefined && (e.absolute || e.type === 'deviceorientationabsolute')) {
+    h = (360 - e.alpha) % 360;
+  } else return;
+  const screenAngle = (window.screen && screen.orientation && screen.orientation.angle) || 0;
+  h = (h - screenAngle + 360) % 360;
+  qiblaHeading = qiblaHeading === null ? h
+    : (qiblaHeading + angleDiff(h, qiblaHeading) * 0.3 + 360) % 360;
+  if (qiblaTimer) { clearTimeout(qiblaTimer); qiblaTimer = null; }
+  updateQiblaDOM();
+}
+function startQiblaListening(){
+  if (qiblaListening) { updateQiblaDOM(); return; }
+  qiblaListening = true;
+  window.addEventListener('deviceorientationabsolute', onQiblaOrientation);
+  window.addEventListener('deviceorientation', onQiblaOrientation);
+  if (qiblaHeading === null) {
+    qiblaTimer = setTimeout(() => {
+      const status = document.getElementById('qibla-status');
+      if (status && qiblaHeading === null && feature === 'qibla') {
+        status.textContent = 'کمپاس سینسر سے جواب نہیں آیا';
+      }
+    }, 3000);
+  }
+  updateQiblaDOM();
+}
+function stopQibla(){
+  if (!qiblaListening) return;
+  qiblaListening = false;
+  qiblaAligned = false;
+  if (qiblaTimer) { clearTimeout(qiblaTimer); qiblaTimer = null; }
+  window.removeEventListener('deviceorientationabsolute', onQiblaOrientation);
+  window.removeEventListener('deviceorientation', onQiblaOrientation);
+}
+function initQibla(){
+  const status = document.getElementById('qibla-status');
+  if (typeof DeviceOrientationEvent === 'undefined') {
+    if (status) status.textContent = 'اس فون میں کمپاس دستیاب نہیں';
+    updateQiblaDOM();
+    return;
+  }
+  if (qiblaNeedsPermit()) {
+    if (status) status.textContent = qiblaPermission === 'denied'
+      ? 'کمپاس کی اجازت نہیں ملی، درجوں سے سمت دیکھیں'
+      : 'کمپاس کے لیے اجازت چاہیے';
+    updateQiblaDOM();
+    return;
+  }
+  startQiblaListening();
+}
+
 function featureHTML(t){
   if (feature === 'tasbeeh') return tasbeehHTML(t);
   if (feature === 'tracker') return trackerHTML(t);
   if (feature === 'calendar') return calendarHTML(t);
   if (feature === 'makruh') return makruhHTML(t);
+  if (feature === 'qibla') return qiblaHTML(t);
   return homeHTML(t);
 }
 function bindFeature(){
@@ -441,7 +619,7 @@ function bindFeature(){
     feature = b.dataset.feature; render(); window.scrollTo(0,0);
   });
   document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => {
-    feature = null; render(); window.scrollTo(0,0);
+    stopQibla(); feature = null; render(); window.scrollTo(0,0);
   });
   const on = (id, fn) => { const e = document.getElementById(id); if (e) e.onclick = fn; };
   document.querySelectorAll('[data-dhikr]').forEach(b => b.onclick = () => {
@@ -490,6 +668,14 @@ function bindFeature(){
     calHijriBig = b.dataset.calbig === '1'; render();
   });
   on('cal-today', () => { calYear = null; calMonth = null; render(); });
+  on('qibla-permit', async () => {
+    try {
+      const res = await DeviceOrientationEvent.requestPermission();
+      qiblaPermission = res === 'granted' ? 'granted' : 'denied';
+    } catch (e) { qiblaPermission = 'denied'; }
+    render();
+  });
+  if (feature === 'qibla') initQibla();
 }
 
 function render(){
@@ -503,7 +689,7 @@ function render(){
   document.getElementById('nav').style.display = feature ? 'none' : 'flex';
   document.getElementById('nav').innerHTML = labels.map((x,i) =>
     '<button class="tab ' + (tab === i ? 'on' : '') + '" data-tab="' + i + '">' + ICONS[i] + x + '</button>').join('');
-  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = +b.dataset.tab; feature = null; render(); window.scrollTo(0,0); });
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { stopQibla(); tab = +b.dataset.tab; feature = null; render(); window.scrollTo(0,0); });
   bindFeature();
   const on = (id, fn) => { const e = document.getElementById(id); if (e) e.onclick = fn; };
   on('gps', requestLocation);
