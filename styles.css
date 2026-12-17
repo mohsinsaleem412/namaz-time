@@ -226,7 +226,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .aboutcard .pillbtn.wide{margin-top:14px}
 
 /* صبح و شام کے اذکار — عربی کے لیے الگ کتابی نسخ فونٹ */
-@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=18') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=18') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=19') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=19') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 .azkar-periods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
 .azkar-period{min-height:132px;border:1px solid color-mix(in srgb,var(--primary) 16%,#fff);border-radius:24px;background:linear-gradient(145deg,#fff,var(--soft));color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;box-shadow:0 10px 24px rgba(20,45,30,.08);font-size:17px}
 .azkar-period span{font-size:34px;line-height:1.2;color:var(--mid)}
@@ -257,13 +257,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 html{background:var(--w1)}
 body{background:transparent}
 body::before{content:"";position:fixed;inset:0;z-index:0;background:
-  radial-gradient(120% 36% at 50% 116%,rgba(var(--horizon),.98) 0%,rgba(var(--horizon),.55) 34%,transparent 62%),
-  radial-gradient(90% 30% at 108% 66%,color-mix(in srgb,var(--w4) 95%,transparent) 0%,color-mix(in srgb,var(--w4) 45%,transparent) 42%,transparent 68%),
-  radial-gradient(95% 34% at -12% 34%,color-mix(in srgb,var(--w3) 95%,transparent) 0%,color-mix(in srgb,var(--w3) 45%,transparent) 44%,transparent 70%),
-  radial-gradient(80% 30% at 92% -4%,color-mix(in srgb,var(--w4) 80%,#fff) 0%,color-mix(in srgb,var(--w4) 40%,transparent) 46%,transparent 70%),
-  radial-gradient(85% 32% at 4% 88%,color-mix(in srgb,var(--w3) 85%,transparent) 0%,transparent 66%),
-  linear-gradient(168deg,var(--w1) 0%,var(--w2) 30%,var(--w3) 58%,var(--w4) 84%,color-mix(in srgb,var(--w4) 55%,#fff) 100%)}
-body::after{content:"";position:fixed;inset:0;z-index:0;opacity:.75;pointer-events:none;background:
+  linear-gradient(180deg,rgba(var(--tint),.44) 0%,rgba(var(--tint),.30) 34%,rgba(var(--tint),.40) 62%,rgba(var(--tint),.64) 100%),
+  var(--wall,none) center/cover no-repeat,
+  linear-gradient(168deg,var(--w1),var(--w2) 45%,var(--w3) 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:0;opacity:.35;pointer-events:none;background:
   radial-gradient(360px 110px at 80% 18%,rgba(255,255,255,.55),transparent 70%),
   radial-gradient(440px 130px at 8% 50%,rgba(255,255,255,.42),transparent 70%),
   radial-gradient(400px 120px at 88% 76%,rgba(255,255,255,.5),transparent 70%),
@@ -291,7 +288,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;opacity:.75;pointer-even
     inset 1px 0 0 rgba(255,255,255,.38),inset -1px 0 0 rgba(255,255,255,.38),
     0 8px 24px rgba(var(--tint),.16)}
 /* متن والے کارڈز: تھیم کا ہلکا گہرا رنگ، پڑھنا صاف رہے */
-.azkar-card,.wcard,.wlist,.plist{background-color:rgba(var(--tint),.20)}
+.azkar-card,.wcard,.wlist,.plist{background-color:rgba(var(--tint),.28)}
 .hero{border-radius:36px}
 .plist,.dcard,.wcard,.wlist,.oncard{border-radius:32px}
 .morecard{border-radius:30px;color:#fff}
@@ -299,7 +296,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;opacity:.75;pointer-even
 .azkar-period{border-radius:30px;color:#fff}
 .azkar-period.evening{color:#fff}
 .azkar-period span{color:#fff}
-#nav{border-radius:999px;margin:14px 14px 0;padding:6px;background-color:rgba(var(--tint),.34)}
+#nav{border-radius:999px;margin:14px 14px 0;padding:6px;background-color:rgba(var(--tint),.48)}
 .tab{color:rgba(255,255,255,.88);border-radius:999px;text-shadow:0 1px 6px rgba(var(--tint),.45)}
 .tab.on{background:rgba(255,255,255,.30);border-color:rgba(255,255,255,.65);color:#fff;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(var(--tint),.18)}

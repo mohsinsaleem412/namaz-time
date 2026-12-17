@@ -10,13 +10,13 @@
    گہرا رنگ (rgb)، glow سنہری/روشن لہجہ۔ شیشہ خود بے رنگ رہتا ہے،
    رنگ وال پیپر سے آتا ہے — چاروں تھیمز پر یہی انداز لاگو ہے۔ */
 const THEMES = [
- {name:'زمردی رات', primary:'#07382d', deep:'#041f19', mid:'#0d5240', accent:'#e7ba54', soft:'#d9eadf', light:'#f3f6ec', grad:'linear-gradient(150deg,#0d6a50,#07382d 55%,#041f19)',
+ {name:'زمردی رات', wall:'emerald', primary:'#07382d', deep:'#041f19', mid:'#0d5240', accent:'#e7ba54', soft:'#d9eadf', light:'#f3f6ec', grad:'linear-gradient(150deg,#0d6a50,#07382d 55%,#041f19)',
   w1:'#022c22', w2:'#047857', w3:'#0da678', w4:'#2dd4bf', horizon:'247,231,189', tint:'3,35,27', glow:'#ffe9a8'},
- {name:'سنہری غروب', primary:'#571c35', deep:'#2c0d20', mid:'#7a2b45', accent:'#f2b75c', soft:'#f3ddd2', light:'#faf1e9', grad:'linear-gradient(150deg,#c96a4a,#571c35 55%,#2c0d20)',
+ {name:'سنہری غروب', wall:'sunset', primary:'#571c35', deep:'#2c0d20', mid:'#7a2b45', accent:'#f2b75c', soft:'#f3ddd2', light:'#faf1e9', grad:'linear-gradient(150deg,#c96a4a,#571c35 55%,#2c0d20)',
   w1:'#2c0d20', w2:'#8a2145', w3:'#d14d2e', w4:'#f59e0b', horizon:'255,232,194', tint:'44,13,32', glow:'#ffd9a0'},
- {name:'نیلی سحر', primary:'#0a3558', deep:'#051b31', mid:'#114e7c', accent:'#7fd4ea', soft:'#d7e9f2', light:'#eef4f7', grad:'linear-gradient(150deg,#1b7fa6,#0a3558 55%,#051b31)',
+ {name:'نیلی سحر', wall:'blue', primary:'#0a3558', deep:'#051b31', mid:'#114e7c', accent:'#7fd4ea', soft:'#d7e9f2', light:'#eef4f7', grad:'linear-gradient(150deg,#1b7fa6,#0a3558 55%,#051b31)',
   w1:'#0a2a9e', w2:'#0b4ad8', w3:'#12a8dc', w4:'#37c8e8', horizon:'250,236,205', tint:'7,32,105', glow:'#ffe9a8'},
- {name:'شاہی جامنی', primary:'#371a63', deep:'#1b0d38', mid:'#4d2785', accent:'#e3bd6a', soft:'#e4dbf2', light:'#f4f0f8', grad:'linear-gradient(150deg,#6d3bb0,#371a63 55%,#1b0d38)',
+ {name:'شاہی جامنی', wall:'purple', primary:'#371a63', deep:'#1b0d38', mid:'#4d2785', accent:'#e3bd6a', soft:'#e4dbf2', light:'#f4f0f8', grad:'linear-gradient(150deg,#6d3bb0,#371a63 55%,#1b0d38)',
   w1:'#1b0d38', w2:'#4c1d95', w3:'#7c3aed', w4:'#c084fc', horizon:'243,232,255', tint:'27,13,56', glow:'#ffe9a8'}
 ];
 const METHODS = [
@@ -237,7 +237,7 @@ function settingsHTML(){
     +METHODS.map(m=>'<button class="radio '+(prefs.method===m.v?'on':'')+'" data-method="'+m.v+'" title="'+esc(m.n)+'"><span>'+esc(m.s)+'</span><i></i></button>').join('')
     +'<div class="note">پاکستان کے لیے کراچی والا طریقہ درست ہے۔</div></div>';
   h+='<div class="wcard"><div class="cardhead"><h2>تھیمز</h2><span class="small">پوری ایپ پر لاگو ہوتی ہے</span></div>'
-    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:linear-gradient(165deg,'+x.mid+'3d,'+x.primary+'7a 58%,'+x.deep+'b8),url(./images/mosque-header.webp) 74% 82%/185% auto no-repeat"><span class="thname">'+x.name+'</span>'
+    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:linear-gradient(165deg,'+x.mid+'3d,'+x.primary+'7a 58%,'+x.deep+'b8),url(./images/wallpaper-'+x.wall+'.webp?v=19) center 72%/cover no-repeat"><span class="thname">'+x.name+'</span>'
       +(prefs.theme===i?'<span class="thactive">فعال</span>':'')+'</button>').join('')+'</div></div>';
   h+='<div class="wcard">';
   if(installed) h+='<div class="installhead">یہ ایپ پہلے سے انسٹال ہے</div>';
@@ -802,6 +802,7 @@ function render(){
   const appEl = document.getElementById('app');
   ['primary','deep','mid','accent','soft','light','w1','w2','w3','w4','horizon','tint','glow']
     .forEach(k => { appEl.style.setProperty('--'+k, t[k]); document.documentElement.style.setProperty('--'+k, t[k]); });
+  document.documentElement.style.setProperty('--wall', "url('./images/wallpaper-" + t.wall + ".webp?v=19')");
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', t.deep);
   appEl.classList.toggle('dark', onboardSlide !== null || (tab === 0 && !feature));
