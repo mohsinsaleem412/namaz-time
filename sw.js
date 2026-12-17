@@ -3,17 +3,17 @@
    date and place, and are labelled as last-saved when shown offline.
    v16: code, styles and fonts are network-first so an update (e.g. a new
    font) reaches phones immediately instead of a stale cached copy being
-   served forever; images/icons stay cache-first. Query strings (?v=16)
+   served forever; images/icons stay cache-first. Query strings (?v=17)
    are ignored when matching the cache so offline still works. */
-const CACHE = 'namaz-time-v16';
+const CACHE = 'namaz-time-v17';
 const SHELL = [
-  './', './index.html', './styles.css?v=16', './app.js?v=16', './manifest.webmanifest',
+  './', './index.html', './styles.css?v=17', './app.js?v=17', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-192.png', './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './fonts/pdms-kalam.woff2',
-  './fonts/pdms-saleem-quranfont.woff2?v=16',
-  './fonts/pdms-saleem-quranfont.ttf?v=16',
+  './fonts/pdms-saleem-quranfont.woff2?v=17',
+  './fonts/pdms-saleem-quranfont.ttf?v=17',
   './images/mosque-header.webp'
 ];
 self.addEventListener('install', event => {

@@ -33,11 +33,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 /* مزید سہولتیں */
 .moregrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
 .morecard{display:flex;align-items:center;gap:9px;min-width:0;text-align:right;background:rgba(255,255,255,.92);border:1px solid #e2e7da;border-radius:26px;padding:15px 12px 13px;box-shadow:0 14px 34px rgba(30,45,38,.07);color:#17211c}
-.morecard:last-of-type{grid-column:1/-1}
 .morecard:active{transform:scale(.98)}
 .moreic{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--soft);color:var(--primary);line-height:0;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 55%,transparent)}
 .moretext{flex:1;min-width:0}
-.moren{display:block;font-size:16px;font-weight:700;line-height:1.85;color:var(--primary);white-space:nowrap}
+.moren{display:block;font-size:16px;font-weight:700;line-height:1.75;color:var(--primary)}
 .mores{display:block;font-size:12.5px;line-height:1.8;color:#6a766e;white-space:nowrap}
 .morechev{flex:0 0 auto;font-size:22px;line-height:1;color:#9aa79d}
 .plist{margin-top:14px;border:1px solid rgba(255,255,255,.15);border-radius:28px;overflow:hidden;background:rgba(255,255,255,.045)}
@@ -216,7 +215,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .onchips span{background:var(--soft);color:var(--primary);border-radius:999px;padding:1px 16px 7px;font-size:14px;font-weight:700;line-height:1.85}
 .onfeats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .onfeat{display:flex;align-items:center;gap:9px;background:#f2f4ee;border:1px solid #e7eae0;border-radius:20px;padding:8px 11px;font-size:14.5px;font-weight:700;line-height:1.85;color:var(--primary);text-align:right}
-.onfeat:last-child{grid-column:1/-1}
 .onfeat .moreic{flex-basis:40px;width:40px;height:40px}
 .oncredit{background:var(--soft);border-radius:20px;padding:10px 12px 6px}
 .ondots{display:flex;gap:7px;justify-content:center;margin:auto 0 14px;padding-top:18px}
@@ -228,7 +226,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .aboutcard .pillbtn.wide{margin-top:14px}
 
 /* صبح و شام کے اذکار — عربی کے لیے الگ کتابی نسخ فونٹ */
-@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=16') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=16') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=17') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=17') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 .azkar-periods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
 .azkar-period{min-height:132px;border:1px solid color-mix(in srgb,var(--primary) 16%,#fff);border-radius:24px;background:linear-gradient(145deg,#fff,var(--soft));color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;box-shadow:0 10px 24px rgba(20,45,30,.08);font-size:17px}
 .azkar-period span{font-size:34px;line-height:1.2;color:var(--mid)}
