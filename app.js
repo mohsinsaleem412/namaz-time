@@ -278,7 +278,7 @@ function settingsHTML(){
     +'<div class="note methodnote">آپ کے علاقے کے لیے مستند طریقہ: <b>'+esc(recName)+'</b> ★<br>'
     +'اوقات آپ کی اصل جگہ (GPS) پر اسی طریقے کے سرکاری زاویوں سے حساب ہوتے ہیں؛ پاکستان میں کراچی والا مستند ہے۔ طریقہ بدلنے سے اوقات اسی طریقے کے زاویوں سے دوبارہ حساب ہوتے ہیں، اور آپ کا اپنا منتخب طریقہ خود نہیں بدلتا۔</div></div>';
   h+='<div class="wcard setcard"><div class="cardhead"><h2>تھیمز</h2><span class="small">پوری ایپ پر لاگو ہوتی ہے</span></div>'
-    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:linear-gradient(165deg,'+x.mid+'3d,'+x.primary+'7a 58%,'+x.deep+'b8),url(./images/wallpaper-'+x.wall+'.webp?v=24) center 72%/cover no-repeat"><span class="thname">'+x.name+'</span>'
+    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:linear-gradient(165deg,'+x.mid+'3d,'+x.primary+'7a 58%,'+x.deep+'b8),url(./images/wallpaper-'+x.wall+'.webp?v=25) center 72%/cover no-repeat"><span class="thname">'+x.name+'</span>'
       +(prefs.theme===i?'<span class="thactive">✓ فعال</span>':'')+'</button>').join('')+'</div></div>';
   h+='<div class="wcard">';
   if(installed) h+='<div class="installhead">یہ ایپ پہلے سے انسٹال ہے</div>';
@@ -858,7 +858,7 @@ function render(){
   const appEl = document.getElementById('app');
   ['primary','deep','mid','accent','soft','light','w1','w2','w3','w4','horizon','tint','glow']
     .forEach(k => { appEl.style.setProperty('--'+k, t[k]); document.documentElement.style.setProperty('--'+k, t[k]); });
-  document.documentElement.style.setProperty('--wall', "url('./images/wallpaper-" + t.wall + ".webp?v=24')");
+  document.documentElement.style.setProperty('--wall', "url('./images/wallpaper-" + t.wall + ".webp?v=25')");
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', t.deep);
   appEl.classList.toggle('dark', onboardSlide !== null || (tab === 0 && !feature));

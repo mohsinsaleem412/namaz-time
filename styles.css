@@ -226,7 +226,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .aboutcard .pillbtn.wide{margin-top:14px}
 
 /* صبح و شام کے اذکار — عربی کے لیے الگ کتابی نسخ فونٹ */
-@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=24') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=24') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=25') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=25') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 .azkar-periods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
 .azkar-period{min-height:132px;border:1px solid color-mix(in srgb,var(--primary) 16%,#fff);border-radius:24px;background:linear-gradient(145deg,#fff,var(--soft));color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;box-shadow:0 10px 24px rgba(20,45,30,.08);font-size:17px}
 .azkar-period span{font-size:34px;line-height:1.2;color:var(--mid)}
@@ -552,3 +552,39 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--glow)}
 .setcard .methodnote{font-size:13px;line-height:2}
 .setcard .methodnote b{color:var(--glow)}
 @media(max-width:360px){.mbadge{font-size:9.5px;padding:0 5px 3px}}
+
+/* ===== v25: ہر تھیم پر متن واضح — گہرا/مدھم متن سفید =====
+   تعارف والا نوٹ پرانے ہلکے انداز کا گہرا رنگ لیے ہوئے تھا، شیشے پر
+   پڑھا نہیں جاتا تھا۔ پوری ایپ جانچی: چھوٹے نوٹ/ذیلی متن کی شفافیت
+   بڑھائی، گزری نمازیں ہلکی مگر پڑھی جانے والی، سنہرے لہجے پر گہرا
+   سایہ تاکہ روشن وال پیپر پر بھی صاف نظر آئے۔ سفید پس منظر والے
+   منتخب بٹنوں پر گہرا متن ویسا ہی ہے، وہاں وہی پڑھا جاتا ہے۔ */
+.aboutnote{color:#fff;background-color:rgba(var(--tint),.30);
+  text-shadow:0 1px 8px rgba(var(--tint),.45)}
+.note,.small,.streak,.todaylabel,.targetlabel,.tastarget,
+.mores,.msub,.pwdate,.azkar-ref,.qstat small,.qstat span,
+.wtime,.weekday small,.monthtitle small,.calhead span,
+.herofoot,.pwfoot,.tashead,.dnote{color:rgba(255,255,255,.94)}
+.abouttext,.oncard p,.notepill,.count,.pwcount,.pwhijri{color:rgba(255,255,255,.97)}
+.morechev{color:rgba(255,255,255,.92)}
+.calsmall{opacity:.92}
+.pcard.passed{opacity:.82}
+.tab{color:rgba(255,255,255,.94)}
+.seg{color:rgba(255,255,255,.95)}
+/* سنہرا لہجہ: روشن پس منظر پر بھی پڑھا جائے، اس لیے گہرا سایہ ساتھ */
+.herobadge,.todaypill,.pwtime,.maktime,.calmon,.tasdone,
+.contact a,.setcard .methodnote b,.thactive,.qn,.dpill svg,
+.pwcity svg,.nextbadge,.prow.hot .pname,.prow.hot .ptime,
+.pcard.hot .pcname,.pcard.hot .pctime,.mcard.on .mname,.mcard.on .micon{
+  text-shadow:0 1px 7px rgba(var(--tint),.75),0 1px 2px rgba(var(--tint),.65)}
+.herobadge,.todaypill{background-color:rgba(var(--tint),.38)}
+.makbadge{color:#fff;background-color:rgba(var(--tint),.45);
+  text-shadow:0 1px 7px rgba(var(--tint),.75)}
+.hbtn.gold{background-color:rgba(var(--tint),.40);color:#fff;
+  text-shadow:0 1px 7px rgba(var(--tint),.7)}
+/* شام کے اذکار والا کارڈ پرانے ہلکے پس منظر پر سفید متن لیے تھا، نظر نہیں آتا تھا */
+.azkar-period.evening{color:#fff;background-color:rgba(var(--tint),.42);
+  background-image:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.08) 55%,rgba(var(--tint),.25));
+  text-shadow:0 1px 8px rgba(var(--tint),.55)}
+.azkar-period{color:#fff;background-color:rgba(var(--tint),.34);
+  text-shadow:0 1px 8px rgba(var(--tint),.55)}
