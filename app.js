@@ -43,6 +43,24 @@ let installPrompt = null;
 let feature = null;      // null | tasbeeh | tracker | calendar | makruh | qibla
 let trackerDate = null;  // date key being viewed in the tracker (default today)
 let calYear = null, calMonth = null, calHijriBig = false;
+/* پہلی بار کا تعارف: صرف نئے صارف کو۔ جس کے پاس پہلے سے کوئی namaz-* ریکارڈ
+   ہو وہ پرانا صارف ہے، اسے خاموشی سے onboarded مان لیں، تعارف نہ دکھائیں۔ */
+let onboardSlide = null;   // null | 0 | 1 | 2
+let onboardFrom = null;    // null (پہلی بار) | 'about' (تعارف سے دوبارہ)
+try {
+  if (!localStorage.getItem('namaz-onboarded')) {
+    const existing = ['namaz-prefs','namaz-location','namaz-cache','namaz-tasbeeh','namaz-tracker']
+      .some(k => localStorage.getItem(k));
+    if (existing) localStorage.setItem('namaz-onboarded', '1');
+    else onboardSlide = 0;
+  }
+} catch(e) { onboardSlide = 0; }
+function finishOnboard(){
+  try { localStorage.setItem('namaz-onboarded', '1'); } catch(e){}
+  tab = onboardFrom === 'about' ? 3 : 0;
+  onboardSlide = null; onboardFrom = null; feature = null;
+  render(); window.scrollTo(0,0);
+}
 
 function savePrefs(){ try{ localStorage.setItem('namaz-prefs', JSON.stringify(prefs)); }catch(e){} }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -225,7 +243,8 @@ function aboutHTML(t){
   +'<img src="./icons/icon-192.png" alt="" width="92" height="92" class="abouticon">'
   +'<div class="abouttitle">اوقاتِ نماز</div>'
   +'<p class="abouttext">یہ ایپ موبائل کی اصل لوکیشن لے کر مفت AlAdhan سروس سے اسی جگہ کے نماز کے اوقات بتاتی ہے۔ اس میں کراچی میتھڈ، شافعی اور حنفی دونوں اوقات، ہجری تاریخ، اگلی نماز کا کاؤنٹ ڈاؤن، تسبیح، نماز ٹریکر، ہجری اور انگریزی کیلنڈر، مکروہ اوقات اور قبلہ کمپاس نیچے والے ”'+MORE_TAB+'“ حصے میں ہیں، اور چار خوبصورت تھیمز شامل ہیں۔</p>'
-  +'<div class="aboutnote">یہ اذان کے آغاز کے اوقات ہیں، ہر مسجد کی جماعت کا وقت اس کا اپنا ہوتا ہے۔</div></div>'
+  +'<div class="aboutnote">یہ اذان کے آغاز کے اوقات ہیں، ہر مسجد کی جماعت کا وقت اس کا اپنا ہوتا ہے۔</div>'
+  +'<button class="pillbtn wide" id="onboard-again">ایپ کا تعارف دوبارہ دیکھیں</button></div>'
   +'<div class="wcard credit"><div class="num creditname" dir="ltr">Designed by Hafiz Mohsin Salfi</div>'
   +'<div class="crediturdu">حافظ محسن سلفی</div><hr>'
   +'<div class="contact">رابطہ: <a class="num" dir="ltr" href="mailto:mohsinsaleem412@gmail.com">mohsinsaleem412@gmail.com</a></div></div>';
@@ -269,6 +288,32 @@ function moreHTML(){
   return shell(MORE_TAB+' سہولتیں',h,false);
 }
 function featureShell(title, body, extra){ return shell(title, body, true, extra); }
+
+/* ----- پہلی بار کا تعارف (3 سلائیڈز) ----- */
+function onboardingHTML(){
+  const slides = [
+    {badge:'خوش آمدید', title:'اوقاتِ نماز',
+     text:'اپنی جگہ کے درست نماز اوقات، اگلی نماز اور اس میں باقی وقت، ہجری تاریخ کے ساتھ۔ لوکیشن کی اجازت دیں تو اوقات آپ کی اصل جگہ کے آئیں گے۔',
+     body:'<div class="onchips">'+['فجر','ظہر','عصر','مغرب','عشاء'].map(n=>'<span>'+n+'</span>').join('')+'</div>'},
+    {badge:'نیچے والا ”'+MORE_TAB+'“ حصہ', title:MORE_TAB+' سہولتیں',
+     text:'پانچ مفت سہولتیں ایک ہی جگہ، اور ان کا ریکارڈ اسی موبائل میں رہتا ہے۔',
+     body:'<div class="onfeats">'+FEATURES.map(f=>'<span class="onfeat"><span class="moreic">'+f.svg+'</span>'+f.n+'</span>').join('')+'</div>'},
+    {badge:'اپنی پسند', title:'سیٹنگز',
+     text:'شافعی یا حنفی اوقات، حساب کا طریقہ اور چار خوبصورت تھیمز، جو پوری ایپ پر لاگو ہوتی ہیں۔ ایپ موبائل پر انسٹال بھی ہو سکتی ہے۔',
+     body:'<div class="oncredit"><div class="num creditname" dir="ltr">Designed by Hafiz Mohsin Salfi</div>'
+       +'<div class="crediturdu">حافظ محسن سلفی</div></div>'}
+  ];
+  const s = slides[onboardSlide] || slides[0];
+  const last = onboardSlide >= slides.length - 1;
+  return '<div class="onboard"><div class="onhero">'
+    +'<img src="./icons/icon-192.png" alt="" width="92" height="92" class="abouticon">'
+    +'<span class="herobadge">'+s.badge+'</span></div>'
+    +'<div class="oncard"><h1>'+s.title+'</h1><p>'+s.text+'</p>'+s.body
+    +'<div class="ondots">'+slides.map((x,i)=>'<i class="'+(i===onboardSlide?'on':'')+'"></i>').join('')+'</div>'
+    +'<div class="onbtns"><button class="pillbtn" id="onboard-skip">چھوڑیں</button>'
+    +'<button class="bigbtn onnext" id="onboard-next">'+(last?'شروع کریں':'اگلا')+'</button></div>'
+    +'</div></div>';
+}
 
 /* ----- تسبیح ----- */
 const ADHKAR = [
@@ -687,16 +732,20 @@ function render(){
   const t = THEMES[prefs.theme] || THEMES[0];
   const appEl = document.getElementById('app');
   ['primary','deep','mid','accent','soft','light'].forEach(k => appEl.style.setProperty('--'+k, t[k]));
-  appEl.classList.toggle('dark', tab === 0 && !feature);
-  document.getElementById('screen').innerHTML = feature ? featureHTML(t)
+  appEl.classList.toggle('dark', onboardSlide !== null || (tab === 0 && !feature));
+  document.getElementById('screen').innerHTML = onboardSlide !== null ? onboardingHTML()
+    : feature ? featureHTML(t)
     : tab === 0 ? homeHTML(t) : tab === 1 ? moreHTML() : tab === 2 ? settingsHTML() : aboutHTML(t);
   const labels = ['ہوم',MORE_TAB,'سیٹنگز','تعارف'];
-  document.getElementById('nav').style.display = feature ? 'none' : 'flex';
+  document.getElementById('nav').style.display = (feature || onboardSlide !== null) ? 'none' : 'flex';
   document.getElementById('nav').innerHTML = labels.map((x,i) =>
     '<button class="tab ' + (tab === i ? 'on' : '') + '" data-tab="' + i + '">' + ICONS[i] + x + '</button>').join('');
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { stopQibla(); tab = +b.dataset.tab; feature = null; render(); window.scrollTo(0,0); });
   bindFeature();
   const on = (id, fn) => { const e = document.getElementById(id); if (e) e.onclick = fn; };
+  on('onboard-next', () => { if (onboardSlide >= 2) finishOnboard(); else { onboardSlide++; render(); window.scrollTo(0,0); } });
+  on('onboard-skip', finishOnboard);
+  on('onboard-again', () => { onboardFrom = 'about'; onboardSlide = 0; render(); window.scrollTo(0,0); });
   on('gps', requestLocation);
   on('retry', loadTimes);
   on('fallback', () => { locationNow = FALLBACK; loadTimes(); });
@@ -718,7 +767,7 @@ function render(){
 
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; if (tab === 2) render(); });
 window.addEventListener('appinstalled', () => { installPrompt = null; render(); });
-setInterval(() => { if (tab === 0 && !feature && day) render(); }, 30000);
+setInterval(() => { if (tab === 0 && !feature && onboardSlide === null && day) render(); }, 30000);
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

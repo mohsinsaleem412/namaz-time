@@ -1,7 +1,7 @@
 /* اوقاتِ نماز service worker: caches the app shell so it opens offline.
    Prayer times themselves are cached by app.js in localStorage with their
    date and place, and are labelled as last-saved when shown offline. */
-const CACHE = 'namaz-time-v9';
+const CACHE = 'namaz-time-v10';
 const SHELL = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
