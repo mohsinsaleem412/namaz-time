@@ -279,7 +279,7 @@ function settingsHTML(){
     +'<div class="note methodnote">آپ کے علاقے کے لیے مستند طریقہ: <b>'+esc(recName)+'</b> ★<br>'
     +'اوقات آپ کی اصل جگہ (GPS) پر اسی طریقے کے سرکاری زاویوں سے حساب ہوتے ہیں؛ پاکستان میں کراچی والا مستند ہے۔ طریقہ بدلنے سے اوقات اسی طریقے کے زاویوں سے دوبارہ حساب ہوتے ہیں، اور آپ کا اپنا منتخب طریقہ خود نہیں بدلتا۔</div></div>';
   h+='<div class="wcard setcard"><div class="cardhead"><h2>تھیمز</h2><span class="small">پوری ایپ پر لاگو ہوتی ہے</span></div>'
-    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:linear-gradient(165deg,'+x.mid+'3d,'+x.primary+'7a 58%,'+x.deep+'b8),url(./images/wallpaper-'+x.wall+'.webp?v=26) center 72%/cover no-repeat"><span class="thname">'+x.name+'</span>'
+    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:linear-gradient(165deg,'+x.mid+'3d,'+x.primary+'7a 58%,'+x.deep+'b8),url(./images/wallpaper-'+x.wall+'.webp?v=27) center 72%/cover no-repeat"><span class="thname">'+x.name+'</span>'
       +(prefs.theme===i?'<span class="thactive">✓ فعال</span>':'')+'</button>').join('')+'</div></div>';
   h+='<div class="wcard">';
   if(installed) h+='<div class="installhead">یہ ایپ پہلے سے انسٹال ہے</div>';
@@ -330,7 +330,7 @@ const FEATURES = [
   svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 4.5v17M9 7h7M9 11h7M9 15h5"/></svg>'},
  {id:'city', n:'شہر تلاش', s:'کسی شہر کے اوقات',
   svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg>'},
- {id:'timetable', n:'مہینے کا ٹائم ٹیبل', s:'پورا مہینہ ایک نظر میں',
+ {id:'timetable', n:'مہینے کا ٹائم ٹیبل', s:'پورا مہینہ',
   svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 9.5h18M3 15h18M9 9.5V21M15.5 9.5V21"/></svg>'},
  {id:'fasting', n:'روزہ ٹریکر', s:'سحری و افطاری',
   svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 15.5A8.5 8.5 0 1 1 8.5 4a7 7 0 0 0 11.5 11.5Z"/><path d="M17.5 3.5v3M16 5h3"/></svg>'},
@@ -1339,7 +1339,7 @@ function render(){
   const appEl = document.getElementById('app');
   ['primary','deep','mid','accent','soft','light','w1','w2','w3','w4','horizon','tint','glow']
     .forEach(k => { appEl.style.setProperty('--'+k, t[k]); document.documentElement.style.setProperty('--'+k, t[k]); });
-  document.documentElement.style.setProperty('--wall', "url('./images/wallpaper-" + t.wall + ".webp?v=26')");
+  document.documentElement.style.setProperty('--wall', "url('./images/wallpaper-" + t.wall + ".webp?v=27')");
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', t.deep);
   appEl.classList.toggle('dark', onboardSlide !== null || (tab === 0 && !feature));

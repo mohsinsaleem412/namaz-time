@@ -643,3 +643,25 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--glow)}
 .mosquerow .wname{display:flex;align-items:center;gap:9px;min-width:0}
 .mosquerow svg{color:var(--glow);flex:0 0 auto}
 .mosquedist{color:var(--glow);font-weight:800;white-space:nowrap;font-size:15px}
+
+/* ===== v27: مزید کارڈز کا متن کارڈ کے اندر =====
+   مسئلہ: .mores پر white-space:nowrap تھا، اس لیے لمبا ذیلی متن
+   (”پورا مہینہ ایک نظر میں“) کارڈ سے باہر نکل جاتا تھا۔
+   اب عنوان اور ذیلی متن دونوں لپٹتے ہیں، کارڈ قطار میں برابر
+   اونچائی کے ہیں، اور چھوٹی اسکرین پر بھی متن اندر رہتا ہے۔ */
+.moregrid{align-items:stretch}
+.morecard{height:100%;min-height:104px;overflow:hidden;gap:8px;padding:14px 11px 12px}
+.moretext{flex:1 1 auto;min-width:0;overflow:hidden}
+.moren{font-size:15.5px;line-height:1.7;overflow-wrap:break-word}
+.mores{font-size:12px;line-height:1.75;white-space:normal;overflow-wrap:break-word}
+.moreic{flex-basis:44px;width:44px;height:44px}
+.morechev{flex:0 0 auto}
+@media(max-width:380px){
+  .moregrid{gap:10px}
+  .morecard{gap:7px;padding:13px 9px 11px;min-height:100px}
+  .moreic{flex-basis:40px;width:40px;height:40px}
+  .moreic svg{width:23px;height:23px}
+  .moren{font-size:15px}
+  .mores{font-size:11.5px}
+  .morechev{font-size:19px}
+}
