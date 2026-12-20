@@ -1,6 +1,6 @@
 /* Fonts exactly as current v30 app: PDMS Kalam Urdu, PDMS Saleem azkar, system numbers */
 @font-face{font-family:'MohsinUrdu';src:url('./fonts/pdms-kalam.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=31') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=31') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=32') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=32') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 
 :root {
   --primary: #022c22;
@@ -625,7 +625,7 @@ body::before {
 .azkar-period small { font-size: 11px; color: var(--muted); }
 .azkar-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--gold); margin-bottom: 10px; }
 .azkar-ar { font-family: 'MohsinUrdu', serif; font-size: 24px; line-height: 2.1; text-align: right; color: #fff; }
-.ayah-end { display: inline-block; font-size: 18px; color: var(--gold); margin: 0 4px; }
+.ayah-end { display: inline-block; width: 1em; text-align: center; vertical-align: middle; font-size: 26px; line-height: 1; color: var(--gold); margin: 0 5px; overflow: visible; }
 .azkar-ref { font-size: 11px; color: var(--muted); margin-top: 10px; text-align: left; }
 .azkar-toprow.end { display: flex; justify-content: flex-end; margin-bottom: 10px; }
 .azkar-switch {
@@ -740,3 +740,17 @@ html,body{font-family:'MohsinUrdu',serif;line-height:1.9}
 .azkar-ar{font-family:'AzkarArabic',serif;font-size:28px;line-height:2.05}
 .tab{font-size:12px;line-height:1.8}
 .hbtn,.bigbtn,.pillbtn,.ghostbtn{line-height:1.8}
+
+/* English (LTR) layout */
+body.lang-en{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.55;direction:ltr}
+body.lang-en .azkar-ar{font-family:'AzkarArabic',serif;direction:rtl;text-align:right}
+body.lang-en .tas2-dhikr{font-family:'MohsinUrdu',serif;direction:rtl}
+body.lang-en h1,body.lang-en h2,body.lang-en .brand h1,body.lang-en .next-name,body.lang-en .prayer-name,body.lang-en .moren,body.lang-en .tab,body.lang-en .hbtn,body.lang-en .bigbtn,body.lang-en .pillbtn,body.lang-en .ghostbtn{line-height:1.4}
+body.lang-en .backpill span{display:inline-block;transform:scaleX(-1)}
+body.lang-en .morechev{display:inline-block;transform:scaleX(-1)}
+body.lang-en .azkar-ref{text-align:left;direction:rtl}
+body.lang-en .searchinput{text-align:left}
+body.lang-en .note,body.lang-en .dnote,body.lang-en .small{font-size:13px;line-height:1.55}
+#onboard-again{margin-bottom:14px}
+body.lang-en .prow-names{text-align:left}
+body.lang-en .brand p{line-height:1.5}

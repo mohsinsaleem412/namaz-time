@@ -64,7 +64,7 @@ function readJSON(key, fallback) {
   try { const v = JSON.parse(localStorage.getItem(key)); return v && typeof v === 'object' ? v : fallback; }
   catch (e) { return fallback; }
 }
-let prefs = Object.assign({school:0, method:1, theme:0}, readJSON('namaz-prefs', {}));
+let prefs = Object.assign({school:0, method:1, theme:0, lang:'ur', clock:12}, readJSON('namaz-prefs', {}));
 let tab = 0;
 let locationNow = readJSON('namaz-location', null);   // {lat,lon,label,source,accuracy}
 let day = null;          // today's fetched data
@@ -72,7 +72,7 @@ let tomorrowFajr = null; // only when today's prayers are over
 let status = 'loading';  // loading | ready | offline-cache | error | need-location
 let statusNote = '';
 let installPrompt = null;
-let feature = null;      // null | tasbeeh | tracker | calendar | makruh | qibla | azkar | city | timetable | fasting | moon | mosques
+let feature = null;      // null | tasbeeh | tracker | calendar | makruh | qibla | azkar | city | timetable | fasting | moon
 let azkarPeriod = null;   // morning | evening
 let trackerDate = null;  // date key being viewed in the tracker (default today)
 let calYear = null, calMonth = null, calHijriBig = false;
@@ -209,6 +209,7 @@ const PRAYER_SHORT = {Fajr:'فجر', Sunrise:'طلوع', Dhuhr:'ظہر', Asr:'ع
 
 function fmt12(hhmm){
   const p=String(hhmm).split(':'); const h=+p[0];
+  if (+prefs.clock === 24) return pad(h)+':'+p[1];
   return pad(h%12||12)+':'+p[1]+' '+(h<12?'AM':'PM');
 }
 function urduDate(d){ return d.getDate()+' '+GREG_MONTHS[d.getMonth()]+' '+d.getFullYear(); }
@@ -224,8 +225,9 @@ function shell(title, body, back, extra){
 }
 
 function clockText(){
-  const d=new Date();
-  return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+  const d=new Date(), h=d.getHours();
+  if (+prefs.clock === 24) return pad(h)+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+  return pad(h%12||12)+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+' '+(h<12?'AM':'PM');
 }
 function brandRow(){
   const sub = day
@@ -331,9 +333,12 @@ function settingsHTML(){
       +(prefs.method===m.v?'<span class="mcheck" aria-hidden="true">✓</span>':'')+'</button>').join('')+'</div>'
     +'<div class="note methodnote">آپ کے علاقے کے لیے مستند طریقہ: <b>'+esc(recName)+'</b> ★<br>'
     +'اوقات آپ کی اصل جگہ (GPS) پر اسی طریقے کے سرکاری زاویوں سے حساب ہوتے ہیں؛ پاکستان میں کراچی والا مستند ہے۔ طریقہ بدلنے سے اوقات اسی طریقے کے زاویوں سے دوبارہ حساب ہوتے ہیں، اور آپ کا اپنا منتخب طریقہ خود نہیں بدلتا۔</div></div>';
-  h+='<div class="wcard setcard"><div class="cardhead"><h2>تھیمز</h2><span class="small">پوری ایپ پر لاگو ہوتی ہے</span></div>'
-    +'<div class="themegrid">'+THEMES.map((x,i)=>'<button class="th '+(prefs.theme===i?'on':'')+'" data-theme="'+i+'" style="background:radial-gradient(circle at top right,'+x.bg2+','+x.bg1+' 52%,'+x.bg3+' 100%)"><span class="thname">'+x.name+'</span>'
-      +(prefs.theme===i?'<span class="thactive">✓ فعال</span>':'')+'</button>').join('')+'</div></div>';
+  h+='<div class="wcard setcard"><div class="cardhead"><h2>زبان</h2><span class="small">Language</span></div>'
+    +'<div class="twobtns"><button id="lang-ur" class="pillbtn '+(prefs.lang!=='en'?'on':'')+'">اردو</button>'
+    +'<button id="lang-en" class="pillbtn '+(prefs.lang==='en'?'on':'')+'">English</button></div></div>';
+  h+='<div class="wcard setcard"><div class="cardhead"><h2>گھڑی کا فارمیٹ</h2><span class="small">تمام اوقات پر لاگو</span></div>'
+    +'<div class="twobtns"><button id="clock-12" class="pillbtn '+(+prefs.clock!==24?'on':'')+'">12 گھنٹے</button>'
+    +'<button id="clock-24" class="pillbtn '+(+prefs.clock===24?'on':'')+'">24 گھنٹے</button></div></div>';
   h+='<div class="wcard">';
   if(installed) h+='<div class="installhead">یہ ایپ پہلے سے انسٹال ہے</div>';
   else if(installPrompt) h+='<button class="bigbtn" id="install">موبائل پر انسٹال کریں</button><div class="note">ایک دبانے سے یہ ہوم اسکرین پر ایپ کی طرح آ جائے گی۔</div>';
@@ -357,7 +362,6 @@ function aboutHTML(t){
     ['مہینے کا ٹائم ٹیبل','پورا مہینہ ایک نظر میں'],
     ['روزہ ٹریکر','سحری و افطاری کے ساتھ'],
     ['چاند کی حالت','آج کا چاند'],
-    ['مسجد تلاش','قریب کی مساجد'],
     ['چار خوبصورت تھیمز','پوری ایپ پر لاگو ہوتی ہیں']
   ];
   const h='<div class="hero-card about-hero">'
@@ -412,8 +416,6 @@ const FEATURES = [
   svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 15.5A8.5 8.5 0 1 1 8.5 4a7 7 0 0 0 11.5 11.5Z"/><path d="M17.5 3.5v3M16 5h3"/></svg>'},
  {id:'moon', n:'چاند کی حالت', s:'آج کا چاند',
   svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17 6.5 8.5 0 0 0 0-17Z"/></svg>'},
- {id:'mosques', n:'مسجد تلاش', s:'قریب کی مساجد',
-  svg:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><path d="M12 6.5v5M9.8 9h4.4M8 13.5a4 4 0 0 1 8 0"/></svg>'}
 ];
 
 function moreHTML(){
@@ -436,7 +438,7 @@ function onboardingHTML(){
      text:'اپنی جگہ کے درست نماز اوقات، اگلی نماز اور اس میں باقی وقت، ہجری تاریخ کے ساتھ۔ لوکیشن کی اجازت دیں تو اوقات آپ کی اصل جگہ کے آئیں گے۔',
      body:'<div class="onchips">'+['فجر','ظہر','عصر','مغرب','عشاء'].map(n=>'<span>'+n+'</span>').join('')+'</div>'},
     {badge:'نیچے والا ”'+MORE_TAB+'“ حصہ', title:MORE_TAB+' سہولتیں',
-     text:'گیارہ مفت سہولتیں ایک ہی جگہ، اور ان کا ریکارڈ اسی موبائل میں رہتا ہے۔',
+     text:'دس مفت سہولتیں ایک ہی جگہ، اور ان کا ریکارڈ اسی موبائل میں رہتا ہے۔',
      body:'<div class="onfeats">'+FEATURES.map(f=>'<span class="onfeat"><span class="moreic">'+f.svg+'</span>'+f.n+'</span>').join('')+'</div>'},
     {badge:'اپنی پسند', title:'سیٹنگز',
      text:'شافعی یا حنفی اوقات، حساب کا طریقہ اور چار خوبصورت تھیمز، جو پوری ایپ پر لاگو ہوتی ہیں۔ ایپ موبائل پر انسٹال بھی ہو سکتی ہے۔',
@@ -525,7 +527,7 @@ function updateTasbeehDOM(){
   if(ring) ring.setAttribute('stroke-dashoffset',(540.35-540.35*pct/100).toFixed(1));
   if(pctEl) pctEl.textContent=pct+'%';
   if(round) round.textContent=(c>0?Math.floor((c-1)/target)+1:1);
-  if(done) done.innerHTML=c>=target?'✓ مکمل <span class="num">'+target+'</span> — چاہیں تو جاری رکھیں یا دوبارہ شروع کریں':'';
+  if(done) done.innerHTML=c>=target?trText('✓ مکمل')+' <span class="num">'+target+'</span> '+trText('— چاہیں تو جاری رکھیں یا دوبارہ شروع کریں'):'';
   if(total) total.textContent=tasbeehToday().total;
 }
 
@@ -759,9 +761,9 @@ function updateQiblaDOM(){
   if (qiblaHeading === null) {
     dial.style.transform = 'rotate(0deg)';
     if (headingEl) headingEl.textContent = '—';
-    if (headingName) headingName.textContent = 'کمپاس کا انتظار';
-    if (turn) turn.textContent = 'شمال سے ' + qiblaBearing.toFixed(1)
-      + ' درجے (' + compassName(qiblaBearing) + ') کی سمت قبلہ ہے۔';
+    if (headingName) headingName.textContent = trText('کمپاس کا انتظار');
+    if (turn) turn.textContent = trText('شمال سے') + ' ' + qiblaBearing.toFixed(1)
+      + ' ' + trText('درجے') + ' (' + trText(compassName(qiblaBearing)) + ') ' + trText('کی سمت قبلہ ہے۔');
     return;
   }
   dial.style.transform = 'rotate(' + (-qiblaHeading).toFixed(1) + 'deg)';
@@ -771,14 +773,14 @@ function updateQiblaDOM(){
   const center = document.getElementById('qibla-center');
   if (center) center.style.transform = 'rotate(' + qiblaHeading.toFixed(1) + 'deg)';
   if (headingEl) headingEl.textContent = Math.round(qiblaHeading) + '°';
-  if (headingName) headingName.textContent = compassName(qiblaHeading);
+  if (headingName) headingName.textContent = trText(compassName(qiblaHeading));
   const diff = angleDiff(qiblaBearing, qiblaHeading);
   const aligned = Math.abs(diff) <= 5;
   if (card) card.classList.toggle('qaligned', aligned);
-  if (status) status.textContent = aligned ? 'قبلہ اسی سمت ہے ✓' : 'کمپاس چل رہا ہے';
+  if (status) status.textContent = trText(aligned ? 'قبلہ اسی سمت ہے ✓' : 'کمپاس چل رہا ہے');
   if (turn) turn.textContent = aligned
-    ? 'قبلہ اسی سمت ہے، اسی رخ نماز پڑھیں۔'
-    : (diff > 0 ? 'دائیں طرف ' : 'بائیں طرف ') + Math.round(Math.abs(diff)) + ' درجے مڑیں۔';
+    ? trText('قبلہ اسی سمت ہے، اسی رخ نماز پڑھیں۔')
+    : trText(diff > 0 ? 'دائیں طرف' : 'بائیں طرف') + ' ' + Math.round(Math.abs(diff)) + ' ' + trText('درجے مڑیں۔');
   if (aligned && !qiblaAligned && navigator.vibrate) navigator.vibrate([70, 50, 70]);
   qiblaAligned = aligned;
 }
@@ -808,7 +810,7 @@ function startQiblaListening(){
     qiblaTimer = setTimeout(() => {
       const status = document.getElementById('qibla-status');
       if (status && qiblaHeading === null && feature === 'qibla') {
-        status.textContent = 'کمپاس سینسر سے جواب نہیں آیا';
+        status.textContent = trText('کمپاس سینسر سے جواب نہیں آیا');
       }
     }, 3000);
   }
@@ -825,14 +827,14 @@ function stopQibla(){
 function initQibla(){
   const status = document.getElementById('qibla-status');
   if (typeof DeviceOrientationEvent === 'undefined') {
-    if (status) status.textContent = 'اس فون میں کمپاس دستیاب نہیں';
+    if (status) status.textContent = trText('اس فون میں کمپاس دستیاب نہیں');
     updateQiblaDOM();
     return;
   }
   if (qiblaNeedsPermit()) {
-    if (status) status.textContent = qiblaPermission === 'denied'
+    if (status) status.textContent = trText(qiblaPermission === 'denied'
       ? 'کمپاس کی اجازت نہیں ملی، درجوں سے سمت دیکھیں'
-      : 'کمپاس کے لیے اجازت چاہیے';
+      : 'کمپاس کے لیے اجازت چاہیے');
     updateQiblaDOM();
     return;
   }
@@ -893,9 +895,9 @@ function azkarHTML(){
 
 
 /* ===== v26 نئی مفت سہولتیں: شہر تلاش، مہینے کا ٹائم ٹیبل، روزہ ٹریکر،
-   چاند کی حالت، مسجد تلاش =====
+   چاند کی حالت =====
    سب مفت اور بغیر چابی کے: Open-Meteo geocoding (شہر)، AlAdhan (ٹائم ٹیبل)،
-   OpenStreetMap Nominatim/Overpass (مساجد)۔ چاند اور روزہ ٹریکر ایپ کے اندر
+   چاند اور روزہ ٹریکر ایپ کے اندر
    حساب/ریکارڈ سے چلتے ہیں۔ ہر ناکامی پر صاف اردو پیغام اور دوبارہ کوشش کا
    بٹن آتا ہے، کوئی ڈمی ڈیٹا نہیں دکھایا جاتا۔ */
 
@@ -1021,7 +1023,7 @@ function timetableHTML(){
       + '</tr></thead><tbody>'
       + ttRows.map(r => '<tr class="' + (r.key === todayK ? 'today' : '') + '">'
         + '<td class="num">' + r.day + '</td>'
-        + Object.keys(NAMES).map(k => '<td class="num" dir="ltr">' + esc(r.times[k]) + '</td>').join('')
+        + Object.keys(NAMES).map(k => '<td class="num" dir="ltr">' + esc(fmt12(r.times[k])) + '</td>').join('')
         + '</tr>').join('')
       + '</tbody></table></div>'
       + '<div class="note center">آج کی قطار نمایاں ہے۔ اوقات ' + esc(loc.label)
@@ -1082,7 +1084,7 @@ async function loadTimetable(){
 function downloadTimetablePNG(){
   if (!ttRows || !ttRows.length) return;
   const loc = currentLoc();
-  const cols = ['تاریخ'].concat(Object.keys(NAMES).map(k => PRAYER_SHORT[k]));
+  const cols = [trText('تاریخ')].concat(Object.keys(NAMES).map(k => trText(PRAYER_SHORT[k])));
   const W = 1080, rowH = 44, headH = 150;
   const H = headH + (ttRows.length + 1) * rowH + 70;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -1093,9 +1095,9 @@ function downloadTimetablePNG(){
   x.fillStyle = grad; x.fillRect(0, 0, W, H);
   x.fillStyle = '#ffffff'; x.textAlign = 'center';
   x.font = '700 46px "PDMS Kalam", sans-serif';
-  x.fillText('اوقاتِ نماز — ' + GREG_MONTHS[ttMonth] + ' ' + ttYear, W/2, 66);
+  x.fillText(trText('اوقاتِ نماز') + ' — ' + trText(GREG_MONTHS[ttMonth]) + ' ' + ttYear, W/2, 66);
   x.font = '30px "PDMS Kalam", sans-serif'; x.globalAlpha = .92;
-  x.fillText(loc.label + ' · ' + methodName() + ' · ' + schoolName(), W/2, 116);
+  x.fillText(trText(loc.label) + ' · ' + trText(methodName()) + ' · ' + trText(schoolName()), W/2, 116);
   x.globalAlpha = 1;
   const colW = W / cols.length, todayK = dateKey(new Date());
   const drawRow = (cells, y, bold, highlight) => {
@@ -1106,7 +1108,7 @@ function downloadTimetablePNG(){
   };
   drawRow(cols, headH + 34, true, false);
   ttRows.forEach((r, i) => drawRow(
-    [String(r.day)].concat(Object.keys(NAMES).map(k => r.times[k])),
+    [String(r.day)].concat(Object.keys(NAMES).map(k => fmt12(r.times[k]))),
     headH + 34 + (i + 1) * rowH, false, r.key === todayK));
   x.font = '24px "PDMS Kalam", sans-serif'; x.globalAlpha = .85; x.fillStyle = '#fff';
   x.fillText('Designed by Hafiz Mohsin Salfi', W/2, H - 26);
@@ -1232,98 +1234,6 @@ function moonHTML(){
   return featureShell('چاند کی حالت', h);
 }
 
-/* ----- 5) مسجد تلاش -----
-   پہلے OpenStreetMap Overpass (اصل amenity ڈیٹا)، ناکام ہو تو Nominatim
-   تلاش؛ دونوں مفت، بغیر چابی۔ فاصلہ سیدھی لکیر کا ہے، راستہ نقشے میں کھلتا ہے۔ */
-let mosqueState = 'idle', mosqueList = null, mosqueRadius = 5000, mosqueKey = '';
-function mosqueHTML(){
-  const loc = currentLoc();
-  const isGps = loc.source === 'gps';
-  let h = '<div class="hero-card mini-hero"><span class="pill">' + PIN + esc(loc.label) + '</span>'
-    + '<span class="pill">' + (isGps ? 'GPS سے لی گئی جگہ' : locDesc()) + '</span></div>';
-  h += '<div class="segwrap pill-seg">' + [2000, 5000, 10000].map(r =>
-    '<button class="seg ' + (mosqueRadius === r ? 'on' : '') + '" data-radius="' + r + '">'
-    + (r / 1000) + ' کلومیٹر</button>').join('') + '</div>';
-  if (mosqueState === 'loading' || mosqueState === 'idle') {
-    h += '<div class="wcard"><div class="note center">قریب کی مساجد تلاش ہو رہی ہیں…</div></div>';
-  } else if (mosqueState === 'error') {
-    h += '<div class="wcard"><div class="note center">مساجد کی تلاش نہیں ہو سکی۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔</div>'
-      + '<button class="bigbtn" id="mosque-retry">دوبارہ تلاش کریں</button></div>';
-  } else if (!mosqueList || !mosqueList.length) {
-    h += '<div class="wcard"><div class="note center">اس دائرے میں نقشے پر کوئی مسجد درج نہیں ملی۔ بڑا دائرہ چن کر دیکھیں؛ '
-      + 'OpenStreetMap پر ہر مسجد درج نہیں ہوتی۔</div>'
-      + '<button class="pillbtn wide" id="mosque-retry">دوبارہ تلاش کریں</button></div>';
-  } else {
-    h += '<div class="prayer-list">' + mosqueList.map(ms =>
-      '<a class="prayer-row mosquerow" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='
-      + ms.lat + ',' + ms.lon + '"><span class="wname">' + PIN
-      + '<span>' + esc(ms.name) + (ms.addr ? '<small class="citysub">' + esc(ms.addr) + '</small>' : '')
-      + '</span></span><span class="mosquedist num" dir="ltr">'
-      + (ms.dist < 1 ? Math.round(ms.dist * 1000) + ' m' : ms.dist.toFixed(1) + ' km')
-      + '</span></a>').join('') + '</div>'
-      + '<div class="note center">کسی مسجد پر دبائیں تو راستہ نقشے میں کھل جائے گا۔ فاصلہ سیدھی لکیر کا ہے۔</div>';
-  }
-  if (!isGps) h += '<button class="bigbtn" id="gps">میری لوکیشن سے تلاش کریں</button>';
-  h += '<div class="notepill">مساجد کا ڈیٹا OpenStreetMap سے ہے؛ نام یا جگہ میں فرق ہو سکتا ہے۔</div>';
-  return featureShell('مسجد تلاش', h);
-}
-async function loadMosques(){
-  const loc = currentLoc();
-  const key = [loc.lat.toFixed(3), loc.lon.toFixed(3), mosqueRadius].join('|');
-  mosqueKey = key; mosqueState = 'loading'; mosqueList = null; render();
-  const found = new Map();
-  let overpassFailed = false, nominatimFailed = 0;
-  const add = (name, addr, lat, lon) => {
-    if (!isFinite(lat) || !isFinite(lon)) return;
-    const dist = haversineKm(loc.lat, loc.lon, lat, lon);
-    if (dist * 1000 > mosqueRadius + 500) return;
-    const k = lat.toFixed(4) + ',' + lon.toFixed(4);
-    if (!found.has(k)) found.set(k, {name:name || 'مسجد', addr:addr || '', lat, lon, dist});
-  };
-  try {
-    try {
-      const q = '[out:json][timeout:20];nwr["amenity"="place_of_worship"]["religion"="muslim"](around:'
-        + mosqueRadius + ',' + loc.lat + ',' + loc.lon + ');out center 60;';
-      const json = await fetchJSON('https://overpass-api.de/api/interpreter',
-        {method:'POST', body:'data=' + encodeURIComponent(q),
-         headers:{'Accept':'application/json','Content-Type':'application/x-www-form-urlencoded'}}, 18000);
-      (json.elements || []).forEach(el => {
-        const lat = el.lat != null ? el.lat : (el.center && el.center.lat);
-        const lon = el.lon != null ? el.lon : (el.center && el.center.lon);
-        const tags = el.tags || {};
-        add(tags['name:ur'] || tags.name, [tags['addr:street'], tags['addr:city']].filter(Boolean).join('، '), lat, lon);
-      });
-    } catch(e) { overpassFailed = true; /* Nominatim متبادل نیچے ہے */ }
-    if (!found.size) {
-      const dLat = mosqueRadius / 111320;
-      const dLon = mosqueRadius / (111320 * Math.max(.2, Math.cos(loc.lat * Math.PI / 180)));
-      const viewbox = [loc.lon - dLon, loc.lat + dLat, loc.lon + dLon, loc.lat - dLat].join(',');
-      for (const term of ['mosque', 'مسجد']) {
-        try {
-          const url = 'https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(term)
-            + '&format=jsonv2&limit=30&viewbox=' + viewbox + '&bounded=1';
-          const arr = await fetchJSON(url, null, 15000);
-          (arr || []).forEach(r => {
-            if (r.category === 'amenity' && r.type === 'place_of_worship')
-              add(r.name, '', +r.lat, +r.lon);
-          });
-        } catch(e) { nominatimFailed++; }
-        if (found.size) break;
-      }
-    }
-    if (mosqueKey !== key) return;
-    if (!found.size && overpassFailed && nominatimFailed >= 2)
-      throw new Error('mosque search offline');
-    mosqueList = Array.from(found.values()).sort((a, b) => a.dist - b.dist).slice(0, 25);
-    mosqueState = 'done';
-  } catch(e) {
-    if (mosqueKey !== key) return;
-    mosqueList = null; mosqueState = 'error';
-  }
-  if (feature === 'mosques') render();
-}
-
-
 function featureHTML(t){
   if (feature === 'tasbeeh') return tasbeehHTML(t);
   if (feature === 'tracker') return trackerHTML(t);
@@ -1335,7 +1245,6 @@ function featureHTML(t){
   if (feature === 'timetable') return timetableHTML();
   if (feature === 'fasting') return fastingHTML();
   if (feature === 'moon') return moonHTML();
-  if (feature === 'mosques') return mosqueHTML();
   return homeHTML(t);
 }
 function bindFeature(){
@@ -1344,7 +1253,6 @@ function bindFeature(){
     if (feature === 'azkar') loadAzkarFont();
     render(); window.scrollTo(0,0);
     if (feature === 'timetable' && ttState === 'idle') loadTimetable();
-    if (feature === 'mosques' && mosqueState === 'idle') loadMosques();
     if (feature === 'fasting') ensureTomorrowSehri();
   });
   document.querySelectorAll('[data-azkar-period]').forEach(b => b.onclick = () => { azkarPeriod = b.dataset.azkarPeriod; loadAzkarFont().then(() => { if (feature === 'azkar' && azkarPeriod) render(); }); render(); window.scrollTo(0,0); });
@@ -1380,11 +1288,11 @@ function bindFeature(){
     }
   });
   on('tas-reset', () => {
-    if (tasbeehCount() && !window.confirm('اس ذکر کی گنتی صفر کر دی جائے؟')) return;
+    if (tasbeehCount() && !window.confirm(trText('اس ذکر کی گنتی صفر کر دی جائے؟'))) return;
     tasbeeh.counts[tasbeeh.dhikr] = 0; saveTasbeeh(); updateTasbeehDOM();
   });
   on('tas-custom-btn', () => {
-    const v = window.prompt('اپنا ہدف لکھیں', tasbeeh.target || 33);
+    const v = window.prompt(trText('اپنا ہدف لکھیں'), tasbeeh.target || 33);
     const n = v === null ? 0 : Math.round(+v);
     if (n >= 1 && n <= 100000) { tasbeeh.target = n; saveTasbeeh(); render(); }
   });
@@ -1440,11 +1348,126 @@ function bindFeature(){
     if (fasting[k]) delete fasting[k]; else fasting[k] = true;
     saveFasting(); render();
   });
-  document.querySelectorAll('[data-radius]').forEach(b => b.onclick = () => {
-    mosqueRadius = +b.dataset.radius; mosqueState = 'idle'; loadMosques();
-  });
-  on('mosque-retry', loadMosques);
   if (feature === 'qibla') initQibla();
+}
+
+
+/* ----- زبان: اردو (اصل) / English -----
+   انگریزی میں پورا UI ترجمہ ہوتا ہے؛ اذکار کا عربی متن اور حوالے ویسے ہی رہتے ہیں۔ */
+const EN = {
+'اوقاتِ نماز':'Namaz Time','مزید سہولتیں':'More Features','مزید':'More','ہوم':'Home','سیٹنگز':'Settings','تعارف':'About','واپس':'Back',
+'میری لوکیشن کے اوقات لاؤ':'Get times for my location','میری لوکیشن پر واپس':'Back to my location','میری لوکیشن':'My Location',
+'لوکیشن دوبارہ لیں':'Refresh location','اوقات تازہ کریں':'Refresh times','دوبارہ کوشش کریں':'Try again','پاکپتن کے اوقات دکھاؤ':'Show Pakpattan times',
+'پہلی بار لوکیشن کی اجازت':'Location permission','درست اوقات کے لیے موبائل کی لوکیشن چاہیے۔ لوکیشن صرف نماز کے اوقات لانے کے لیے استعمال ہوگی۔':'Your phone location is needed for accurate times. It is only used to fetch prayer times.',
+'اوقات لائے جا رہے ہیں…':'Loading prayer times…','اگلی نماز':'Next Prayer','آج کی نمازیں مکمل':'All prayers done today','فجر (کل)':'Fajr (tomorrow)',
+'تازہ اوقات':'Live times','محفوظ اوقات':'Saved times','سحری ختم (فجر)':'Sehri ends (Fajr)','سحری':'Sehri','طلوعِ آفتاب':'Sunrise','افطاری (مغرب)':'Iftari (Maghrib)','افطار':'Iftar',
+'حنفی اوقات':'Hanafi times','شافعی اوقات':'Shafi times','عشاء کے بعد کل کی فجر':'Tomorrow\u2019s Fajr after Isha',
+'فجر':'Fajr','طلوع':'Sunrise','ظہر':'Dhuhr','عصر':'Asr','مغرب':'Maghrib','عشاء':'Isha',
+'مکتبِ فکر':'School of Thought','فرق عصر میں آتا ہے':'Affects Asr','حنفی عصر بعد میں ہوتی ہے۔':'Hanafi Asr is later.','حنفی':'Hanafi','شافعی':'Shafi',
+'حساب کا طریقہ':'Calculation Method','فجر و عشاء کا زاویہ':'Fajr & Isha angles','★ آپ کے علاقے کے لیے مستند':'★ Recommended for your region','آپ کے علاقے کے لیے مستند':'Recommended for your region',
+'کراچی (پاکستان) — فجر/عشاء 18°':'Karachi (Pakistan) — Fajr/Isha 18°','مسلم ورلڈ لیگ — 18°/17°':'Muslim World League — 18°/17°','ISNA شمالی امریکا — 15°/15°':'ISNA North America — 15°/15°',
+'ام القریٰ مکہ — 18.5°، عشاء مغرب کے 90 منٹ بعد':'Umm al-Qura Makkah — 18.5°, Isha 90 min after Maghrib','مصری — 19.5°/17.5°':'Egyptian — 19.5°/17.5°','ترکی (دیانت) — فجر/عشاء 18°/17°':'Turkey (Diyanet) — Fajr/Isha 18°/17°',
+'کراچی':'Karachi','مسلم ورلڈ لیگ':'Muslim World League','شمالی امریکا · 15°':'North America · 15°','ام القریٰ':'Umm al-Qura','مکہ · 18.5°':'Makkah · 18.5°','مصری':'Egyptian','ترکی (دیانت)':'Turkey (Diyanet)','پاکستان · 18°':'Pakistan · 18°',
+'آپ کے علاقے کے لیے مستند طریقہ:':'Recommended method for your region:','اوقات آپ کی اصل جگہ (GPS) پر اسی طریقے کے سرکاری زاویوں سے حساب ہوتے ہیں؛ پاکستان میں کراچی والا مستند ہے۔ طریقہ بدلنے سے اوقات اسی طریقے کے زاویوں سے دوبارہ حساب ہوتے ہیں، اور آپ کا اپنا منتخب طریقہ خود نہیں بدلتا۔':'Times are calculated for your exact place (GPS) with this method\u2019s official angles; Karachi is the standard in Pakistan. Changing the method recalculates times with its angles, and your own chosen method never changes by itself.',
+'زبان':'Language','گھڑی کا فارمیٹ':'Clock Format','تمام اوقات پر لاگو':'Applies to all times','12 گھنٹے':'12 hours','24 گھنٹے':'24 hours','اردو':'Urdu',
+'یہ ایپ پہلے سے انسٹال ہے':'This app is already installed','موبائل پر انسٹال کریں':'Install on Mobile','ایک دبانے سے یہ ہوم اسکرین پر ایپ کی طرح آ جائے گی۔':'One tap adds it to your home screen like an app.',
+'• Chrome: مینو سے Install app دبا کر ہوم اسکرین پر لگائیں۔':'• Chrome: tap Install app in the menu to add it to your home screen.','• Safari: Share بٹن دبا کر Add to Home Screen منتخب کریں۔':'• Safari: tap Share, then Add to Home Screen.',
+'اپنی جگہ کے درست نماز اوقات، اردو میں':'Accurate prayer times for your place','اصل لوکیشن':'Exact Location','ہجری تاریخ':'Hijri Date','چار تھیمز':'Four Themes','ایپ میں کیا کیا ہے؟':'What\u2019s in the app?',
+'اصل لوکیشن کے اوقات':'Times for your exact location','موبائل کی اصل لوکیشن لے کر مفت AlAdhan سروس سے اسی جگہ کے نماز کے اوقات':'Prayer times for your exact place from the free AlAdhan service',
+'کراچی میتھڈ':'Karachi Method','شافعی اور حنفی دونوں اوقات':'Both Shafi and Hanafi times','اگلی نماز کا کاؤنٹ ڈاؤن بھی ساتھ':'With a countdown to the next prayer',
+'تسبیح':'Tasbeeh','ذکر کی گنتی محفوظ رہتی ہے':'Your dhikr count is saved','نماز ٹریکر':'Prayer Tracker','روز کی نمازوں کا ریکارڈ':'Record of daily prayers',
+'کیلنڈر':'Calendar','ہجری اور انگریزی دونوں':'Hijri and Gregorian','مکروہ اوقات':'Makruh Times','احتیاط کے اوقات':'Times to avoid',
+'قبلہ کمپاس':'Qibla Compass','کعبہ کی سمت':'Direction of the Kaaba','صبح و شام کے اذکار':'Morning & Evening Adhkar','مسنون اذکار حوالوں کے ساتھ':'Masnoon adhkar with references',
+'شہر تلاش':'City Search','کسی شہر کے اوقات':'Times for any city','مہینے کا ٹائم ٹیبل':'Monthly Timetable','پورا مہینہ ایک نظر میں':'The whole month at a glance',
+'روزہ ٹریکر':'Fasting Tracker','سحری و افطاری کے ساتھ':'With sehri and iftari','چاند کی حالت':'Moon Phase','آج کا چاند':'Today\u2019s moon',
+'چار خوبصورت تھیمز':'Four beautiful themes','پوری ایپ پر لاگو ہوتی ہیں':'Applied across the whole app',
+'یہ اذان کے آغاز کے اوقات ہیں، ہر مسجد کی جماعت کا وقت اس کا اپنا ہوتا ہے۔':'These are adhan start times; each mosque has its own jamaat time.',
+'ایپ کا تعارف دوبارہ دیکھیں':'View the app intro again','نام':'Name','رابطہ':'Contact','حافظ محسن سلفی':'Hafiz Mohsin Salfi',
+'ذکر کی گنتی':'Dhikr counter','آج کی نمازیں':'Today\u2019s prayers','ہجری اور انگریزی':'Hijri & Gregorian','مسنون اذکار':'Masnoon adhkar','پورا مہینہ':'Whole month','سحری و افطاری':'Sehri & iftari',
+'یہ سہولتیں مفت ہیں اور ان کا ریکارڈ اسی موبائل میں رہتا ہے':'These features are free and their records stay on this phone',
+'خوش آمدید':'Welcome','اپنی جگہ کے درست نماز اوقات، اگلی نماز اور اس میں باقی وقت، ہجری تاریخ کے ساتھ۔ لوکیشن کی اجازت دیں تو اوقات آپ کی اصل جگہ کے آئیں گے۔':'Accurate prayer times for your place, the next prayer with time remaining, and the Hijri date. Allow location and times will be for your exact place.',
+'نیچے والا ”مزید“ حصہ':'The “More” section below','دس مفت سہولتیں ایک ہی جگہ، اور ان کا ریکارڈ اسی موبائل میں رہتا ہے۔':'Ten free features in one place, and their records stay on this phone.',
+'اپنی پسند':'Your choice','شافعی یا حنفی اوقات، حساب کا طریقہ اور چار خوبصورت تھیمز، جو پوری ایپ پر لاگو ہوتی ہیں۔ ایپ موبائل پر انسٹال بھی ہو سکتی ہے۔':'Shafi or Hanafi times, calculation method, language, clock format and four beautiful themes across the whole app. The app can also be installed on your phone.',
+'چھوڑیں':'Skip','شروع کریں':'Get Started','اگلا':'Next',
+'ڈیجیٹل تسبیح':'Digital Tasbeeh','گنتی بڑھائیں':'Increase count','از':'of','✓ مکمل':'✓ Complete','— چاہیں تو جاری رکھیں یا دوبارہ شروع کریں':'— continue if you like, or start again',
+'چکر':'Round','ہدف':'Target','آج کا کل ذکر':'Today\u2019s total','ذکر تبدیل کریں':'Change dhikr','ایک کم کریں':'Minus one','دوبارہ شروع کریں':'Start again','ذکر منتخب کریں':'Choose dhikr','اپنا ہدف':'Custom target',
+'گنتی محفوظ رہتی ہے، دبانے پر ہلکی وائبریشن':'Count is saved; a light vibration on tap','سبحان اللہ':'SubhanAllah','الحمد للہ':'Alhamdulillah','اللہ اکبر':'Allahu Akbar','لا الٰہ الا اللہ':'La ilaha illallah','استغفر اللہ':'Astaghfirullah','درود شریف':'Durood Sharif',
+'اس ذکر کی گنتی صفر کر دی جائے؟':'Reset this dhikr count to zero?','اپنا ہدف لکھیں':'Enter your target',
+'آج کا کارڈ':'Today\u2019s card','مسلسل پانچوں نمازوں والے دن:':'Streak of full five-prayer days:','دن':'days','دبا کر نشان لگائیں یا ہٹائیں':'Tap to mark or unmark',
+'پچھلے سات دن':'Last seven days','مجموعہ':'Total','کسی دن پر دبا کر اس دن کی نمازیں بھی لگا سکتے ہیں':'Tap a day to mark that day\u2019s prayers too','ریکارڈ صرف اسی موبائل میں رہتا ہے':'Records stay only on this phone','آج':'Today',
+'اتوار':'Sunday','پیر':'Monday','منگل':'Tuesday','بدھ':'Wednesday','جمعرات':'Thursday','جمعہ':'Friday','ہفتہ':'Saturday',
+'پچھلا مہینہ':'Previous month','اگلا مہینہ':'Next month','آج کے مہینے پر واپس':'Back to current month','انگریزی بڑی':'Gregorian big','ہجری بڑی':'Hijri big',
+'نوٹ: چاند دیکھنے سے ایک دن کا فرق آ سکتا ہے':'Note: moon sighting may differ by one day','نوٹ: اس براؤزر میں ہجری کیلنڈر دستیاب نہیں، صرف انگریزی تاریخ دکھائی جا رہی ہے':'Note: Hijri calendar is not available in this browser; only Gregorian dates are shown',
+'جنوری':'January','فروری':'February','مارچ':'March','اپریل':'April','مئی':'May','جون':'June','جولائی':'July','اگست':'August','ستمبر':'September','اکتوبر':'October','نومبر':'November','دسمبر':'December',
+'محرم':'Muharram','صفر':'Safar','ربیع الاول':'Rabi al-Awwal','ربیع الثانی':'Rabi al-Thani','جمادی الاول':'Jumada al-Awwal','جمادی الثانی':'Jumada al-Thani','رجب':'Rajab','شعبان':'Shaban','رمضان':'Ramadan','شوال':'Shawwal','ذوالقعدہ':'Dhul-Qadah','ذوالحجہ':'Dhul-Hijjah',
+'رَجَب':'Rajab','مُحَرَّم':'Muharram','صَفَر':'Safar','رَبِيع الْأَوَّل':'Rabi al-Awwal','رَبِيع الثَّانِي':'Rabi al-Thani','جُمَادَى الْأُولَى':'Jumada al-Awwal','جُمَادَى الْآخِرَة':'Jumada al-Thani','شَعْبَان':'Shaban','رَمَضَان':'Ramadan','شَوَّال':'Shawwal','ذُو الْقَعْدَة':'Dhul-Qadah','ذُو الْحِجَّة':'Dhul-Hijjah',
+'مکروہ اوقات آج کے اصل اوقات سے نکالے جاتے ہیں، اور آج کے اوقات ابھی نہیں آئے۔ لوکیشن کی اجازت دیں یا انٹرنیٹ چیک کر کے اوقات تازہ کریں۔':'Makruh times are derived from today\u2019s actual times, which have not loaded yet. Allow location or check the internet and refresh.',
+'زوال':'Zawal','غروبِ آفتاب':'Sunset','جاری احتیاطی وقت':'Caution time now','شروع':'Starts','ختم':'Ends',
+'سورج نکلتے وقت، احتیاطاً طلوع کے بعد تقریباً 20 منٹ تک':'At sunrise; as a precaution, about 20 minutes after sunrise',
+'سورج کے بالکل سر پر ہونے کے آس پاس، احتیاطاً ظہر سے تقریباً 10 منٹ پہلے تک':'Around the sun\u2019s zenith; as a precaution, until about 10 minutes before Dhuhr',
+'سورج ڈوبتے وقت، احتیاطاً مغرب سے تقریباً 20 منٹ پہلے سے':'At sunset; as a precaution, from about 20 minutes before Maghrib',
+'نوٹ: یہ احتیاطی اندازہ ہے، فتویٰ نہیں۔ منٹوں کی حد میں مسالک و اہلِ علم کے ہاں فرق ہے، مسجد کے جدول اور عالم کی رہنمائی مقدم ہے۔':'Note: this is a precautionary estimate, not a fatwa. Schools and scholars differ on the exact minutes; your mosque timetable and a scholar\u2019s guidance come first.',
+'قبلہ رُخ':'Qibla Direction','GPS سے لی گئی جگہ':'Place from GPS','منتخب شہر سے حساب ہے':'Calculated from selected city','لوکیشن نہیں ملی، اسی جگہ سے حساب ہے':'Location not found; calculated from this place',
+'کمپاس تیار ہو رہا ہے…':'Preparing compass…','کعبہ':'Kaaba','کی طرف':'towards','قبلہ کی سمت':'Qibla bearing','موجودہ سمت':'Current heading','مکہ سے فاصلہ':'Distance to Makkah','کمپاس کا انتظار':'Waiting for compass',
+'کمپاس آن کریں':'Turn on compass','فون کمپاس کی اجازت مانگے گا، اجازت دیں تو ڈائل خود گھومے گا۔':'Your phone will ask for compass permission; allow it and the dial will rotate by itself.',
+'صحیح سمت کے لیے':'For the correct direction','فون کو سیدھا (زمین کے برابر) پکڑ کر آہستہ گھمائیں۔ اوپر والا سنہری نشان فون کی سمت ہے؛ جب کعبہ والا نشان اس کے نیچے آ جائے تو قبلہ اسی سمت ہے۔':'Hold the phone flat (level with the ground) and turn slowly. The golden mark at the top is your phone\u2019s direction; when the Kaaba mark comes under it, that is the Qibla.',
+'سمت ہلتی رہے تو فون کو ہوا میں 8 کی شکل میں چند بار گھمائیں، اس سے کمپاس درست ہو جاتا ہے۔ لوہے، مقناطیس اور بجلی کی تاروں سے دور رہیں۔ موبائل کمپاس کی درستگی محدود ہوتی ہے، اس لیے چند درجے کا فرق آ سکتا ہے۔':'If the direction keeps shaking, move the phone in a figure-8 a few times to calibrate the compass. Stay away from iron, magnets and power lines. Phone compass accuracy is limited, so a few degrees of difference is possible.',
+'شمال مشرق':'North-East','جنوب مشرق':'South-East','جنوب مغرب':'South-West','شمال مغرب':'North-West','شمال':'North','مشرق':'East','جنوب':'South','مغرب':'West',
+'درجے':'degrees','کی سمت قبلہ ہے۔':'is the Qibla direction.','شمال سے':'From north,','قبلہ اسی سمت ہے ✓':'Qibla is this way ✓','کمپاس چل رہا ہے':'Compass is working',
+'قبلہ اسی سمت ہے، اسی رخ نماز پڑھیں۔':'Qibla is this way; pray facing this direction.','دائیں طرف':'Turn right','بائیں طرف':'Turn left','درجے مڑیں۔':'degrees.',
+'کمپاس سینسر سے جواب نہیں آیا':'No response from the compass sensor','اس فون میں کمپاس دستیاب نہیں':'Compass is not available on this phone',
+'کمپاس کی اجازت نہیں ملی، درجوں سے سمت دیکھیں':'Compass permission denied; use the degrees','کمپاس کے لیے اجازت چاہیے':'Compass permission needed',
+'آپ کس وقت کے اذکار پڑھنا چاہتے ہیں؟':'Which adhkar would you like to read?','صبح کے اذکار':'Morning Adhkar','شام کے اذکار':'Evening Adhkar','وقت تبدیل کریں':'Change time',
+'ذکر نمبر':'Dhikr','3 مرتبہ (تینوں سورتیں)':'3 times (all three surahs)','مرتبہ':'times','ذکر':'adhkar',
+'منتخب شہر':'Selected city','لوکیشن نہیں ملی، پاکپتن سے حساب':'Location not found; calculated from Pakpattan','پاکپتن':'Pakpattan',
+'اوقات اسی جگہ کے مقامی وقت کے مطابق ہیں، طریقہ:':'Times follow this place\u2019s local time. Method:','شہر بدلنے سے اوقات اس شہر کے ہو جائیں گے۔':'Changing the city will show that city\u2019s times.',
+'شہر تلاش کریں':'Search City','انگریزی یا اردو نام':'English or Urdu name','مثلاً Lahore، Makkah، لاہور':'e.g. Lahore, Makkah','تلاش':'Search',
+'شہر کی تلاش مفت Open-Meteo سروس سے ہے؛ منتخب شہر یاد رہتا ہے۔':'City search uses the free Open-Meteo service; your selected city is remembered.',
+'شہر تلاش ہو رہے ہیں…':'Searching cities…','تلاش نہیں ہو سکی۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔':'Search failed. Check the internet and try again.','دوبارہ تلاش کریں':'Search again',
+'شہر کا نام لکھ کر تلاش دبائیں۔':'Type a city name and tap Search.','اس نام کا کوئی شہر نہیں ملا۔ ہجے بدل کر، مثلاً انگریزی میں لکھ کر دیکھیں۔':'No city found with this name. Try a different spelling, e.g. in English.',
+'کے اوقات':'times','پورے مہینے کے اوقات لائے جا رہے ہیں…':'Loading the whole month\u2019s times…','ٹائم ٹیبل نہیں آ سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔':'Timetable could not load. Check the internet and try again.',
+'تاریخ':'Date','آج کی قطار نمایاں ہے۔ اوقات':'Today\u2019s row is highlighted. Times follow','کے مقامی وقت کے مطابق ہیں۔':'local time.','تصویر محفوظ کریں (PNG)':'Save image (PNG)',
+'سحری ختم ہونے میں باقی':'Time until sehri ends','افطاری میں باقی':'Time until iftari','کل سحری ختم ہونے میں باقی':'Time until tomorrow\u2019s sehri ends',
+'آج کی افطاری ہو چکی، کل کی سحری کے اوقات آ رہے ہیں…':'Today\u2019s iftari is done; tomorrow\u2019s sehri times are loading…',
+'✓ آج کا روزہ رکھا ہوا ہے':'✓ Fasting today','آج کا روزہ نشان لگائیں':'Mark today\u2019s fast','مسلسل روزے:':'Fasting streak:',
+'سحری و افطاری آج کے اصل اوقات سے آتے ہیں، اور آج کے اوقات ابھی نہیں آئے۔':'Sehri and iftari come from today\u2019s actual times, which have not loaded yet.',
+'اس مہینے روزے:':'Fasts this month:','✓ روزہ':'✓ Fast','کسی دن پر دبا کر روزہ لگائیں یا ہٹائیں۔ ریکارڈ صرف اسی موبائل میں رہتا ہے۔':'Tap a day to mark or unmark a fast. Records stay only on this phone.',
+'نیا چاند':'New Moon','بڑھتا ہلال':'Waxing Crescent','پہلا ربع (آدھا چاند)':'First Quarter','بڑھتا چاند':'Waxing Gibbous','پورا چاند (بدر)':'Full Moon','گھٹتا چاند':'Waning Gibbous','آخری ربع (آدھا چاند)':'Last Quarter','گھٹتا ہلال':'Waning Crescent',
+'روشن حصہ':'Illumination','چاند کی عمر (دن)':'Moon age (days)','اگلا پورا چاند':'Next full moon','اگلا نیا چاند تقریباً':'Next new moon around','کو ہوگا۔':'.',
+'نوٹ: یہ فلکیاتی حساب کا اندازہ ہے۔ ہجری مہینے کا آغاز چاند دیکھنے سے ہوتا ہے، اس لیے ایک دن کا فرق آ سکتا ہے۔':'Note: this is an astronomical estimate. The Hijri month begins with moon sighting, so a one-day difference is possible.',
+'انٹرنیٹ نہیں ملا، اس لیے آخری محفوظ اوقات دکھا رہا ہوں۔ تاریخ:':'No internet, so showing the last saved times. Date:','· جگہ:':'· Place:',
+'اوقات نہیں آ سکے۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔':'Times could not load. Check the internet and try again.',
+'اس براؤزر میں لوکیشن دستیاب نہیں، پاکپتن کے اوقات دکھا رہا ہوں۔':'Location is not available in this browser; showing Pakpattan times.',
+'لوکیشن لی جا رہی ہے…':'Getting your location…','لوکیشن کی اجازت نہیں ملی، اس لیے پاکپتن کے اوقات ہیں۔ اپنی جگہ کے لیے لوکیشن کی اجازت دیں۔':'Location permission was not granted, so these are Pakpattan times. Allow location for your own place.',
+'تھیم منتخب کریں':'Choose theme','زمردی رات':'Emerald Night','سنہری غروب':'Golden Sunset','نیلی سحر':'Blue Dawn','شاہی جامنی':'Royal Purple','لوکیشن':'Location'
+};
+const EN_KEYS = Object.keys(EN).sort((a,b) => b.length - a.length);
+function trText(s){
+  if (prefs.lang !== 'en' || !s) return s;
+  let out = String(s);
+  for (const k of EN_KEYS) { if (out.indexOf(k) >= 0) out = out.split(k).join(EN[k]); }
+  return out.replace(/(\d)ھ/g, '$1 AH');
+}
+function translateUI(root){
+  document.documentElement.lang = prefs.lang === 'en' ? 'en' : 'ur';
+  document.documentElement.dir = prefs.lang === 'en' ? 'ltr' : 'rtl';
+  document.body.classList.toggle('lang-en', prefs.lang === 'en');
+  if (prefs.lang !== 'en' || !root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(n){
+      const el = n.parentElement;
+      if (!el || el.closest('.azkar-ar,.azkar-ref,.tas2-dhikr,script,style')) return NodeFilter.FILTER_REJECT;
+      return /[\u0600-\u06FF]/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n => { n.nodeValue = trText(n.nodeValue); });
+  root.querySelectorAll('[title],[placeholder],[aria-label]').forEach(el => {
+    ['title','placeholder','aria-label'].forEach(a => {
+      const v = el.getAttribute(a);
+      if (v && /[\u0600-\u06FF]/.test(v)) el.setAttribute(a, trText(v));
+    });
+  });
 }
 
 function render(){
@@ -1462,6 +1485,8 @@ function render(){
   document.getElementById('nav').style.display = (feature || onboardSlide !== null) ? 'none' : 'flex';
   document.getElementById('nav').innerHTML = labels.map((x,i) =>
     '<button type="button" class="tab ' + (tab === i ? 'on' : '') + '" data-tab="' + i + '" aria-current="' + (tab === i ? 'page' : 'false') + '" aria-label="' + x + '">' + ICONS[i] + x + '</button>').join('');
+  translateUI(document.getElementById('screen'));
+  translateUI(document.getElementById('nav'));
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { stopQibla(); tab = +b.dataset.tab; feature = null; render(); window.scrollTo(0,0); });
   bindFeature();
   const on = (id, fn) => { const e = document.getElementById(id); if (e) e.onclick = fn; };
@@ -1485,6 +1510,10 @@ function render(){
   document.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => {
     prefs.theme = +b.dataset.theme; savePrefs(); render();
   });
+  on('lang-ur', () => { if (prefs.lang !== 'ur') { prefs.lang = 'ur'; savePrefs(); render(); } });
+  on('lang-en', () => { if (prefs.lang !== 'en') { prefs.lang = 'en'; savePrefs(); render(); } });
+  on('clock-12', () => { if (+prefs.clock !== 12) { prefs.clock = 12; savePrefs(); render(); } });
+  on('clock-24', () => { if (+prefs.clock !== 24) { prefs.clock = 24; savePrefs(); render(); } });
 }
 
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; if (tab === 2) render(); });
