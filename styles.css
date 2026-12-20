@@ -1,1278 +1,742 @@
+/* Fonts exactly as current v30 app: PDMS Kalam Urdu, PDMS Saleem azkar, system numbers */
 @font-face{font-family:'MohsinUrdu';src:url('./fonts/pdms-kalam.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#e8ece0}
-body{font-family:'MohsinUrdu',serif}
-button{font-family:inherit;cursor:pointer}
-.num{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
-.nmz{--primary:#07382d;--deep:#041f19;--mid:#0d5240;--accent:#e7ba54;--soft:#d9eadf;--light:#f3f6ec;position:relative;overflow-x:hidden;max-width:520px;min-height:100dvh;margin:auto;background:var(--light);color:#17211c;font-family:'MohsinUrdu',serif;box-shadow:0 28px 70px rgba(0,0,0,.25);padding-bottom:calc(14px + env(safe-area-inset-bottom))}
-.nmz.dark{background:var(--deep)}
-@media(min-width:560px){.nmz{border-radius:38px;min-height:calc(100dvh - 24px);margin:12px auto}}
-#screen{min-height:calc(100dvh - 120px)}
-hr{border:0;border-top:1px solid #e3e7dc;margin:12px 0}
-.note{font-size:14.5px;line-height:1.95;color:#46524b;margin-top:8px}
-.small{font-size:13px;line-height:1.85;color:#6a766e}
-.center{text-align:center}
-a{color:var(--primary)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=31') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=31') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 
-/* ---- ہوم: گہرا سبز و سنہری ---- */
-.home{position:relative;isolation:isolate;min-height:calc(100dvh - 106px);padding:calc(18px + env(safe-area-inset-top)) 16px 18px;color:#fff;background:radial-gradient(420px 280px at 85% -5%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 62%),radial-gradient(380px 320px at -10% 38%,color-mix(in srgb,var(--mid) 80%,transparent),transparent 65%),linear-gradient(165deg,var(--mid),var(--primary) 42%,var(--deep))}
-.home::before{content:"";position:absolute;z-index:-1;top:0;right:0;left:0;height:368px;background:linear-gradient(180deg,color-mix(in srgb,var(--deep) 52%,transparent) 0%,color-mix(in srgb,var(--primary) 20%,transparent) 42%,color-mix(in srgb,var(--primary) 12%,transparent) 72%,color-mix(in srgb,var(--deep) 55%,transparent) 100%),url('./images/mosque-header.webp') 74% 58%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 76%,transparent 100%);mask-image:linear-gradient(180deg,#000 76%,transparent 100%)}
-.toprow,.titlerow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.dpill{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.28);background:rgba(2,18,14,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:1px 15px 7px;font-size:14px;line-height:1.85;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.55)}
-.dpill svg{color:var(--accent)}
-.titlerow{margin-top:10px;margin-bottom:126px}
-.titlerow h1{margin:0;font-size:38px;line-height:1.8;color:var(--accent);font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.6)}
-.fresh i{width:9px;height:9px;border-radius:50%;background:#57d98a;display:inline-block}
-.hero{margin-top:12px;border:1.5px solid color-mix(in srgb,var(--accent) 65%,transparent);border-radius:30px;padding:20px 20px 16px;text-align:center;background:radial-gradient(300px 200px at 15% 0%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 65%),linear-gradient(155deg,color-mix(in srgb,var(--deep) 62%,transparent),color-mix(in srgb,var(--deep) 44%,transparent));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 22px 48px rgba(0,0,0,.32)}
-.herobadge{display:inline-block;border:1px solid color-mix(in srgb,var(--accent) 70%,transparent);background:rgba(0,0,0,.28);color:var(--accent);border-radius:999px;padding:0 18px 6px;font-size:14px;line-height:1.85}
-.heroname{font-size:32px;font-weight:700;line-height:1.85;margin-top:4px}
-.herotime{font-size:46px;font-weight:800;line-height:1.2;color:var(--accent);letter-spacing:.5px}
-.count{font-size:16px;line-height:1.9;color:color-mix(in srgb,var(--soft) 92%,#fff)}
-.herofoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.14);margin-top:14px;padding-top:8px;font-size:12.5px;line-height:1.85;color:rgba(255,255,255,.75)}
-/* مزید سہولتیں */
-.moregrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
-.morecard{display:flex;align-items:center;gap:9px;min-width:0;text-align:right;background:rgba(255,255,255,.92);border:1px solid #e2e7da;border-radius:26px;padding:15px 12px 13px;box-shadow:0 14px 34px rgba(30,45,38,.07);color:#17211c}
-.morecard:active{transform:scale(.98)}
-.moreic{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--soft);color:var(--primary);line-height:0;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 55%,transparent)}
-.moretext{flex:1;min-width:0}
-.moren{display:block;font-size:16px;font-weight:700;line-height:1.75;color:var(--primary)}
-.mores{display:block;font-size:12.5px;line-height:1.8;color:#6a766e;white-space:nowrap}
-.morechev{flex:0 0 auto;font-size:22px;line-height:1;color:#9aa79d}
-.plist{margin-top:14px;border:1px solid rgba(255,255,255,.15);border-radius:28px;overflow:hidden;background:rgba(255,255,255,.045)}
-.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 18px 11px;border-bottom:1px solid rgba(255,255,255,.09)}
-.prow:last-child{border-bottom:0}
-.pname{font-size:18px;line-height:1.9;display:flex;align-items:center;gap:9px}
-.ptime{font-size:17px;font-weight:700;color:rgba(255,255,255,.9)}
-.prow.hot{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 26%,transparent),color-mix(in srgb,var(--accent) 10%,transparent))}
-.prow.hot .pname,.prow.hot .ptime{color:var(--accent);font-weight:700}
-.nextbadge{border:1px solid color-mix(in srgb,var(--accent) 65%,transparent);border-radius:999px;padding:0 12px 5px;font-size:11.5px;line-height:1.8;color:var(--accent)}
-.hbtns{display:flex;gap:10px;margin-top:14px}
-.hbtn{flex:1;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;padding:3px 10px 9px;font-size:15px;line-height:1.9}
-.hbtn.gold{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));color:#241a05;font-weight:700;border-color:transparent;box-shadow:0 12px 26px rgba(0,0,0,.3)}
-.hbtn.wide,.pillbtn.wide{width:100%;margin-top:10px}
-.dcard{margin-top:14px;border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:14px 18px 18px;background:color-mix(in srgb,var(--deep) 55%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.dcard h2{margin:0;font-size:19px;line-height:1.9}
-.dnote{font-size:14.5px;line-height:1.95;color:rgba(255,255,255,.85)}
-
-/* ---- ہلکی اسکرینز ---- */
-.phead{position:relative;text-align:center;color:#fff;padding:calc(20px + env(safe-area-inset-top)) 16px 34px;background:radial-gradient(340px 200px at 80% -20%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 62%),linear-gradient(160deg,var(--mid),var(--primary) 55%,var(--deep))}
-.phead h1{margin:0;font-size:25px;line-height:1.85;font-weight:700}
-.backpill{position:absolute;right:16px;top:calc(18px + env(safe-area-inset-top));border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:1px 18px 7px;font-size:14px;line-height:1.85}
-.todaypill{position:absolute;left:16px;top:calc(18px + env(safe-area-inset-top));border:1px solid color-mix(in srgb,var(--accent) 65%,transparent);background:rgba(0,0,0,.2);color:var(--accent);border-radius:999px;padding:1px 14px 7px;font-size:12.5px;line-height:1.85;max-width:38%}
-.lbody{position:relative;margin-top:-20px;border-radius:28px 28px 0 0;padding:20px 16px 26px;min-height:calc(100dvh - 150px);background:radial-gradient(340px 240px at 100% 6%,var(--soft),transparent 65%),radial-gradient(320px 260px at 0% 92%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 65%),var(--light)}
-.wcard{background:rgba(255,255,255,.92);border:1px solid #e2e7da;border-radius:28px;padding:16px 18px 18px;margin-bottom:14px;box-shadow:0 14px 34px rgba(30,45,38,.07)}
-.wcard h2{margin:0;font-size:18px;line-height:1.9;color:var(--primary)}
-.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.sechead{font-size:17px;font-weight:700;line-height:1.9;color:var(--primary);margin:16px 2px 6px}
-.sechead.flex{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.wlist{background:rgba(255,255,255,.92);border:1px solid #e2e7da;border-radius:28px;overflow:hidden;box-shadow:0 14px 34px rgba(30,45,38,.07)}
-.pillbtn{border:1px solid #dfe4d6;background:#fff;color:#2a352e;border-radius:999px;padding:2px 14px 8px;font-size:15px;line-height:1.9}
-.pillbtn.on{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:700}
-.bigbtn{display:block;width:100%;border:0;background:linear-gradient(160deg,var(--mid),var(--primary));color:#fff;border-radius:999px;padding:5px 16px 11px;font-size:17px;font-weight:700;line-height:1.9;box-shadow:0 14px 28px rgba(20,40,32,.22)}
-.installhead{text-align:center;background:linear-gradient(160deg,var(--mid),var(--primary));color:#fff;border-radius:999px;padding:5px 16px 11px;font-size:17px;font-weight:700;line-height:1.9}
-.twobtns{display:flex;gap:10px}.twobtns .pillbtn{flex:1}
-.radio{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #e0e5d8;background:#fbfcF8;border-radius:6px;padding:3px 16px 9px;margin-top:7px;font-size:15.5px;line-height:1.9;color:#2a352e;text-align:right}
-.radio i{width:24px;height:24px;flex:0 0 24px;border-radius:50%;border:2px solid #9aa79d}
-.radio.on{background:var(--soft);border-color:color-mix(in srgb,var(--primary) 35%,#fff)}
-.radio.on i{border-color:var(--primary);background:radial-gradient(circle,var(--primary) 0 42%,transparent 46%)}
-.themegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.th{height:96px;border-radius:20px;border:2px solid transparent;position:relative;overflow:hidden;color:#fff;padding:0;box-shadow:inset 0 -34px 34px rgba(0,0,0,.35)}
-.th.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),inset 0 -34px 34px rgba(0,0,0,.35)}
-.thname{position:absolute;right:14px;bottom:5px;font-size:14px;line-height:1.85;font-weight:700;text-shadow:0 1px 7px rgba(0,0,0,.9),0 1px 3px rgba(0,0,0,.8)}
-.thactive{position:absolute;left:14px;bottom:5px;font-size:12px;line-height:1.85;color:var(--accent);font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.9)}
-
-/* تسبیح */
-.dhikrgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.chip{border:1px solid #dfe4d6;background:#fff;color:#2a352e;border-radius:4px;padding:5px 4px 11px;font-size:14px;line-height:1.85}
-.chip.on{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:700}
-.tascard{text-align:center;padding-top:20px}
-.dhikrtext{font-size:30px;font-weight:700;line-height:2;color:var(--primary)}
-.tapring{--p:0;width:208px;height:208px;border-radius:50%;border:0;margin:12px auto 8px;display:block;padding:10px;background:conic-gradient(var(--primary) calc(var(--p)*1%),#e4e7de 0);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.tapring:active{transform:scale(.975)}
-.tapin{width:100%;height:100%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f7f8f3;color:var(--primary)}
-#tas-count{font-size:56px;font-weight:800;line-height:1.1}
-.tastarget{font-size:16px;color:#6a766e}
-.todaylabel{font-size:14px;line-height:1.9;color:#46524b;margin-top:8px}
-.todaynum{font-size:28px;font-weight:800;color:var(--primary);line-height:1.3}
-.targetlabel{text-align:center;font-size:15px;line-height:1.9;color:#46524b}
-.targetrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 10px}
-.tasactions{display:grid;grid-template-columns:1fr 1.2fr 1.4fr;gap:8px}
-.pillbtn.plus{background:var(--soft);color:var(--primary);font-weight:800;font-size:18px}
-
-/* ٹریکر */
-.tracktop{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.tracklabel{font-size:19px;font-weight:700;line-height:1.9;color:var(--primary)}
-.trackcount{font-size:38px;font-weight:800;color:var(--primary)}
-.bar{height:11px;border-radius:999px;background:#e7eae0;overflow:hidden;margin-top:12px}
-.bar span{display:block;height:100%;border-radius:999px;background:var(--primary);transition:width .35s}
-.streak{font-size:14.5px;line-height:1.9;color:#46524b}
-.wrow{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;border-bottom:1px solid #e7eae0;background:transparent;padding:5px 18px 11px;color:#223029;text-align:right}
-.wrow:last-child{border-bottom:0}
-.wname{display:flex;align-items:center;gap:11px;font-size:17px;line-height:1.9}
-.wtime{font-size:16px;font-weight:700;color:#46524b}
-.check{width:27px;height:27px;flex:0 0 27px;border-radius:5px;border:2px solid #9aa79d;display:inline-flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff}
-.check.on{background:var(--primary);border-color:var(--primary)}
-.weekrow{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;border-bottom:1px solid #e7eae0;background:transparent;padding:6px 18px 10px;color:#223029}
-.weekrow:last-child{border-bottom:0}
-.weekrow.on{background:color-mix(in srgb,var(--soft) 55%,#fff)}
-.weekday{font-size:15.5px;line-height:1.7;text-align:right;min-width:74px}
-.weekday small{display:block;font-size:11.5px;color:#6a766e;line-height:1.7}
-.dots{display:flex;gap:7px}
-.dots i{width:13px;height:13px;border-radius:50%;background:#d5dbd0}
-.dots i.on{background:var(--primary)}
-.weekpill{background:#eef0e8;border-radius:999px;padding:3px 14px;font-size:13px;font-weight:700;color:#46524b}
-.weekpill.full{background:var(--primary);color:#fff}
-
-/* کیلنڈر */
-.monthcard{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:999px;padding:10px 14px 14px}
-.arrow{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:1px solid #dfe4d6;background:#f4f5ef;font-size:26px;line-height:1;color:#223029}
-.monthtitle{text-align:center;font-size:20px;font-weight:700;line-height:1.8}
-.monthtitle small{display:block;font-size:13px;font-weight:400;color:var(--primary);line-height:1.8}
-.segwrap{display:flex;gap:4px;background:#eceee5;border-radius:999px;padding:5px;margin-bottom:14px}
-.seg{flex:1;border:0;border-radius:999px;background:transparent;padding:2px 0 8px;font-size:15px;line-height:1.9;color:#46524b}
-.seg.on{background:var(--primary);color:#fff;font-weight:700}
-.calcard{padding:14px 12px 18px}
-.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.calhead{border-bottom:1px solid #e3e7dc;padding-bottom:6px;margin-bottom:9px}
-.calhead span{text-align:center;font-size:11.5px;line-height:1.8;color:#46524b;overflow:hidden;white-space:nowrap}
-.calcell{background:#f2f4ee;min-height:58px;padding:6px 1px 3px;display:flex;flex-direction:column;align-items:center}
-.calcell.today{background:var(--primary);color:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
-.calcell.hstart{background:var(--soft)}
-.calbig{font-size:17px;font-weight:700;line-height:1.3}
-.calsmall{font-size:11.5px;line-height:1.3;opacity:.75}
-.calmon{font-size:9.5px;line-height:1.7;font-weight:700;white-space:nowrap;color:var(--primary)}
-.calcell.today .calmon{color:var(--accent)}
-.notepill{background:rgba(255,255,255,.92);border:1px solid #e2e7da;border-radius:999px;padding:5px 20px 11px;font-size:13.5px;line-height:1.95;color:#46524b;text-align:center}
-
-/* مکروہ */
-.locpill{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.92);border:1px solid #e2e7da;border-radius:999px;padding:4px 18px 10px;margin-bottom:14px;font-size:15px;line-height:1.9;color:var(--primary)}
-.locpill span{display:inline-flex;align-items:center;gap:6px}
-.makcard{position:relative}
-.makcard.makruhnow{border:2px solid var(--accent)}
-.makbadge{display:inline-block;background:#3a2d08;color:var(--accent);border-radius:999px;padding:1px 18px 7px;font-size:13px;line-height:1.85;margin-bottom:10px}
-.makhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.makname{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:700;line-height:1.9;color:#17211c}
-.makicon{display:inline-flex;background:var(--soft);color:var(--primary);padding:9px;line-height:0}
-.maktime{font-size:14.5px;font-weight:800;color:var(--primary);white-space:nowrap}
-
-/* قبلہ کمپاس */
-.qcard{text-align:center;padding-top:18px}
-.qcard.qaligned{border:2px solid var(--accent)}
-.qstatus{display:inline-block;background:var(--soft);color:var(--primary);border-radius:999px;padding:1px 20px 7px;font-size:14.5px;font-weight:700;line-height:1.85}
-.qaligned .qstatus{background:var(--primary);color:var(--accent)}
-.qdialwrap{position:relative;width:262px;height:262px;margin:20px auto 6px}
-.qpointer{position:absolute;top:-7px;left:50%;transform:translateX(-50%);z-index:3;width:0;height:0;border-right:11px solid transparent;border-left:11px solid transparent;border-top:17px solid var(--accent);filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
-.qdial{position:absolute;inset:0;border-radius:50%;border:2px solid color-mix(in srgb,var(--primary) 30%,#fff);background:radial-gradient(circle,var(--light) 0 58%,var(--soft) 100%);box-shadow:inset 0 0 0 8px rgba(255,255,255,.65),0 14px 34px rgba(30,45,38,.10);transition:transform .18s linear}
-.qtick{position:absolute;inset:0;pointer-events:none}
-.qtick i{position:absolute;top:7px;left:50%;width:2px;height:9px;margin-left:-1px;border-radius:2px;background:#9aa79d}
-.qtick.big i{height:14px;width:3px;margin-left:-1.5px;background:var(--primary)}
-.qcardinal{position:absolute;font-size:15px;font-weight:800;color:var(--primary);line-height:1}
-.qn{top:26px;left:50%;transform:translateX(-50%);color:#b3261e}
-.qe{right:24px;top:50%;transform:translateY(-50%)}
-.qs{bottom:26px;left:50%;transform:translateX(-50%)}
-.qw{left:24px;top:50%;transform:translateY(-50%)}
-.qmarkerwrap{position:absolute;inset:0;pointer-events:none}
-.qline{position:absolute;top:16px;left:50%;width:3px;height:calc(50% - 16px);margin-left:-1.5px;border-radius:3px;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 25%,transparent))}
-.qkaaba{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:48px;height:42px;line-height:0;filter:drop-shadow(0 0 7px rgba(246,212,124,.95)) drop-shadow(0 4px 8px rgba(0,0,0,.45))}
-.qkaaba svg{display:block;overflow:visible}
-.qkaaba.small{position:relative;top:auto;left:auto;transform:none;width:38px;height:33px;margin:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
-.qcenter{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid #e2e7da;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(30,45,38,.12)}
-.qturn{font-size:17px;font-weight:700;line-height:1.95;color:var(--primary);margin-top:10px;min-height:34px}
-.qstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.qstat{background:#f2f4ee;border:1px solid #e7eae0;border-radius:20px;padding:9px 4px 11px}
-.qstat small{display:block;font-size:12px;line-height:1.8;color:#6a766e}
-.qstat b{display:block;font-size:21px;font-weight:800;line-height:1.35;color:var(--primary)}
-.qstat span{display:block;font-size:12.5px;line-height:1.8;color:#46524b}
-.qpermit{margin-top:14px}
-
-/* تعارف */
-.aboutcard{text-align:center;padding:24px 22px 22px}
-.abouticon{border-radius:26px;box-shadow:0 0 0 2px var(--accent),0 16px 32px rgba(20,40,32,.2)}
-.abouttitle{font-size:32px;font-weight:700;line-height:1.95;color:var(--primary)}
-.abouttext{font-size:15.5px;line-height:2.05;color:#33413a;margin:4px 0 14px}
-.aboutnote{background:var(--soft);padding:5px 16px 11px;font-size:14px;line-height:1.95;color:var(--primary)}
-.credit{text-align:center}
-.creditname{font-size:15px;font-weight:700;color:#33413a}
-.crediturdu{font-size:22px;font-weight:700;line-height:1.95;color:var(--primary)}
-.contact{font-size:14px;line-height:1.9}
-.contact a{font-size:13.5px;font-weight:600;text-decoration:none}
-
-/* نیچے کی بار */
-#nav{display:flex;gap:6px;margin:14px 16px 0;padding:6px;border-radius:999px;background:linear-gradient(160deg,var(--mid),var(--primary) 60%,var(--deep));box-shadow:0 20px 44px rgba(10,25,20,.35);position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:10}
-.tab{flex:1;border:1.5px solid transparent;background:transparent;color:rgba(255,255,255,.82);font-size:14px;line-height:1.75;padding:8px 0 5px;border-radius:999px}
-.tab svg{display:block;margin:auto}
-.tab.on{border-color:color-mix(in srgb,var(--accent) 75%,transparent);background:rgba(255,255,255,.07);color:var(--accent);font-weight:700}
-
-/* پہلی بار کا تعارف */
-.onboard{position:relative;isolation:isolate;min-height:calc(100dvh - 24px);padding:calc(22px + env(safe-area-inset-top)) 16px 22px;color:#fff;display:flex;flex-direction:column;background:radial-gradient(420px 280px at 85% -5%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 62%),linear-gradient(165deg,var(--mid),var(--primary) 42%,var(--deep))}
-.onboard::before{content:"";position:absolute;z-index:-1;top:0;right:0;left:0;height:430px;background:linear-gradient(180deg,color-mix(in srgb,var(--deep) 52%,transparent) 0%,color-mix(in srgb,var(--primary) 20%,transparent) 45%,color-mix(in srgb,var(--deep) 72%,transparent) 100%),url('./images/mosque-header.webp') 74% 58%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
-.onhero{display:flex;flex-direction:column;align-items:center;gap:16px;margin:26px 0 118px}
-.oncard{margin-top:auto;min-height:452px;display:flex;flex-direction:column;background:rgba(255,255,255,.94);border:1px solid #e2e7da;border-radius:30px;padding:20px 20px 18px;box-shadow:0 22px 48px rgba(0,0,0,.32);color:#17211c;text-align:center}
-.oncard h1{margin:0;font-size:30px;line-height:1.9;color:var(--primary)}
-.oncard p{margin:2px 0 14px;font-size:15.5px;line-height:2.05;color:#33413a}
-.onchips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
-.onchips span{background:var(--soft);color:var(--primary);border-radius:999px;padding:1px 16px 7px;font-size:14px;font-weight:700;line-height:1.85}
-.onfeats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.onfeat{display:flex;align-items:center;gap:9px;background:#f2f4ee;border:1px solid #e7eae0;border-radius:20px;padding:8px 11px;font-size:14.5px;font-weight:700;line-height:1.85;color:var(--primary);text-align:right}
-.onfeat .moreic{flex-basis:40px;width:40px;height:40px}
-.oncredit{background:var(--soft);border-radius:20px;padding:10px 12px 6px}
-.ondots{display:flex;gap:7px;justify-content:center;margin:auto 0 14px;padding-top:18px}
-.ondots i{width:9px;height:9px;border-radius:999px;background:#ccd4c6;transition:all .25s}
-.ondots i.on{width:26px;background:var(--primary)}
-.onbtns{display:flex;align-items:center;gap:10px}
-.onbtns .pillbtn{flex:0 0 104px}
-.onbtns .onnext{flex:1;width:auto}
-.aboutcard .pillbtn.wide{margin-top:14px}
-
-/* صبح و شام کے اذکار — عربی کے لیے الگ کتابی نسخ فونٹ */
-@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=30') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=30') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-.azkar-periods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
-.azkar-period{min-height:132px;border:1px solid color-mix(in srgb,var(--primary) 16%,#fff);border-radius:24px;background:linear-gradient(145deg,#fff,var(--soft));color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;box-shadow:0 10px 24px rgba(20,45,30,.08);font-size:17px}
-.azkar-period span{font-size:34px;line-height:1.2;color:var(--mid)}
-.azkar-period.evening{background:linear-gradient(145deg,#f0f1fa,#dfe6f2);color:#263f69}
-.azkar-list{display:grid;gap:13px;margin-top:16px}
-.azkar-card{background:#fff;border:1px solid #e5e9df;border-radius:20px;padding:15px 15px 11px;box-shadow:0 7px 20px rgba(22,38,28,.055)}
-.azkar-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--primary);font-size:14px}
-.azkar-meta span{background:var(--soft);border-radius:999px;padding:2px 11px 5px;font-size:13px;white-space:nowrap}
-.azkar-ar{font-family:'AzkarArabic',serif;font-size:30px;line-height:2.0;text-align:justify;text-align-last:center;color:#17251e;margin:13px 0 8px;unicode-bidi:plaintext;word-spacing:1px}
-.ayah-end{display:inline-block;width:1em;font-size:.5em;line-height:1;text-align:center;vertical-align:middle;margin:0 .12em}
-.azkar-ref{border-top:1px solid #edf0e9;padding-top:7px;text-align:left;direction:rtl;color:#64736a;font-size:12.5px;line-height:1.8}
-.azkar-switch{border:1px solid color-mix(in srgb,var(--primary) 25%,#fff);border-radius:999px;padding:6px 14px;background:#fff;color:var(--primary);font-size:13px}
-.azkar-toprow{display:flex;justify-content:center;margin:4px 0 10px}
-.azkar-toprow.end{justify-content:flex-end;margin-bottom:0}
-
-.azkar-badge{background:var(--soft);color:var(--primary);border:1px solid color-mix(in srgb,var(--primary) 25%,#fff)}
-
-/* ===== Liquid Glass — چاروں تھیمز پر (v18) =====
-   ویڈیو والا انداز: سیر شدہ لہریا وال پیپر (ہر تھیم کا اپنا رنگ)،
-   شیشہ تقریباً شفاف: سفید فل 8٪، backdrop blur + saturate، روشن کنارہ،
-   اوپر سفید اندرونی چمک، نیچے ہلکا سیاہ سایہ، بڑے گول کونے،
-   بھاری بیرونی سایہ نہیں۔ متن والے کارڈز پر تھیم کا ہلکا گہرا رنگ
-   تاکہ سفید متن ہلکی افق پر بھی صاف پڑھا جائے۔ مسجد والی ہیڈر
-   تصویر ہٹا دی ہے تاکہ وال پیپر نظر آئے؛ تھیم کارڈز میں وہی تصویر
-   تھیم کے رنگ کے ساتھ رہتی ہے۔ */
-:root{--primary:#07382d;--deep:#041f19;--mid:#0d5240;--accent:#e7ba54;--soft:#d9eadf;--light:#f3f6ec;
-  --w1:#022c22;--w2:#047857;--w3:#0da678;--w4:#2dd4bf;--horizon:247,231,189;--tint:3,35,27;--glow:#ffe9a8}
-html{background:var(--w1)}
-body{background:transparent}
-body::before{content:"";position:fixed;inset:0;z-index:0;background:
-  linear-gradient(180deg,rgba(var(--tint),.44) 0%,rgba(var(--tint),.30) 34%,rgba(var(--tint),.40) 62%,rgba(var(--tint),.64) 100%),
-  var(--wall,none) center/cover no-repeat,
-  linear-gradient(168deg,var(--w1),var(--w2) 45%,var(--w3) 100%)}
-body::after{content:"";position:fixed;inset:0;z-index:0;opacity:.35;pointer-events:none;background:
-  radial-gradient(360px 110px at 80% 18%,rgba(255,255,255,.55),transparent 70%),
-  radial-gradient(440px 130px at 8% 50%,rgba(255,255,255,.42),transparent 70%),
-  radial-gradient(400px 120px at 88% 76%,rgba(255,255,255,.5),transparent 70%),
-  radial-gradient(300px 90px at 30% 96%,rgba(var(--horizon),.65),transparent 70%)}
-
-.nmz{position:relative;z-index:1;background:transparent;color:#fff;box-shadow:none}
-.nmz.dark{background:transparent}
-.home,.phead,.lbody,.onboard{background:transparent}
-.home::before,.onboard::before{display:none}
-.lbody{margin-top:0;border-radius:0}
-.titlerow{margin-bottom:16px}
-.titlerow h1{color:#fff;font-size:40px;text-shadow:0 2px 14px rgba(var(--tint),.45)}
-.onhero{margin:26px 0 30px}
-
-/* ---- شیشے کا مٹیریل ---- */
-.hero,.plist,.dcard,.morecard,.wcard,.wlist,.azkar-card,.azkar-period,.oncard,
-.notepill,.locpill,#nav,.dpill,.backpill,.todaypill,.hbtn,.pillbtn,.radio,.chip,
-.azkar-switch,.segwrap,.arrow,.qstat,.calcell,.onfeat,.aboutnote,.oncredit,.qstatus,.qcenter{
-  background-image:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.06) 42%,rgba(255,255,255,0) 62%);
-  background-color:rgba(255,255,255,.08);
-  -webkit-backdrop-filter:blur(18px) saturate(170%);
-  backdrop-filter:blur(18px) saturate(170%);
-  border:1px solid rgba(255,255,255,.48);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(var(--tint),.22),
-    inset 1px 0 0 rgba(255,255,255,.38),inset -1px 0 0 rgba(255,255,255,.38),
-    0 8px 24px rgba(var(--tint),.16)}
-/* متن والے کارڈز: تھیم کا ہلکا گہرا رنگ، پڑھنا صاف رہے */
-.azkar-card,.wcard,.wlist,.plist{background-color:rgba(var(--tint),.28)}
-.hero{border-radius:36px}
-.plist,.dcard,.wcard,.wlist,.oncard{border-radius:32px}
-.morecard{border-radius:30px;color:#fff}
-.azkar-card{border-radius:28px}
-.azkar-period{border-radius:30px;color:#fff}
-.azkar-period.evening{color:#fff}
-.azkar-period span{color:#fff}
-#nav{border-radius:999px;margin:14px 14px 0;padding:6px;background-color:rgba(var(--tint),.48)}
-.tab{color:rgba(255,255,255,.88);border-radius:999px;text-shadow:0 1px 6px rgba(var(--tint),.45)}
-.tab.on{background:rgba(255,255,255,.30);border-color:rgba(255,255,255,.65);color:#fff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(var(--tint),.18)}
-.dpill,.backpill,.todaypill{color:#fff}
-.dpill svg{color:var(--glow)}
-.todaypill{color:var(--glow)}
-.moreic{background:rgba(255,255,255,.26);color:#fff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(var(--tint),.15),inset 0 0 0 1px rgba(255,255,255,.5)}
-.moren{color:#fff}
-.mores{color:rgba(255,255,255,.82)}
-.morechev{color:rgba(255,255,255,.75)}
-
-/* ---- ہوم ---- */
-.herobadge{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:var(--glow)}
-.heroname{color:#fff}
-.herotime{color:#fff;text-shadow:0 2px 16px rgba(var(--tint),.4)}
-.count{color:rgba(255,255,255,.94)}
-.herofoot{border-top:1px solid rgba(255,255,255,.28);color:rgba(255,255,255,.85)}
-.prow{border-bottom:1px solid rgba(255,255,255,.20)}
-.pname{color:#fff;font-weight:700}
-.ptime{color:#fff}
-.prow.hot{background:rgba(255,255,255,.20)}
-.prow.hot .pname,.prow.hot .ptime{color:var(--glow)}
-.nextbadge{border-color:color-mix(in srgb,var(--glow) 80%,transparent);color:var(--glow);background:rgba(255,255,255,.12)}
-.hbtn{color:#fff;border-radius:999px;background-color:rgba(var(--tint),.22)}
-.hbtn.gold{background-image:linear-gradient(135deg,color-mix(in srgb,var(--glow) 55%,transparent),rgba(255,200,90,.30));
-  background-color:rgba(255,205,100,.28);color:#fff;font-weight:700;border-color:color-mix(in srgb,var(--glow) 70%,#fff)}
-.dcard h2{color:#fff}
-.dnote{color:rgba(255,255,255,.92)}
-.fresh i{background:#5ff2a0}
-
-/* ---- باقی اسکرینز بھی شیشے کی ---- */
-.wcard h2,.sechead,.abouttitle,.crediturdu,.tracklabel,.trackcount,.makname,
-.dhikrtext,.todaynum,.monthtitle,.qturn,.oncard h1{color:#fff}
-.note,.small,.streak,.todaylabel,.targetlabel,.tastarget{color:rgba(255,255,255,.88)}
-.abouttext,.oncard p{color:rgba(255,255,255,.94)}
-.creditname,.contact{color:rgba(255,255,255,.92)}
-.contact a{color:var(--glow);text-decoration:underline}
-hr{border-top:1px solid rgba(255,255,255,.30)}
-.pillbtn{color:#fff;border-radius:999px}
-.pillbtn.on{background:rgba(255,255,255,.88);color:var(--primary);border-color:rgba(255,255,255,.9);font-weight:700}
-.pillbtn.plus{background:rgba(255,255,255,.26);color:#fff}
-.bigbtn,.installhead{background-image:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.10) 55%);
-  background-color:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;
-  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(var(--tint),.2),0 8px 22px rgba(var(--tint),.18)}
-.radio{color:#fff;border-radius:999px}
-.radio i{border-color:rgba(255,255,255,.75)}
-.radio.on{background-color:rgba(255,255,255,.30);border-color:rgba(255,255,255,.75)}
-.radio.on i{border-color:#fff;background:radial-gradient(circle,#fff 0 42%,transparent 46%)}
-.th{border-radius:26px;border:1px solid rgba(255,255,255,.55);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -26px 30px rgba(var(--tint),.35)}
-.th.on{border-color:var(--glow);box-shadow:0 0 0 2px var(--glow),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -26px 30px rgba(var(--tint),.35)}
-.thactive{color:var(--glow)}
-.chip{color:#fff;border-radius:999px}
-.chip.on{background:rgba(255,255,255,.88);color:var(--primary);border-color:#fff}
-.tapring{background:conic-gradient(var(--glow) calc(var(--p)*1%),rgba(255,255,255,.30) 0)}
-.tapin{background:rgba(255,255,255,.16);color:#fff;
-  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(var(--tint),.18)}
-.wrow,.weekrow{color:#fff;border-bottom:1px solid rgba(255,255,255,.20)}
-.wtime,.weekday small{color:rgba(255,255,255,.85)}
-.check{border-color:rgba(255,255,255,.8);border-radius:50%}
-.check.on{background:rgba(255,255,255,.9);border-color:#fff;color:var(--primary)}
-.weekrow.on{background:rgba(255,255,255,.16)}
-.dots i{background:rgba(255,255,255,.38)}
-.dots i.on{background:var(--glow)}
-.weekpill{background:rgba(255,255,255,.22);color:#fff}
-.weekpill.full{background:rgba(255,255,255,.88);color:var(--primary)}
-.bar{background:rgba(255,255,255,.28)}
-.bar span{background:var(--glow)}
-.arrow{color:#fff}
-.monthtitle small{color:rgba(255,255,255,.88)}
-.seg{color:rgba(255,255,255,.9)}
-.seg.on{background:rgba(255,255,255,.9);color:var(--primary)}
-.calhead{border-bottom:1px solid rgba(255,255,255,.30)}
-.calhead span{color:rgba(255,255,255,.88)}
-.calcell{color:#fff;border-radius:16px}
-.calcell.hstart{background-color:rgba(255,255,255,.26)}
-.calcell.today{background:rgba(255,255,255,.9);color:var(--primary);box-shadow:inset 0 0 0 2px var(--glow)}
-.calmon{color:var(--glow)}
-.calcell.today .calmon{color:var(--primary)}
-.notepill{color:rgba(255,255,255,.92)}
-.locpill{color:#fff}
-.makicon{background:rgba(255,255,255,.26);color:#fff;border-radius:50%}
-.maktime{color:var(--glow)}
-.makbadge{background:color-mix(in srgb,var(--glow) 28%,transparent);color:var(--glow);border:1px solid color-mix(in srgb,var(--glow) 65%,transparent)}
-.qstatus{color:#fff}
-.qaligned .qstatus{background:rgba(255,255,255,.88);color:var(--primary)}
-.qstat small,.qstat span{color:rgba(255,255,255,.85)}
-.qstat b{color:#fff}
-.qdial{border:1px solid rgba(255,255,255,.55);background:radial-gradient(circle,rgba(255,255,255,.20) 0 58%,rgba(255,255,255,.08) 100%);
-  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(var(--tint),.2),inset 0 0 0 8px rgba(255,255,255,.10)}
-.qtick i{background:rgba(255,255,255,.55)}
-.qtick.big i{background:#fff}
-.qcardinal{color:#fff}
-.qn{color:var(--glow)}
-.qpointer{border-top-color:var(--glow)}
-.onchips span{background:rgba(255,255,255,.24);color:#fff;border:1px solid rgba(255,255,255,.5)}
-.onfeat{color:#fff;border-radius:24px}
-.ondots i{background:rgba(255,255,255,.45)}
-.ondots i.on{background:#fff}
-.abouticon{box-shadow:0 0 0 2px rgba(255,255,255,.7),0 14px 30px rgba(var(--tint),.3)}
-a{color:var(--glow)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--glow)}
-
-/* ---- اذکار ---- */
-.azkar-meta{color:#fff}
-.azkar-meta span,.azkar-badge{background:rgba(255,255,255,.24);color:#fff;border:1px solid rgba(255,255,255,.5)}
-.azkar-ar{color:#fff;text-shadow:0 1px 10px rgba(var(--tint),.35)}
-.azkar-ref{border-top:1px solid rgba(255,255,255,.28);color:rgba(255,255,255,.82)}
-.azkar-switch{color:#fff;border-radius:999px}
-
-/* ===== v20: نمازوں کی سمارٹ ترتیب + تسبیح (محسن کی تصویروں والا انداز) =====
-   موجودہ Liquid Glass / تھیمز / وال پیپر ویسے ہی؛ صرف یہ دو حصے نئے انداز میں۔ */
-.titlerow{margin-top:2px;margin-bottom:14px}
-.titlerow h1{font-size:34px;line-height:1.7}
-.prayerwidget{border-radius:36px;padding:18px 14px 13px;color:#fff;
-  background-image:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.07) 42%,rgba(255,255,255,0) 64%);
-  background-color:rgba(var(--tint),.36);
-  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
-  border:1px solid rgba(255,255,255,.5);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(var(--tint),.25),
-    inset 1px 0 0 rgba(255,255,255,.4),inset -1px 0 0 rgba(255,255,255,.4),
-    0 10px 28px rgba(var(--tint),.2)}
-.pwtop{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:2px 6px 0}
-.pwnext{min-width:0}
-.pwname{font-size:30px;font-weight:700;line-height:1.75;margin-top:2px;text-shadow:0 2px 12px rgba(var(--tint),.45)}
-.pwcount{font-size:17px;line-height:1.85;color:rgba(255,255,255,.94)}
-.pwcount .num{font-size:27px;font-weight:700;letter-spacing:.5px;color:#fff}
-.pwtime{font-size:14px;font-weight:700;color:var(--glow);line-height:1.5}
-.pwplace{text-align:left;flex:0 0 auto;padding-top:4px}
-.pwcity{display:flex;align-items:center;gap:6px;justify-content:flex-end;font-size:19px;font-weight:700;line-height:1.85;text-shadow:0 2px 10px rgba(var(--tint),.45)}
-.pwcity svg{color:var(--glow)}
-.pwhijri{font-size:15.5px;line-height:1.9;color:rgba(255,255,255,.95)}
-.pwdate{font-size:13px;line-height:1.85;color:rgba(255,255,255,.82)}
-.pgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:16px}
-.pcard{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 2px 9px;border-radius:20px;color:#fff;
-  background-image:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 60%);
-  background-color:rgba(255,255,255,.10);
-  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
-  border:1px solid rgba(255,255,255,.34);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(var(--tint),.2)}
-.pcname{font-size:14.5px;font-weight:700;line-height:1.75;white-space:nowrap}
-.pcicon{display:inline-flex;line-height:0;color:rgba(255,255,255,.95)}
-.pcicon svg{width:23px;height:23px}
-.pctime{font-size:12.5px;font-weight:700;line-height:1.45;letter-spacing:.2px}
-.pcard.passed{opacity:.58}
-.pcard.hot{opacity:1;background-color:rgba(255,255,255,.24);border:2px solid #fff;
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--glow) 75%,transparent),0 0 18px color-mix(in srgb,var(--glow) 55%,transparent),
-    inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(var(--tint),.2)}
-.pcard.hot .pcname,.pcard.hot .pctime{color:var(--glow)}
-.pwfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.26);
-  margin-top:14px;padding:8px 6px 0;font-size:12.5px;line-height:1.85;color:rgba(255,255,255,.85)}
-
-/* تسبیح: بڑا گہرا شیشے کا کارڈ، بڑی گنتی، دانوں کے حلقے والا + بٹن */
-.tascard{padding:16px 18px 15px;text-align:center;background-color:rgba(var(--tint),.38)}
-.tashead{display:flex;justify-content:space-between;align-items:center;gap:10px;
-  font-size:13.5px;line-height:1.85;color:rgba(255,255,255,.85);letter-spacing:.4px}
-.tasmain{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
-.tascountwrap{flex:1;min-width:0;text-align:center}
-#tas-count{font-size:82px;font-weight:800;line-height:1.08;color:#fff;text-shadow:0 3px 18px rgba(var(--tint),.5)}
-#tas-count.digits-4{font-size:62px}
-#tas-count.digits-5{font-size:50px}
-#tas-count.digits-6{font-size:42px}
-.tastarget{font-size:17px;line-height:1.85;color:rgba(255,255,255,.88)}
-.tapring{position:relative;flex:0 0 158px;width:158px;height:158px;border-radius:50%;border:0;margin:0;padding:0;
-  background:transparent;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.tapring:active{transform:scale(.965)}
-.beadring{position:absolute;inset:0;pointer-events:none}
-.bead{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;
-  background:rgba(255,255,255,.34);box-shadow:inset 0 1px 1px rgba(255,255,255,.7);
-  transform:rotate(calc(var(--i)*10.909deg)) translateY(-71px);transition:background .18s,box-shadow .18s}
-.bead.on{background:var(--glow);box-shadow:0 0 8px color-mix(in srgb,var(--glow) 80%,transparent),inset 0 1px 1px rgba(255,255,255,.9)}
-.tapin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:116px;height:116px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:300;line-height:1;color:#fff;
-  background-image:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.12) 55%,rgba(var(--tint),.18));
-  background-color:rgba(255,255,255,.20);
-  -webkit-backdrop-filter:blur(16px) saturate(165%);backdrop-filter:blur(16px) saturate(165%);
-  border:1px solid rgba(255,255,255,.6);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(var(--tint),.22),0 10px 26px rgba(var(--tint),.28)}
-.dhikrtext{font-family:'AzkarArabic',serif;font-size:36px;font-weight:400;line-height:1.95;color:#fff;
-  margin-top:10px;text-shadow:0 2px 12px rgba(var(--tint),.45)}
-.dhikrtext.long{font-size:27px;line-height:2}
-.tasdone{min-height:30px;font-size:14px;line-height:1.9;color:var(--glow)}
-.tasfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;
-  border-top:1px solid rgba(255,255,255,.26);margin-top:8px;padding-top:8px}
-.todaylabel{margin-top:0}
-.todaynum{font-size:25px;color:#fff}
-@media(max-width:360px){
-  .pcname{font-size:13px}.pctime{font-size:11.5px}.pcicon svg{width:20px;height:20px}
-  .tapring{flex-basis:140px;width:140px;height:140px}
-  .bead{transform:rotate(calc(var(--i)*10.909deg)) translateY(-62px)}
-  .tapin{width:102px;height:102px}
-  #tas-count{font-size:68px}
+:root {
+  --primary: #022c22;
+  --deep: #022c22;
+  --mid: #064e3b;
+  --accent: #34d399;
+  --gold: #f59e0b;
+  --bg1: #042f2e;
+  --bg2: #064e3b;
+  --bg3: #022c22;
+  --w1: #042f2e;
+  --w2: #064e3b;
+  --w3: #34d399;
+  --tint: 2, 44, 34;
+  --glow: #f59e0b;
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-strong: rgba(var(--tint), 0.72);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --text: #f8fafc;
+  --muted: rgba(248, 250, 252, 0.72);
+  --radius: 24px;
 }
 
-/* ===== v21: سیٹنگز سمارٹ — حساب کا طریقہ نماز کارڈز جیسا، تھیمز چھوٹے باکس ===== */
-.setcard{padding:14px 14px 13px;margin-bottom:12px;border-radius:30px}
-.setcard .cardhead{margin-bottom:9px}
-.setcard h2{font-size:19px}
-.setcard .note{margin-top:9px;font-size:13.5px;text-align:center}
-/* مکتبِ فکر: گولی نما سمارٹ بٹن */
-.setcard .twobtns{gap:8px}
-.setcard .pillbtn{padding:3px 10px 9px;font-size:16px;
-  background-image:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 60%);
-  background-color:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.34);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(var(--tint),.2)}
-.setcard .pillbtn.on{background-image:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.78));
-  background-color:rgba(255,255,255,.88);border:2px solid #fff;color:var(--primary);
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--glow) 75%,transparent),0 0 16px color-mix(in srgb,var(--glow) 50%,transparent),inset 0 1px 0 #fff}
-/* حساب کا طریقہ: چھوٹے شیشے کے کارڈ، نماز کارڈز والا انداز */
-.methodgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.mcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;
-  padding:10px 3px 9px;border-radius:20px;color:#fff;min-width:0;
-  background-image:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 60%);
-  background-color:rgba(255,255,255,.10);
-  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
-  border:1px solid rgba(255,255,255,.34);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(var(--tint),.2)}
-.mcard:active{transform:scale(.97)}
-.micon{display:inline-flex;line-height:0;color:rgba(255,255,255,.95)}
-.mname{font-size:14.5px;font-weight:700;line-height:1.8;white-space:nowrap}
-.msub{font-size:11px;line-height:1.7;color:rgba(255,255,255,.82);white-space:nowrap}
-.mcard.on{background-color:rgba(255,255,255,.26);border:2px solid #fff;
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--glow) 75%,transparent),0 0 18px color-mix(in srgb,var(--glow) 55%,transparent),
-    inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(var(--tint),.2)}
-.mcard.on .mname,.mcard.on .micon{color:var(--glow)}
-.mcard.on .msub{color:rgba(255,255,255,.95)}
-.mcheck{position:absolute;top:6px;left:6px;width:18px;height:18px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;line-height:1;
-  background:var(--glow);color:var(--primary);box-shadow:0 2px 8px rgba(var(--tint),.35)}
-/* تھیمز: چار چھوٹے سمارٹ باکس ایک قطار میں */
-.themegrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.th{height:86px;border-radius:20px}
-.thname{right:0;left:0;bottom:3px;text-align:center;font-size:12.5px;line-height:1.75;padding:0 2px}
-.thactive{left:5px;top:5px;bottom:auto;font-size:10.5px;line-height:1.7;font-weight:800;
-  background:rgba(var(--tint),.55);border:1px solid color-mix(in srgb,var(--glow) 70%,transparent);
-  color:var(--glow);border-radius:999px;padding:0 8px 3px;
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-@media(max-width:360px){
-  .mname{font-size:13px}.msub{font-size:10px}.th{height:78px}.thname{font-size:11.5px}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'MohsinUrdu', serif;
+  color: var(--text);
+  background:
+    radial-gradient(900px 550px at 15% -5%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 60%),
+    radial-gradient(750px 500px at 90% 90%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 48%, var(--bg3) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  direction: rtl;
 }
 
-/* ===== v24: علاقے کے مستند طریقے کا بیج ===== */
-.methodgrid .mcard{justify-content:center}
-.mbadge{margin-top:3px;max-width:100%;font-size:10px;font-weight:800;line-height:1.75;
-  text-align:center;color:var(--primary);background:var(--glow);
-  border:1px solid rgba(255,255,255,.85);border-radius:999px;padding:0 7px 3px;
-  box-shadow:0 2px 9px rgba(var(--tint),.35)}
-.mcard.rec{border-color:color-mix(in srgb,var(--glow) 80%,transparent)}
-.setcard .methodnote{font-size:13px;line-height:2}
-.setcard .methodnote b{color:var(--glow)}
-@media(max-width:360px){.mbadge{font-size:9.5px;padding:0 5px 3px}}
-
-/* ===== v25: ہر تھیم پر متن واضح — گہرا/مدھم متن سفید =====
-   تعارف والا نوٹ پرانے ہلکے انداز کا گہرا رنگ لیے ہوئے تھا، شیشے پر
-   پڑھا نہیں جاتا تھا۔ پوری ایپ جانچی: چھوٹے نوٹ/ذیلی متن کی شفافیت
-   بڑھائی، گزری نمازیں ہلکی مگر پڑھی جانے والی، سنہرے لہجے پر گہرا
-   سایہ تاکہ روشن وال پیپر پر بھی صاف نظر آئے۔ سفید پس منظر والے
-   منتخب بٹنوں پر گہرا متن ویسا ہی ہے، وہاں وہی پڑھا جاتا ہے۔ */
-.aboutnote{color:#fff;background-color:rgba(var(--tint),.30);
-  text-shadow:0 1px 8px rgba(var(--tint),.45)}
-.note,.small,.streak,.todaylabel,.targetlabel,.tastarget,
-.mores,.msub,.pwdate,.azkar-ref,.qstat small,.qstat span,
-.wtime,.weekday small,.monthtitle small,.calhead span,
-.herofoot,.pwfoot,.tashead,.dnote{color:rgba(255,255,255,.94)}
-.abouttext,.oncard p,.notepill,.count,.pwcount,.pwhijri{color:rgba(255,255,255,.97)}
-.morechev{color:rgba(255,255,255,.92)}
-.calsmall{opacity:.92}
-.pcard.passed{opacity:.82}
-.tab{color:rgba(255,255,255,.94)}
-.seg{color:rgba(255,255,255,.95)}
-/* سنہرا لہجہ: روشن پس منظر پر بھی پڑھا جائے، اس لیے گہرا سایہ ساتھ */
-.herobadge,.todaypill,.pwtime,.maktime,.calmon,.tasdone,
-.contact a,.setcard .methodnote b,.thactive,.qn,.dpill svg,
-.pwcity svg,.nextbadge,.prow.hot .pname,.prow.hot .ptime,
-.pcard.hot .pcname,.pcard.hot .pctime,.mcard.on .mname,.mcard.on .micon{
-  text-shadow:0 1px 7px rgba(var(--tint),.75),0 1px 2px rgba(var(--tint),.65)}
-.herobadge,.todaypill{background-color:rgba(var(--tint),.38)}
-.makbadge{color:#fff;background-color:rgba(var(--tint),.45);
-  text-shadow:0 1px 7px rgba(var(--tint),.75)}
-.hbtn.gold{background-color:rgba(var(--tint),.40);color:#fff;
-  text-shadow:0 1px 7px rgba(var(--tint),.7)}
-/* شام کے اذکار والا کارڈ پرانے ہلکے پس منظر پر سفید متن لیے تھا، نظر نہیں آتا تھا */
-.azkar-period.evening{color:#fff;background-color:rgba(var(--tint),.42);
-  background-image:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.08) 55%,rgba(var(--tint),.25));
-  text-shadow:0 1px 8px rgba(var(--tint),.55)}
-.azkar-period{color:#fff;background-color:rgba(var(--tint),.34);
-  text-shadow:0 1px 8px rgba(var(--tint),.55)}
-
-/* ===== v26: شہر تلاش، ٹائم ٹیبل، روزہ ٹریکر، چاند، مسجد تلاش =====
-   وہی Liquid Glass؛ مزید کے 11 کارڈ: 2 کالم، آخری کارڈ پوری چوڑائی میں
-   متوازن، متن سفید اور ہر تھیم پر واضح۔ */
-.moregrid .morecard:last-child{grid-column:1/-1}
-.moregrid .morecard:last-child .moretext{flex:0 1 auto}
-.citynow{display:flex;align-items:center;gap:8px;color:#fff;font-size:19px;line-height:1.9;margin-top:4px}
-.citynow svg{color:var(--glow)}
-.searchrow{display:flex;gap:10px;align-items:stretch;margin-top:10px}
-.searchinput{flex:1;min-width:0;border-radius:999px;border:1px solid rgba(255,255,255,.55);
-  background:rgba(var(--tint),.30);color:#fff;font:inherit;font-size:16px;
-  padding:6px 18px 10px;line-height:1.9;outline:none;
-  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
-.searchinput::placeholder{color:rgba(255,255,255,.72)}
-.searchinput:focus{border-color:var(--glow);box-shadow:0 0 0 2px var(--glow)}
-.searchbtn{width:auto;flex:0 0 104px}
-.citylist{margin-top:12px}
-.cityrow .wname{display:flex;align-items:center;gap:9px;min-width:0}
-.cityrow svg{color:var(--glow);flex:0 0 auto}
-.citysub{display:block;font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.88)}
-.ttcard{padding:14px 10px 16px}
-.ttscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:20px}
-.tttable{width:100%;border-collapse:collapse;color:#fff;font-size:14.5px;min-width:340px}
-.tttable th{color:var(--glow);font-weight:700;padding:6px 4px 10px;
-  border-bottom:1px solid rgba(255,255,255,.45);line-height:1.8;white-space:nowrap}
-.tttable td{text-align:center;padding:5px 4px 8px;line-height:1.7;
-  border-bottom:1px solid rgba(255,255,255,.16);white-space:nowrap}
-.tttable tr.today td{background:rgba(255,255,255,.24);color:var(--glow);font-weight:800}
-.tttable tr.today td:first-child{border-radius:0 14px 14px 0}
-.tttable tr.today td:last-child{border-radius:14px 0 0 14px}
-.fastcard{text-align:center}
-.fastrow{display:flex;gap:12px}
-.fastbox{flex:1;border-radius:24px;padding:10px 8px 12px;color:#fff;
-  background-image:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.06) 50%,rgba(255,255,255,0));
-  background-color:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.48);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
-.fastbox small{display:block;font-size:13px;line-height:1.85;color:rgba(255,255,255,.92)}
-.fastbox b{font-size:25px;line-height:1.6;color:var(--glow)}
-.fastcount{margin:14px 0 12px;color:#fff;font-size:17px;line-height:2}
-.fastcount .num{color:var(--glow);font-weight:800;font-size:21px}
-.fastcell{border:0;background:transparent;font:inherit;cursor:pointer;width:100%}
-.fastcell.fasted{background:rgba(255,255,255,.30);box-shadow:inset 0 0 0 1.5px var(--glow)}
-.fastcell.fasted .calsmall{color:var(--glow);opacity:1;font-weight:700}
-.fastcell.today{background:rgba(255,255,255,.9);color:var(--primary)}
-.fastcell.today.fasted .calsmall{color:var(--primary)}
-.fastcell:disabled{opacity:.45;cursor:default}
-.mooncard{text-align:center;padding-top:22px}
-.moonsvg{width:168px;height:168px;filter:drop-shadow(0 10px 26px rgba(var(--tint),.45))}
-.moonname{color:#fff;font-size:26px;font-weight:800;line-height:1.9;margin-top:8px}
-.moonstats{margin-top:14px}
-.mosquerow{text-decoration:none}
-.mosquerow .wname{display:flex;align-items:center;gap:9px;min-width:0}
-.mosquerow svg{color:var(--glow);flex:0 0 auto}
-.mosquedist{color:var(--glow);font-weight:800;white-space:nowrap;font-size:15px}
-
-/* ===== v27: مزید کارڈز کا متن کارڈ کے اندر =====
-   مسئلہ: .mores پر white-space:nowrap تھا، اس لیے لمبا ذیلی متن
-   (”پورا مہینہ ایک نظر میں“) کارڈ سے باہر نکل جاتا تھا۔
-   اب عنوان اور ذیلی متن دونوں لپٹتے ہیں، کارڈ قطار میں برابر
-   اونچائی کے ہیں، اور چھوٹی اسکرین پر بھی متن اندر رہتا ہے۔ */
-.moregrid{align-items:stretch}
-.morecard{height:100%;min-height:104px;overflow:hidden;gap:8px;padding:14px 11px 12px}
-.moretext{flex:1 1 auto;min-width:0;overflow:hidden}
-.moren{font-size:15.5px;line-height:1.7;overflow-wrap:break-word}
-.mores{font-size:12px;line-height:1.75;white-space:normal;overflow-wrap:break-word}
-.moreic{flex-basis:44px;width:44px;height:44px}
-.morechev{flex:0 0 auto}
-@media(max-width:380px){
-  .moregrid{gap:10px}
-  .morecard{gap:7px;padding:13px 9px 11px;min-height:100px}
-  .moreic{flex-basis:40px;width:40px;height:40px}
-  .moreic svg{width:23px;height:23px}
-  .moren{font-size:15px}
-  .mores{font-size:11.5px}
-  .morechev{font-size:19px}
+/* Subtle Islamic Geometric Pattern */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='0.9'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3Ccircle cx='40' cy='40' r='16'/%3E%3Cpath d='M0 0L80 80M80 0L0 80'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* ===== v29 — مکمل UI refinement =====
-   Design goals: calmer surfaces, stronger hierarchy, reliable Urdu readability,
-   consistent radii/spacing, accessible touch targets and compact-screen layouts.
-   Existing theme variables, content and application behaviour are preserved. */
-:root{
-  color-scheme:light;
-  --ui-radius-xl:30px;
-  --ui-radius-lg:24px;
-  --ui-radius-md:18px;
-  --ui-line:rgba(255,255,255,.22);
-  --ui-shadow:0 14px 34px rgba(0,0,0,.16);
-}
-html{scroll-behavior:smooth;scrollbar-gutter:stable}
-body{min-width:320px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-.nmz{width:100%;max-width:560px;min-height:100dvh;padding-bottom:calc(18px + env(safe-area-inset-bottom));}
-#screen{min-height:calc(100dvh - 112px)}
-button,a{-webkit-tap-highlight-color:transparent}
-button{touch-action:manipulation;transition:transform .16s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
-button:active{transform:translateY(1px) scale(.985)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--glow,var(--accent));outline-offset:3px}
-
-/* Home header and prayer dashboard */
-.home{padding:calc(20px + env(safe-area-inset-top)) 18px 24px;min-height:calc(100dvh - 100px)}
-.titlerow{margin:0 2px 20px;min-height:54px}
-.titlerow h1{font-size:clamp(31px,8vw,39px);line-height:1.55;letter-spacing:-.35px}
-.dpill{min-height:34px;padding:3px 13px 6px;font-size:12.5px;white-space:nowrap}
-.prayerwidget{border-radius:var(--ui-radius-xl);padding:20px 16px 14px;background-color:rgba(var(--tint),.48);border:1px solid rgba(255,255,255,.32);box-shadow:0 18px 42px rgba(var(--tint),.28),inset 0 1px 0 rgba(255,255,255,.38);backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%)}
-.pwtop{align-items:center;gap:12px;padding:0 4px 4px}
-.pwnext{flex:1;min-width:0}
-.herobadge{padding:2px 14px 5px;font-size:13px;line-height:1.7;letter-spacing:.1px}
-.pwname{font-size:clamp(26px,7vw,33px);line-height:1.55;margin-top:7px}
-.pwcount{font-size:14px;line-height:1.8;margin-top:3px}
-.pwcount .num{display:inline-block;font-size:clamp(22px,6vw,28px);line-height:1.35;letter-spacing:.6px}
-.pwtime{font-size:14px;margin-top:5px}
-.pwplace{max-width:46%;padding:9px 0 0 2px;text-align:left}
-.pwcity{font-size:16px;line-height:1.7;white-space:normal;overflow-wrap:anywhere}
-.pwhijri{font-size:13px;line-height:1.75}
-.pwdate{font-size:12px;line-height:1.7}
-.pgrid{gap:8px;margin-top:18px}
-.pcard{min-width:0;min-height:92px;justify-content:center;gap:4px;padding:10px 3px 9px;border-radius:18px;background-color:rgba(255,255,255,.105);border-color:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-.pcname{font-size:14px;line-height:1.55}
-.pcicon svg{width:21px;height:21px}
-.pctime{font-size:clamp(11px,3vw,13px);line-height:1.45;white-space:nowrap}
-.pcard.passed{opacity:.78}
-.pcard.hot{background:linear-gradient(150deg,rgba(255,255,255,.30),rgba(var(--tint),.12));border:1.5px solid var(--glow);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 8px 20px rgba(var(--tint),.20),inset 0 1px 0 rgba(255,255,255,.55)}
-.pcard.hot .pcname,.pcard.hot .pctime{color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.45)}
-.pwfoot{margin-top:16px;padding:10px 5px 0;font-size:11.5px;border-top-color:rgba(255,255,255,.19)}
-.hbtns{gap:10px;margin-top:16px}
-.hbtn{min-height:46px;padding:7px 12px 9px;border-radius:16px;font-size:14px;line-height:1.7;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
-.hbtn.gold{background:var(--glow);color:#17251e;text-shadow:none;border-color:rgba(255,255,255,.5);box-shadow:0 8px 20px rgba(0,0,0,.18)}
-.dcard{border-radius:var(--ui-radius-lg);padding:16px 17px 18px;background:rgba(var(--tint),.48);border-color:rgba(255,255,255,.24)}
-.dcard h2{font-size:18px}
-.dnote{font-size:14px;line-height:1.95}
-
-/* Feature-page headers and content surfaces */
-.lightpage{min-height:100dvh}
-.phead{padding:calc(22px + env(safe-area-inset-top)) 18px 28px;min-height:92px}
-.phead h1{font-size:25px;line-height:1.6;padding:0 78px}
-.backpill,.todaypill{min-height:42px;top:calc(18px + env(safe-area-inset-top));padding:5px 13px 7px;font-size:13px;line-height:1.65}
-.backpill{right:14px}
-.todaypill{left:14px;max-width:35%;white-space:normal}
-.lbody{padding:18px 16px calc(30px + env(safe-area-inset-bottom));min-height:calc(100dvh - 92px)}
-.wcard,.wlist{border-radius:var(--ui-radius-lg);border-color:rgba(255,255,255,.28);background-color:rgba(var(--tint),.48);box-shadow:0 12px 28px rgba(var(--tint),.13),inset 0 1px 0 rgba(255,255,255,.22);backdrop-filter:blur(15px) saturate(140%);-webkit-backdrop-filter:blur(15px) saturate(140%)}
-.wcard{padding:17px 16px 18px;margin-bottom:13px}
-.wcard h2,.sechead{font-size:18px;line-height:1.75;color:#fff}
-.cardhead{align-items:center;margin-bottom:12px}
-.note,.small{color:rgba(255,255,255,.91);font-size:13.5px;line-height:1.9}
-.sechead{margin:18px 3px 7px}
-.pillbtn,.bigbtn,.installhead{min-height:44px;line-height:1.7}
-.pillbtn{padding:6px 15px 8px;border-radius:14px;font-size:14px}
-.bigbtn{padding:7px 16px 10px;border-radius:16px;box-shadow:0 9px 22px rgba(var(--tint),.25)}
-.twobtns{gap:9px}
-.radio{min-height:46px;border-radius:14px;padding:7px 14px 9px}
-
-/* Settings: clear grouping and legible selection states */
-.setcard{padding:16px 15px 17px;margin-bottom:13px;border-radius:var(--ui-radius-lg)}
-.setcard h2{font-size:18px}
-.setcard .cardhead{margin-bottom:11px}
-.setcard .note{font-size:13px;line-height:1.9;text-align:right}
-.setcard .pillbtn{min-height:46px;border-radius:14px}
-.methodgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.mcard{min-height:106px;padding:11px 5px 10px;border-radius:17px;gap:3px}
-.mname{font-size:14px;line-height:1.6}
-.msub{font-size:10.5px;line-height:1.55;white-space:normal}
-.mbadge{font-size:9.5px;line-height:1.5;padding:2px 5px 3px}
-.themegrid{gap:9px}
-.th{height:88px;border-radius:16px}
-.th.on{outline:2px solid var(--glow);outline-offset:2px}
-
-/* More tools: consistent cards and stable text wrapping */
-.moregrid{gap:10px}
-.morecard{min-height:96px;border-radius:20px;padding:12px 10px;background-color:rgba(var(--tint),.46);border-color:rgba(255,255,255,.28);box-shadow:0 8px 20px rgba(var(--tint),.13),inset 0 1px 0 rgba(255,255,255,.24)}
-.moreic{flex-basis:42px;width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);box-shadow:none}
-.moreic svg{width:22px;height:22px}
-.moren{font-size:14.5px;line-height:1.65}
-.mores{font-size:11.5px;line-height:1.65;color:rgba(255,255,255,.82)}
-.morechev{font-size:19px}
-
-/* Lists, trackers, calendar and utilities */
-.wrow,.weekrow{min-height:48px;padding-top:9px;padding-bottom:10px;color:#fff;border-bottom-color:rgba(255,255,255,.14)}
-.wrow:focus-visible,.weekrow:focus-visible{outline-offset:-3px}
-.weekrow.on{background:rgba(255,255,255,.16)}
-.weekpill{background:rgba(255,255,255,.17);color:#fff}
-.weekpill.full{background:var(--glow);color:var(--primary)}
-.dots i{background:rgba(255,255,255,.28)}
-.dots i.on{background:var(--glow)}
-.monthcard{border-radius:20px;flex-wrap:wrap}
-.monthtitle{font-size:18px}
-.calcard{padding:12px 9px 15px}
-.calgrid{gap:4px}
-.calcell{min-height:58px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff}
-.calcell.today{background:var(--glow);color:var(--primary);box-shadow:none}
-.calcell.hstart{background:rgba(255,255,255,.23)}
-.calhead{border-bottom-color:rgba(255,255,255,.2)}
-.calhead span{color:rgba(255,255,255,.88)}
-.calmon{color:var(--glow)}
-.calcell.today .calmon{color:var(--primary)}
-.notepill{display:block;border-radius:16px;padding:9px 13px 11px;color:#fff;background:rgba(var(--tint),.46);border-color:rgba(255,255,255,.24)}
-.locpill{min-height:44px;border-radius:16px;padding:8px 13px 10px;color:#fff;background:rgba(var(--tint),.48);border-color:rgba(255,255,255,.25);flex-wrap:wrap}
-.ttscroll{border:1px solid rgba(255,255,255,.2)}
-.tttable th{position:sticky;top:0;background:rgba(var(--tint),.9)}
-.tttable td,.tttable th{padding:8px 5px}
-.qdialwrap{width:min(262px,76vw);height:min(262px,76vw)}
-.qstats{gap:7px}
-.qstat{border-radius:15px;background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.22)}
-.qstat small,.qstat span{color:rgba(255,255,255,.88)}
-.qstat b{color:#fff}
-
-/* Dhikr, tasbeeh and informational pages */
-.azkar-list{gap:11px}
-.azkar-card{border-radius:20px;padding:16px 15px 13px;background:rgba(var(--tint),.48);border-color:rgba(255,255,255,.25);box-shadow:0 10px 24px rgba(var(--tint),.16)}
-.azkar-meta{color:#fff}
-.azkar-meta span{background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.25)}
-.azkar-ar{font-size:clamp(25px,7vw,30px);line-height:2.05;color:#fff;text-shadow:none}
-.azkar-ref{color:rgba(255,255,255,.82)}
-.azkar-period{min-height:118px;border-radius:20px}
-.aboutcard{padding:23px 18px 20px}
-.abouticon{width:84px;height:84px;border-radius:23px}
-.abouttitle{font-size:29px;color:#fff}
-.abouttext{font-size:14.5px;line-height:2;color:rgba(255,255,255,.94)}
-.aboutnote{border-radius:15px;padding:10px 13px 12px;color:#fff;background:rgba(255,255,255,.14)}
-.credit{border-radius:20px;text-align:center}
-.creditname,.crediturdu,.contact{color:#fff}
-.contact a{color:var(--glow);overflow-wrap:anywhere}
-
-/* Bottom navigation */
-#nav{gap:5px;margin:14px 16px calc(8px + env(safe-area-inset-bottom));padding:6px;border-radius:22px;background:rgba(var(--tint),.78);border:1px solid rgba(255,255,255,.26);box-shadow:0 12px 30px rgba(var(--tint),.28),inset 0 1px 0 rgba(255,255,255,.2);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
-.tab{min-height:50px;padding:6px 2px 5px;border-radius:16px;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.84)}
-.tab svg{width:20px;height:20px;margin-bottom:2px}
-.tab.on{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.34);color:var(--glow);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
-
-/* Compact phones: keep prayer times readable instead of squeezing six columns. */
-@media(max-width:390px){
-  .home{padding-left:13px;padding-right:13px}
-  .prayerwidget{padding:16px 11px 12px}
-  .pwtop{gap:8px}
-  .pwplace{max-width:43%}
-  .pgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-  .pcard{min-height:82px}
-  .pcname{font-size:14px}
-  .pctime{font-size:13px}
-  .morecard{min-height:92px}
-  .mores{font-size:11px}
-  .lbody{padding-left:12px;padding-right:12px}
-  .methodgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .themegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .th{height:82px}
-  .qstats{grid-template-columns:1fr 1fr}
-  .qstat:last-child{grid-column:1/-1}
-}
-@media(min-width:560px){
-  .nmz{border-radius:30px;overflow:hidden;margin:12px auto;min-height:calc(100dvh - 24px)}
-  #nav{position:sticky}
-}
-@media(hover:hover){
-  .morecard:hover,.pcard:hover,.mcard:hover,.th:hover,.hbtn:hover,.pillbtn:hover{transform:translateY(-2px)}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+.num {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
-/* ===== v30 — محسن کا اپنا UI انداز پوری ایپ پر =====
-   گہرا radial gradient پس منظر (ہر تھیم کا اپنا)، ہلکا اسلامی جالی
-   نقش، شیشے کے کارڈ rgba(255,255,255,.08) + 1px سرحد + blur،
-   accent منتخب حالتوں پر، gold بیج اوقات پر۔ مسجد وال پیپر نہیں۔ */
-:root{
-  --bg1:#042f2e;--bg2:#064e3b;--bg3:#022c22;--accent:#34d399;--gold:#f59e0b;
-  --card:rgba(255,255,255,.08);--card-strong:rgba(255,255,255,.12);
-  --border:rgba(255,255,255,.14);--text:#f8fafc;--muted:rgba(248,250,252,.78);
-  --accent-soft:color-mix(in srgb,var(--accent) 18%,transparent);
-  --gold-soft:color-mix(in srgb,var(--gold) 18%,transparent);
-}
-html{background:var(--bg3)}
-body{background:transparent;color:var(--text)}
-body::before{content:"";position:fixed;inset:0;z-index:0;
-  background:radial-gradient(circle at top right,var(--bg2),var(--bg1) 48%,var(--bg3) 100%)}
-body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.06;
-  background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l8 22 22 8-22 8-8 22-8-22-22-8 22-8z' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E");
-  background-size:56px 56px}
-.nmz{max-width:480px;background:transparent;color:var(--text);box-shadow:none}
-.nmz.dark{background:transparent}
-.home::before,.onboard::before{display:none!important;background:none!important}
-.home,.phead,.lbody,.onboard{background:transparent}
-.num{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
-
-/* شیشے کا مٹیریل — سارے کارڈ ایک جیسے */
-.hero,.hero-card,.prayer-list-card,.plist,.dcard,.morecard,.wcard,.wlist,.azkar-card,.azkar-period,.oncard,
-.notepill,.locpill,.dpill,.backpill,.todaypill,.hbtn,.pillbtn,.radio,.chip,
-.azkar-switch,.segwrap,.arrow,.qstat,.calcell,.onfeat,.aboutnote,.oncredit,.qstatus,.qcenter,
-.mcard,.fastbox,.searchinput,.theme-pills{
-  background-image:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 55%);
-  background-color:var(--card);
-  -webkit-backdrop-filter:blur(16px) saturate(125%);backdrop-filter:blur(16px) saturate(125%);
-  border:1px solid var(--border);
-  box-shadow:0 12px 30px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.14)}
-.wcard,.wlist,.plist,.dcard,.oncard,.prayer-list-card{border-radius:24px}
-.morecard,.azkar-card,.azkar-period{border-radius:20px}
-.note,.small,.streak,.todaylabel,.targetlabel,.tastarget,.mores,.msub,
-.azkar-ref,.qstat small,.qstat span,.wtime,.weekday small,.monthtitle small,
-.calhead span,.herofoot,.pwfoot,.tashead,.citysub{color:var(--muted);text-shadow:none}
-.abouttext,.oncard p,.notepill,.count,.dnote{color:rgba(248,250,252,.94);text-shadow:none}
-.wcard h2,.sechead,.abouttitle,.crediturdu,.tracklabel,.trackcount,.makname,
-.dhikrtext,.todaynum,.monthtitle,.qturn,.oncard h1,.phead h1,.dcard h2{color:#fff;text-shadow:none}
-a{color:var(--gold)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-hr{border-top:1px solid var(--border)}
-
-/* ---- ہوم: برانڈ + تھیم نقطے ---- */
-.home{padding:calc(18px + env(safe-area-inset-top)) 16px 20px;min-height:auto}
-.brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.brand{min-width:0}
-.brand h1{margin:0;font-size:27px;line-height:1.6;font-weight:700;color:#fff}
-.brand p{margin:0;font-size:13px;line-height:1.8;color:var(--muted);overflow-wrap:anywhere}
-.theme-pills{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:999px;flex:0 0 auto}
-.theme-dot{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.4);padding:0;cursor:pointer;transition:transform .2s,border-color .2s}
-.theme-dot.active{transform:scale(1.18);border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.45)}
-
-/* ---- ہوم: ہیرو کارڈ ---- */
-.hero-card{position:relative;overflow:hidden;border-radius:28px;padding:20px;
-  background-image:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
-  box-shadow:0 24px 60px rgba(0,0,0,.35);margin-bottom:16px}
-.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;position:relative;z-index:2}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 12px 6px;border-radius:999px;
-  background:var(--accent-soft);border:1px solid var(--border);font-size:13.5px;line-height:1.8;color:var(--text);white-space:nowrap}
-.pill svg{width:15px;height:15px;color:var(--accent)}
-.fresh-pill i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
-.clock-pill{font-weight:700;font-size:14px;padding-top:6px;padding-bottom:6px}
-.ring-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:2}
-.next-info{min-width:0}
-.next-label{font-size:15px;line-height:1.8;color:var(--muted)}
-.next-name{font-size:36px;line-height:1.5;color:#fff;font-weight:700}
-.next-count{font-size:29px;font-weight:800;color:var(--accent);line-height:1.35;letter-spacing:.5px}
-.next-count-done{font-size:17px;line-height:1.9;color:var(--accent);font-weight:700}
-.next-time{font-size:15px;font-weight:700;color:var(--gold);line-height:1.6;margin-top:2px}
-.svg-ring{width:112px;height:112px;flex-shrink:0}
-.svg-ring text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
-.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;position:relative;z-index:2}
-.badge{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:7px 8px 9px;text-align:center}
-.badge span{display:block;font-size:13px;line-height:1.8;color:var(--muted)}
-.badge strong{font-size:15px;color:var(--gold);font-weight:700}
-.mosque-bg{position:absolute;left:0;right:0;bottom:-4px;width:100%;opacity:.12;pointer-events:none}
-
-/* ---- ہوم: نمازوں کی قطاریں ---- */
-.prayer-list-card{padding:14px;margin-bottom:4px}
-.prayer-list{display:flex;flex-direction:column;gap:10px}
-.prayer-row{display:flex;align-items:center;gap:12px;padding:10px 16px 12px;border-radius:18px;
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
-.prayer-row.current{background:var(--accent-soft);border-color:var(--accent);box-shadow:0 0 24px rgba(0,0,0,.18)}
-.prayer-row.passed{opacity:.62}
-.prow-icon{display:inline-flex;line-height:0;color:var(--muted);flex:0 0 auto}
-.prow-icon svg{width:23px;height:23px}
-.prayer-row.current .prow-icon{color:var(--accent)}
-.prow-names{flex:1;min-width:0;display:flex;flex-direction:column}
-.prayer-name{font-size:20px;line-height:1.6;font-weight:700;color:#fff}
-.prayer-sub{font-size:11.5px;line-height:1.4;color:var(--muted);text-align:right}
-.prayer-time{font-size:17px;font-weight:700;color:#fff;white-space:nowrap}
-.prayer-row.current .prayer-time{color:var(--accent)}
-.nextbadge{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);
-  border-radius:999px;padding:0 11px 4px;font-size:12px;line-height:1.8;white-space:nowrap;text-shadow:none}
-.pwfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--border);
-  margin-top:14px;padding:9px 4px 0;font-size:12.5px;line-height:1.85}
-.hbtn{border-radius:16px;color:#fff;min-height:48px}
-.hbtn.gold{background-image:none;background-color:var(--accent);color:var(--bg3);font-weight:700;border-color:transparent;text-shadow:none}
-
-/* ---- نیچے والا بار ---- */
-#nav{gap:6px;margin:14px 12px calc(10px + env(safe-area-inset-bottom));padding:8px;border-radius:24px;
-  background:rgba(10,18,22,.72);border:1px solid var(--border);
-  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
-  box-shadow:0 20px 45px rgba(0,0,0,.45)}
-.tab{min-height:52px;padding:6px 2px 5px;border-radius:16px;font-size:13px;line-height:1.55;color:var(--muted);text-shadow:none;border:1px solid transparent}
-.tab.on{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:700;box-shadow:none}
-
-/* ---- مزید ---- */
-.phead{padding:calc(20px + env(safe-area-inset-top)) 16px 16px;min-height:0}
-.phead h1{font-size:25px;line-height:1.65}
-.backpill,.todaypill{border-radius:999px;color:#fff;text-shadow:none}
-.todaypill{color:var(--gold)}
-.lbody{padding:6px 16px 26px;min-height:auto}
-.morecard{color:#fff;min-height:96px}
-.moreic{background:var(--accent-soft);color:var(--accent);border:1px solid var(--border);box-shadow:none;border-radius:14px}
-.moren{color:#fff}
-.morechev{color:var(--muted)}
-
-/* ---- منتخب حالتیں: accent ---- */
-.pillbtn,.chip,.seg{color:#fff;text-shadow:none}
-.pillbtn{border-radius:14px}
-.chip{border-radius:999px}
-.pillbtn.on,.setcard .pillbtn.on,.chip.on,.seg.on{
-  background-image:none;background-color:var(--accent-soft);color:#fff;
-  border:1.5px solid var(--accent);font-weight:700;box-shadow:0 0 16px color-mix(in srgb,var(--accent) 35%,transparent)}
-.pillbtn.plus{background:var(--accent-soft);color:var(--accent)}
-.bigbtn,.installhead{background-image:none;background-color:var(--accent);color:var(--bg3);
-  border:1px solid transparent;border-radius:16px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.25)}
-.radio{color:#fff;border-radius:14px}
-.radio i{border-color:rgba(255,255,255,.6)}
-.radio.on{background-color:var(--accent-soft);border-color:var(--accent)}
-.radio.on i{border-color:var(--accent);background:radial-gradient(circle,var(--accent) 0 42%,transparent 46%)}
-.check{border-color:rgba(255,255,255,.55)}
-.check.on{background:var(--accent);border-color:var(--accent);color:var(--bg3)}
-.weekrow,.wrow{color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
-.weekrow.on{background:var(--accent-soft)}
-.weekpill{background:rgba(255,255,255,.14);color:#fff}
-.weekpill.full{background:var(--accent);color:var(--bg3)}
-.dots i{background:rgba(255,255,255,.3)}
-.dots i.on{background:var(--accent)}
-.bar{background:rgba(255,255,255,.16)}
-.bar span{background:var(--accent)}
-.calcell{color:#fff;border-radius:12px;background-color:rgba(255,255,255,.05)}
-.calcell.hstart{background-color:var(--accent-soft)}
-.calcell.today{background:var(--accent);color:var(--bg3);box-shadow:none;font-weight:700}
-.calmon{color:var(--gold);text-shadow:none}
-.calcell.today .calmon{color:var(--bg3)}
-.arrow{color:#fff}
-.seg{color:var(--muted)}
-.mcard{border-radius:17px;color:#fff}
-.mcard.on{background-color:var(--accent-soft);border:1.5px solid var(--accent);
-  box-shadow:0 0 16px color-mix(in srgb,var(--accent) 35%,transparent)}
-.mcard.on .mname,.mcard.on .micon{color:var(--accent);text-shadow:none}
-.mcard.on .msub{color:#fff}
-.mcheck{background:var(--accent);color:var(--bg3);box-shadow:none}
-.mbadge{color:var(--bg3);background:var(--gold);border-color:transparent}
-.mcard.rec{border-color:color-mix(in srgb,var(--gold) 70%,transparent)}
-.setcard .methodnote b{color:var(--gold);text-shadow:none}
-.th{border-radius:16px;border:1px solid var(--border);box-shadow:inset 0 -30px 30px rgba(0,0,0,.35)}
-.th.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),inset 0 -30px 30px rgba(0,0,0,.35)}
-.thactive{color:var(--accent);background:rgba(0,0,0,.45);border-color:var(--accent);text-shadow:none}
-.thname{text-shadow:0 1px 7px rgba(0,0,0,.9)}
-
-/* ---- تسبیح / قبلہ / اذکار / باقی ---- */
-.tapring{background:conic-gradient(var(--accent) calc(var(--p)*1%),rgba(255,255,255,.16) 0)}
-.bead{background:rgba(255,255,255,.28)}
-.bead.on{background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 80%,transparent)}
-.tapin{background:radial-gradient(circle at top,var(--accent-soft),rgba(0,0,0,.25));
-  border:2px solid var(--accent);color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-#tas-count{color:#fff;text-shadow:none}
-.dhikrtext{color:#fff;text-shadow:none}
-.tasdone{color:var(--accent);text-shadow:none}
-.tashead,.tasfoot{border-color:var(--border)}
-.todaynum{color:#fff}
-.qdial{border:2px solid var(--border);background:radial-gradient(circle,rgba(255,255,255,.10),rgba(0,0,0,.22));
-  box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
-.qn{color:var(--gold);text-shadow:none}
-.qpointer{border-top-color:var(--gold)}
-.qcardinal{color:#fff}
-.qaligned .qstatus{background:var(--accent);color:var(--bg3)}
-.qstat b{color:#fff}
-.azkar-meta{color:#fff}
-.azkar-meta span,.azkar-badge{background:var(--accent-soft);color:#fff;border:1px solid var(--border)}
-.azkar-ar{color:#fff;text-shadow:none}
-.azkar-ref{border-top:1px solid var(--border)}
-.azkar-period,.azkar-period.evening{color:#fff;text-shadow:none}
-.azkar-period span{color:var(--gold)}
-.azkar-switch{color:#fff}
-.makicon{background:var(--accent-soft);color:var(--accent);box-shadow:none}
-.maktime{color:var(--gold);text-shadow:none}
-.makbadge{background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);text-shadow:none}
-.citynow{color:#fff}
-.citynow svg,.cityrow svg,.mosquerow svg{color:var(--accent)}
-.searchinput{background-color:rgba(0,0,0,.2);border:1px solid var(--border);color:#fff;border-radius:16px;box-shadow:none}
-.searchinput::placeholder{color:rgba(248,250,252,.6)}
-.searchinput:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
-.tttable{color:#fff}
-.tttable th{color:var(--gold);border-bottom:1px solid var(--border);background:transparent}
-.tttable td{border-bottom:1px solid rgba(255,255,255,.1)}
-.tttable tr.today td{background:var(--accent-soft);color:var(--accent)}
-.fastbox{border-radius:18px}
-.fastbox small{color:var(--muted)}
-.fastbox b{color:var(--gold)}
-.fastcount{color:#fff}
-.fastcount .num{color:var(--accent)}
-.fastcell.fasted{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
-.fastcell.fasted .calsmall{color:var(--accent)}
-.fastcell.today{background:var(--accent);color:var(--bg3)}
-.fastcell.today.fasted .calsmall{color:var(--bg3)}
-.moonname{color:#fff}
-.mosquedist{color:var(--gold)}
-.aboutnote{color:#fff;text-shadow:none}
-.creditname,.contact{color:rgba(248,250,252,.92)}
-.contact a{color:var(--gold);text-shadow:none}
-.abouticon{box-shadow:0 0 0 2px var(--border),0 14px 30px rgba(0,0,0,.35)}
-.onchips span{background:var(--accent-soft);color:#fff;border:1px solid var(--border)}
-.onfeat{color:#fff}
-.ondots i{background:rgba(255,255,255,.35)}
-.ondots i.on{background:var(--accent)}
-.herobadge{border:1px solid var(--border);background:var(--accent-soft);color:var(--accent);text-shadow:none}
-.dpill{color:#fff}
-.dpill svg{color:var(--accent)}
-.fresh i{background:var(--accent)}
-
-@media(max-width:390px){
-  .brand h1{font-size:24px}
-  .brand p{font-size:12px}
-  .next-name{font-size:32px}
-  .next-count{font-size:25px}
-  .svg-ring{width:100px;height:100px}
-  .hero-card{padding:16px}
-  .pill{padding:3px 9px 6px;font-size:12.5px}
-  .clock-pill{font-size:13px}
-  .methodgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .themegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+#app {
+  position: relative;
+  z-index: 1;
+  max-width: 540px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 16px 14px 104px;
 }
 
-/* v30 fixes: fixed nav (reference), no gold outline leaks */
-.nmz{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
-#nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
-  width:min(456px,calc(100% - 24px));margin:0;z-index:50}
-.th.on{outline:none}
-.mcard.on.rec{border-color:var(--accent)}
+/* Glass Surfaces */
+.hero-card, .wcard, .dcard, .prayer-list-card, .oncard, .azkar-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255,255,255,0.14);
+  padding: 18px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
 
-/* ===== v30 layout redesign (reference components, not just colour) ===== */
-.ghostbtn{background:rgba(255,255,255,.10);border:1px solid var(--border);color:#fff;
-  padding:7px 16px 10px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:14.5px;line-height:1.8;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .12s,background .18s}
-.ghostbtn:active{transform:scale(.96)}
-.ghostbtn.wide{width:100%;margin-top:10px}
-.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
-.smallpill{border-radius:999px;padding:4px 15px 8px;font-size:14px;min-height:42px}
+.hero-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.15), rgba(var(--tint), 0.55));
+  border-color: color-mix(in srgb, var(--gold) 35%, rgba(255,255,255,0.15));
+}
+
+.mosque-bg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* Brand Header */
+.brandrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 4px 2px;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.6;
+  font-weight: 700;
+  color: #fff;
+}
+.brand p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.theme-pills {
+  display: flex;
+  gap: 7px;
+  background: rgba(0,0,0,0.22);
+  padding: 6px 8px;
+  border-radius: 99px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.theme-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.35);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.theme-dot.active {
+  transform: scale(1.18);
+  border-color: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+}
+
+/* Pills & Badges */
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  line-height: 1.6;
+  background: rgba(255,255,255,0.11);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: #fff;
+}
+.gold-pill {
+  background: color-mix(in srgb, var(--gold) 22%, transparent);
+  border-color: color-mix(in srgb, var(--gold) 50%, transparent);
+  color: #fff;
+}
+.fresh-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  box-shadow: 0 0 8px var(--accent);
+}
+.clock-pill {
+  margin-right: auto;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Hero Ring */
+.ring-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+.next-info { flex: 1; }
+.next-label { font-size: 12px; color: var(--muted); }
+.next-name { font-size: 28px; font-weight: 700; color: var(--gold); line-height: 1.6; }
+.next-count { font-size: 28px; font-weight: 800; color: #fff; letter-spacing: 1px; margin: 2px 0; }
+.next-count-done { font-size: 20px; font-weight: 700; color: var(--accent); }
+.next-time { font-size: 13px; color: var(--muted); }
+.svg-ring { width: 112px; height: 112px; shrink: 0; }
+
+.badges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+  position: relative;
+  z-index: 1;
+}
+.badge {
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 8px 6px;
+  text-align: center;
+}
+.badge span { display: block; font-size: 11px; color: var(--muted); }
+.badge strong { display: block; font-size: 13px; color: #fff; margin-top: 2px; }
+
+/* Prayer List */
+.prayer-list { display: flex; flex-direction: column; gap: 8px; }
+.prayer-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.09);
+  color: #fff;
+  text-align: right;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+  text-decoration: none;
+}
+.prayer-row:hover { background: rgba(255,255,255,0.1); }
+.prayer-row.current {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--gold) 16%, transparent));
+  border-color: color-mix(in srgb, var(--gold) 65%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.prayer-row.passed { opacity: 0.68; }
+.prow-icon { width: 28px; height: 28px; color: var(--gold); flex-shrink: 0; }
+.prow-names { flex: 1; display: flex; flex-direction: column; }
+.prayer-name { font-size: 16px; font-weight: 700; line-height: 1.5; }
+.prayer-sub { font-size: 11px; color: var(--muted); }
+.prayer-time { font-size: 16px; font-weight: 700; color: #fff; }
+.nextbadge {
+  font-size: 10px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--gold);
+  color: #1a1204;
+  font-weight: 700;
+}
+.pwfoot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Buttons */
+.hbtns, .twobtns, .onbtns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.hbtn, .bigbtn, .pillbtn, .ghostbtn {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.hbtn:active, .bigbtn:active, .pillbtn:active, .ghostbtn:active { transform: scale(0.97); }
+.hbtn.gold, .bigbtn, .pillbtn.on {
+  background: linear-gradient(135deg, var(--gold), color-mix(in srgb, var(--gold) 75%, #fff));
+  color: #171002;
+  border-color: transparent;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--gold) 28%, transparent);
+}
+.ghostbtn { background: transparent; border-color: rgba(255,255,255,0.22); font-size: 12px; padding: 8px 14px; }
+.wide { width: 100%; margin-top: 10px; }
+
+/* Subpage Header */
+.phead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 4px 2px;
+}
+.phead h1 { margin: 0; font-size: 21px; font-weight: 700; }
+.backpill {
+  font-family: inherit;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Bottom Floating Glass Navigation */
+#nav {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: 510px;
+  z-index: 50;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 6px;
+  border-radius: 26px;
+  background: rgba(var(--tint), 0.78);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+}
+.tab {
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 6px 14px;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.tab.on {
+  color: var(--gold);
+  background: rgba(255,255,255,0.12);
+}
+
+/* More Features Grid */
+.moregrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.morecard {
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 12px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+  text-align: right;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+  height: 100%;
+}
+.morecard:hover { border-color: var(--gold); }
+.morecard:active { transform: scale(0.97); }
+.moreic {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.moretext { flex: 1; min-width: 0; }
+.moren { display: block; font-size: 13px; font-weight: 700; line-height: 1.6; }
+.mores { display: block; font-size: 10px; color: var(--muted); line-height: 1.5; }
+.morechev { color: var(--muted); font-size: 18px; }
+
+/* Typography helpers */
+.note, .dnote, .small { font-size: 12px; color: var(--muted); line-height: 1.9; }
+.center { text-align: center; }
+.sechead { font-size: 14px; font-weight: 700; margin: 14px 4px 8px; color: var(--gold); }
+.sechead.flex { display: flex; justify-content: space-between; align-items: center; }
+.cardhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.cardhead h2 { margin: 0; font-size: 17px; }
+.notepill {
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(0,0,0,0.24);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.88);
+  margin-top: 12px;
+}
+
+/* Settings */
+.methodgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.mcard {
+  font-family: inherit;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  padding: 12px 8px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #fff;
+  cursor: pointer;
+}
+.mcard.on {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  border-color: var(--gold);
+}
+.micon { color: var(--gold); }
+.mname { font-size: 13px; font-weight: 700; }
+.msub { font-size: 10px; color: var(--muted); }
+.mbadge { font-size: 9px; color: var(--gold); margin-top: 2px; }
+.mcheck { position: absolute; top: 8px; left: 10px; color: var(--gold); font-weight: 700; }
+
+.themegrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.th {
+  font-family: inherit;
+  height: 76px;
+  border-radius: 18px;
+  border: 2px solid rgba(255,255,255,0.16);
+  color: #fff;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.th.on { border-color: var(--gold); box-shadow: 0 0 18px color-mix(in srgb, var(--gold) 35%, transparent); }
+.thname { font-size: 14px; font-weight: 700; }
+.thactive { font-size: 11px; background: rgba(0,0,0,0.35); padding: 1px 8px; border-radius: 99px; }
+
+/* Tasbeeh */
+.tas2-card { text-align: center; }
+.tas2-title { margin: 0 0 4px; font-size: 18px; }
+.tas2-dhikr { font-family: 'MohsinUrdu', serif; font-size: 30px; color: var(--gold); margin: 8px 0 16px; }
+.tas2-dhikr.long { font-size: 22px; }
+.tas2-circle {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.22);
+  border: 1px solid rgba(255,255,255,0.16);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+.tas2-circle:active { transform: scale(0.95); }
+.tas2-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+#tas-count { font-size: 54px; font-weight: 800; line-height: 1; }
+.tas2-of { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.tasdone { min-height: 24px; font-size: 12px; color: var(--accent); margin-bottom: 8px; }
+.tas2-ghostrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.pillrow { display: flex; flex-wrap: wrap; gap: 7px; }
+.smallpill { padding: 7px 14px; font-size: 12px; }
+
+/* Tracker */
+.track-big { font-size: 34px; font-weight: 800; }
+.check {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+}
+.check.on { background: var(--accent); border-color: var(--accent); color: #022c22; }
+.week-pills {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+.week-pill {
+  font-family: inherit;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 8px 4px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.week-pill.on { border-color: var(--gold); background: rgba(255,255,255,0.14); }
+.week-pill-day { font-size: 9px; }
+.dots { display: flex; gap: 2px; }
+.dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+.dots i.on { background: var(--accent); }
+.week-pill-count { font-size: 10px; color: var(--gold); }
+
+/* Calendar */
+.month-hero-top { display: flex; align-items: center; justify-content: space-between; }
+.month-big { font-size: 20px; font-weight: 700; }
+.month-hero-title { text-align: center; }
+.roundghost {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; font-size: 22px; cursor: pointer;
+}
+.segwrap { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+.seg {
+  font-family: inherit;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.seg.on { background: var(--gold); color: #171002; font-weight: 700; border-color: transparent; }
+.calgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
+.calhead { font-size: 10px; color: var(--muted); margin-bottom: 6px; }
+.calcell2 {
+  font-family: inherit;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 6px 2px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 46px;
+}
+.calcell2.today { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 20%, transparent); }
+.calcell2.fasted { background: color-mix(in srgb, var(--accent) 26%, transparent); border-color: var(--accent); }
+.calbig { font-size: 13px; font-weight: 700; }
+.calsmall { font-size: 9px; color: var(--muted); }
+.calmon { font-size: 8px; color: var(--gold); }
+
+/* Qibla */
+.q2-card { text-align: center; }
+.q2-title { margin: 0; font-size: 20px; }
+.q2-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.q2-locrow { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.qstatus { font-size: 13px; color: var(--gold); font-weight: 700; margin-bottom: 12px; }
+.qdialwrap {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 0 auto 14px;
+}
+.qpointer {
+  position: absolute;
+  top: -8px; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 10px solid transparent; border-right: 10px solid transparent;
+  border-top: 15px solid var(--gold);
+  z-index: 10;
+}
+.qdial {
+  width: 100%; height: 100%; border-radius: 50%;
+  background: rgba(0,0,0,0.28);
+  border: 2px solid rgba(255,255,255,0.2);
+  position: relative;
+  transition: transform 0.15s ease-out;
+}
+.qtick { position: absolute; inset: 8px; display: flex; justify-content: center; pointer-events: none; }
+.qtick i { width: 2px; height: 8px; background: rgba(255,255,255,0.28); }
+.qtick.big i { width: 3px; height: 14px; background: var(--gold); }
+.qcardinal { position: absolute; font-size: 14px; font-weight: 800; color: rgba(255,255,255,0.8); }
+.qn { top: 24px; left: 50%; transform: translateX(-50%); color: var(--gold); }
+.qs { bottom: 24px; left: 50%; transform: translateX(-50%); }
+.qe { right: 24px; top: 50%; transform: translateY(-50%); }
+.qw { left: 24px; top: 50%; transform: translateY(-50%); }
+.qmarkerwrap { position: absolute; inset: 0; pointer-events: none; }
+.qline { position: absolute; top: 34px; left: 50%; transform: translateX(-50%); width: 3px; height: 96px; background: linear-gradient(to bottom, var(--gold), transparent); }
+.qkaaba { position: absolute; top: 18px; left: 50%; width: 38px; height: 34px; }
+.qcenter { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.qkaaba.small { position: static; width: 32px; height: 28px; }
+.q2-dir { font-size: 15px; font-weight: 700; color: #fff; }
+.qturn { font-size: 12px; color: var(--accent); margin-top: 4px; }
+
+/* Azkar */
+.azkar-periods { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.azkar-period {
+  font-family: inherit;
+  padding: 28px 16px;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
+  color: #fff;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  cursor: pointer;
+}
+.azkar-period span { font-size: 36px; color: var(--gold); }
+.azkar-period b { font-size: 16px; }
+.azkar-period small { font-size: 11px; color: var(--muted); }
+.azkar-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--gold); margin-bottom: 10px; }
+.azkar-ar { font-family: 'MohsinUrdu', serif; font-size: 24px; line-height: 2.1; text-align: right; color: #fff; }
+.ayah-end { display: inline-block; font-size: 18px; color: var(--gold); margin: 0 4px; }
+.azkar-ref { font-size: 11px; color: var(--muted); margin-top: 10px; text-align: left; }
+.azkar-toprow.end { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+.azkar-switch {
+  font-family: inherit; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; padding: 6px 14px; border-radius: 99px; font-size: 12px; cursor: pointer;
+}
+
+/* City Search */
+.searchrow { display: flex; gap: 8px; margin-bottom: 12px; }
+.searchinput {
+  flex: 1; font-family: inherit; font-size: 14px;
+  padding: 10px 14px; border-radius: 14px;
+  background: rgba(0,0,0,0.26); border: 1px solid rgba(255,255,255,0.18);
+  color: #fff; outline: none;
+}
+.searchbtn { padding: 10px 18px; }
+.citysub { display: block; font-size: 11px; color: var(--muted); }
+
+/* Monthly Timetable */
+.ttscroll { overflow-x: auto; max-height: 460px; }
+.tttable { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; }
+.tttable th { position: sticky; top: 0; background: var(--deep); padding: 8px 4px; color: var(--gold); }
+.tttable td { padding: 7px 4px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.tttable tr.today { background: color-mix(in srgb, var(--gold) 22%, transparent); font-weight: 700; }
+
+/* Moon */
+.moon-hero { text-align: center; }
+.moonsvg { width: 136px; height: 136px; margin: 8px auto; }
+.moonname { font-size: 22px; font-weight: 700; color: var(--gold); }
+
+/* Fasting */
+.fast-bigcount { font-size: 36px; font-weight: 800; text-align: center; margin: 6px 0; }
+.fast-today-btn { width: 100%; margin-top: 12px; }
+
+/* About */
+.about-hero { text-align: center; }
+.abouttitle { font-size: 26px; font-weight: 700; margin-top: 6px; }
+.about-badges { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.about-rows { display: flex; flex-direction: column; gap: 8px; }
+.about-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: 16px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+}
+.about-check { color: var(--accent); font-weight: 700; }
+.about-rowtext b { display: block; font-size: 13px; }
+.about-rowtext small { display: block; font-size: 11px; color: var(--muted); }
+.credit-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.credit-row:last-child { border-bottom: none; }
+.credit-row a { color: var(--gold); text-decoration: none; }
+
+/* Onboarding */
+.onboard { text-align: center; padding-top: 32px; }
+.onchips { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.onchips span { padding: 6px 14px; border-radius: 99px; background: rgba(255,255,255,0.12); font-size: 13px; }
+.ondots { display: flex; justify-content: center; gap: 8px; margin: 18px 0; }
+.ondots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.28); }
+.ondots i.on { width: 22px; border-radius: 99px; background: var(--gold); }
+.onfeats { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0; }
+.onfeat { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 4px 10px; border-radius: 99px; background: rgba(255,255,255,0.08); }
+.onfeat .moreic { width: 22px; height: 22px; }
+.abouticon { border-radius: 22px; background: rgba(255,255,255,0.12); padding: 12px; display: inline-flex; }
+.mosquedist { font-size: 12px; color: var(--gold); font-weight: 700; }
+  
+
+/* Supplemental: current-app markup classes not in his CSS, styled with his glass variables only */
+.lightpage,.lbody,.home{display:block}
+.mini-hero,.month-hero,.track-hero,.fast-hero,.azkar-hero,.city-hero{text-align:center}
+.month-hero-pills,.q2-locrow{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+.month-today{margin-top:10px}
+.azkar-hero-title{font-size:20px;font-weight:700;margin:8px 0 2px}
+.azkar-list{display:flex;flex-direction:column}
 .center-card{text-align:center}
-.center-card .bigbtn{margin-top:12px}
-.gold-pill{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:var(--gold-soft)}
-.mini-hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;
-  padding:16px;margin-bottom:14px;text-align:center}
-.mini-hero .note{flex:1 1 100%}
+.mak2-top{display:flex;align-items:center;gap:10px}
+.mak2-icon{color:var(--gold);display:inline-flex}
+.mak2-name{font-size:16px;font-weight:700;flex:1}
+.wcard.active{border-color:color-mix(in srgb,var(--gold) 65%,transparent)}
+.qpermit{margin-bottom:12px}
+.pill-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wname{display:flex;align-items:center;gap:10px;flex:1}
+.cityrow,.mosquerow{margin-bottom:8px}
+.moon-circle{display:flex;justify-content:center}
+.small-count{font-size:18px;line-height:1.9}
+.about-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.about-note{margin-bottom:14px}
+.credit2{margin-bottom:14px}
+.credit-label{color:var(--muted)}
+.creditname,.crediturdu{font-weight:700}
+.onhero{text-align:center}
+.onnext{margin-top:12px}
+.installhead{text-align:center;font-weight:700;padding:11px 16px;border-radius:16px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.16)}
+.methodnote{margin-top:10px}
+.herobadge{display:inline-block;padding:2px 12px;border-radius:99px;background:color-mix(in srgb,var(--gold) 22%,transparent);border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);font-size:12px}
+.azkar-ar{font-family:'AzkarArabic',serif}
+.calcell2.hstart{border-color:color-mix(in srgb,var(--gold) 60%,transparent)}
+button{font-family:inherit}
+input{font-family:inherit}
+a{color:var(--gold)}
+.ttcard{padding:10px}
 
-/* --- تسبیح: reference layout --- */
-.tas2-card{text-align:center;padding:22px 16px 18px;border-radius:24px;margin-bottom:6px}
-.tas2-title{margin:0;font-size:23px;line-height:1.7;color:#fff;font-weight:700}
-.tas2-dhikr{color:var(--muted);font-size:20px;line-height:1.9;margin-top:2px}
-.tas2-dhikr.long{font-size:16.5px}
-.tas2-circle{position:relative;width:184px;height:184px;border-radius:50%;margin:16px auto 6px;
-  border:4px solid var(--accent);cursor:pointer;color:#fff;font-family:inherit;
-  background:radial-gradient(circle at top,var(--accent-soft),rgba(0,0,0,.25));
-  box-shadow:0 18px 40px rgba(0,0,0,.35);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
-  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s ease}
-.tas2-circle:active{transform:scale(.94)}
-.tas2-ring{position:absolute;inset:-4px;width:184px;height:184px;pointer-events:none}
-#tas-count{font-size:56px;font-weight:800;line-height:1.15;color:#fff}
-#tas-count.digits-4{font-size:46px}#tas-count.digits-5{font-size:38px}#tas-count.digits-6{font-size:32px}
-.tas2-of{font-size:14px;color:var(--muted);line-height:1.7}
-.tas2-card .tasdone{min-height:30px;color:var(--accent);font-size:14.5px;line-height:1.9}
-.tas2-badges{margin-top:8px}
-.tas2-ghostrow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px}
-
-/* --- قبلہ: reference layout --- */
-.q2-card{text-align:center;padding:22px 16px 18px;border-radius:24px}
-.q2-title{margin:0;font-size:24px;line-height:1.7;color:#fff;font-weight:700}
-.q2-sub{color:var(--muted);font-size:12.5px;line-height:1.7;margin-top:2px;overflow-wrap:anywhere}
-.q2-locrow{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
-.q2-dialwrap{width:min(236px,74vw);height:min(236px,74vw);margin:16px auto 8px}
-.q2-dial{border:3px solid var(--border);
-  background:radial-gradient(circle,rgba(255,255,255,.10),rgba(0,0,0,.22));
-  box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
-.q2-needle{width:6px;margin-left:-3px;top:34px;height:calc(50% - 34px);
-  background:linear-gradient(to bottom,var(--gold) 0%,var(--gold) 100%);border-radius:999px;
-  box-shadow:0 0 10px color-mix(in srgb,var(--gold) 70%,transparent)}
-.q2-dir{color:var(--accent);font-size:17px;font-weight:700;line-height:1.9;margin-top:8px}
-.q2-badges{margin-top:12px}
-.q2-card .qturn{min-height:30px;font-size:15.5px}
-.q2-card .qpermit{margin-top:12px}
-
-/* --- تعارف: نئی ترتیب --- */
-.about-hero{text-align:center;padding:24px 18px 20px;margin-bottom:8px}
-.about-hero .abouticon{width:88px;height:88px;border-radius:24px}
-.about-hero .abouttitle{font-size:30px;line-height:1.6;color:#fff;font-weight:700;margin-top:8px}
-.about-sub{color:var(--muted);font-size:14.5px;line-height:1.9}
-.about-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
-.about-rows{display:flex;flex-direction:column;gap:10px}
-.about-row{display:flex;align-items:center;gap:12px;padding:11px 16px 13px;border-radius:18px;
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.about-check{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-  background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent);font-weight:800;font-size:15px}
-.about-rowtext{display:flex;flex-direction:column;min-width:0}
-.about-rowtext b{color:#fff;font-size:16px;line-height:1.7}
-.about-rowtext small{color:var(--muted);font-size:12.5px;line-height:1.75}
-.about-note{margin:14px 0 4px}
-.credit2{margin-top:14px;padding:8px 18px;border-radius:24px}
-.credit-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:11px 0;border-bottom:1px solid rgba(255,255,255,.10)}
-.credit-row:last-child{border-bottom:0}
-.credit-label{color:var(--muted);font-size:13.5px}
-.credit-row b{color:#fff;font-size:16px}
-.credit-row a{color:var(--gold);font-size:14.5px;overflow-wrap:anywhere;text-align:left}
-
-/* --- کیلنڈر / مہینہ ہیرو --- */
-.month-hero{padding:18px 16px 16px;margin-bottom:14px;text-align:center}
-.month-hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.month-hero-title{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
-.month-big{font-size:27px;font-weight:700;color:#fff;line-height:1.55}
-.roundghost{flex:0 0 46px;width:46px;height:46px;border-radius:50%;border:1px solid var(--border);
-  background:rgba(255,255,255,.10);color:#fff;font-size:24px;line-height:1;cursor:pointer;font-family:inherit;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.roundghost:active{transform:scale(.94)}
-.month-today{margin-top:14px}
-.month-hero-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
-.pill-seg{border-radius:999px;padding:5px;margin-bottom:14px}
-.pill-seg .seg{border-radius:999px}
-.calcard2{padding:16px 12px 14px;border-radius:24px}
-.calcell2{min-height:58px;border-radius:14px;padding:7px 1px 4px;display:flex;flex-direction:column;align-items:center;
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#fff;font-family:inherit}
-.calcell2 .calbig{font-size:17px;font-weight:700;line-height:1.35}
-.calcell2 .calsmall{font-size:11.5px;color:var(--muted);line-height:1.5}
-.calcell2.hstart{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
-.calcell2.hstart .calmon{color:var(--gold);font-size:10.5px;line-height:1.5}
-.calcell2.today{background:var(--accent);border-color:var(--accent);color:var(--bg3);font-weight:700}
-.calcell2.today .calsmall,.calcell2.today .calmon{color:var(--bg3)}
-button.calcell2{cursor:pointer}
-button.calcell2:disabled{opacity:.38;cursor:default}
-.calcell2.fastcell.fasted{background:var(--accent-soft);border-color:var(--accent)}
-.calcell2.fastcell.fasted .calsmall{color:var(--accent)}
-.calcell2.fastcell.today{background:var(--accent);color:var(--bg3)}
-.calcell2.fastcell.today .calsmall{color:var(--bg3)}
-
-/* --- ٹریکر --- */
-.track-hero{padding:20px;margin-bottom:8px}
-.track-big{font-size:38px;font-weight:800;color:var(--accent);line-height:1.35}
-.track-row{width:100%;text-align:right;font-family:inherit;cursor:pointer;color:#fff}
-.week-pills{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
-.week-pill{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 9px;border-radius:16px;
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#fff;font-family:inherit;cursor:pointer}
-.week-pill.on{background:var(--accent-soft);border-color:var(--accent)}
-.week-pill-day{font-size:12.5px;line-height:1.6}
-.week-pill .dots{gap:3px}
-.week-pill .dots i{width:7px;height:7px}
-.week-pill-count{font-size:13px;font-weight:700;color:var(--gold)}
-.week-pill.full .week-pill-count{color:var(--accent)}
-.week-pill small{font-size:10px;color:var(--muted);line-height:1.5;text-align:center}
-
-/* --- مکروہ --- */
-.mak2-card{text-align:center;padding:18px 16px 14px;border-radius:24px}
-.mak2-card.active{border-color:var(--gold);box-shadow:0 0 22px color-mix(in srgb,var(--gold) 30%,transparent)}
-.mak2-top{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.mak2-icon{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-  background:var(--accent-soft);border:1px solid var(--border);color:var(--accent)}
-.mak2-name{font-size:21px;font-weight:700;color:#fff;line-height:1.7}
-.mak2-badges{grid-template-columns:1fr 1fr;margin:14px 0 6px}
-
-/* --- روزہ --- */
-.fast-hero{padding:20px;margin-bottom:14px}
-.fast-bigcount{text-align:center;font-size:42px;font-weight:800;color:var(--accent);line-height:1.35;letter-spacing:.5px}
-.fast-bigcount.small-count{font-size:17px;line-height:1.9;color:#fff}
-.fast-hero .badges{margin-top:16px}
-.fast-today-btn{margin-top:16px}
-
-/* --- چاند --- */
-.moon-hero{text-align:center;padding:24px 18px 18px;margin-bottom:14px}
-.moon-circle{width:210px;height:210px;margin:0 auto 10px;border-radius:50%;
-  border:3px solid var(--border);background:radial-gradient(circle,rgba(255,255,255,.10),rgba(0,0,0,.22));
-  box-shadow:inset 0 0 30px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
-.moon-circle .moonsvg{width:168px;height:168px}
-.moon-hero .moonname{font-size:23px;font-weight:700;color:#fff;line-height:1.7}
-.moon-badges{margin-top:14px}
-
-/* --- اذکار انتخاب / شہر / مساجد --- */
-.azkar-hero{text-align:center;padding:20px 16px 16px;margin-bottom:14px}
-.azkar-hero-title{font-size:24px;font-weight:700;color:#fff;line-height:1.7;margin-top:8px}
-.azkar-period small{color:var(--muted);font-size:12.5px}
-.city-hero .ghostbtn{margin-top:4px}
-.citylist .cityrow,.mosquerow{width:100%;text-align:right;font-family:inherit;color:#fff;text-decoration:none}
-.mosquerow .mosquedist{color:var(--gold);font-weight:700;white-space:nowrap}
-
-/* --- آن بورڈنگ --- */
-.onboard{padding:calc(22px + env(safe-area-inset-top)) 16px 22px;min-height:auto}
-.onhero{margin:14px 0 18px;gap:12px}
-.oncard{min-height:0;border-radius:28px;padding:22px 20px 18px}
-.oncard .onbtns .pillbtn{border-radius:12px;background:rgba(255,255,255,.10)}
-.onfeat{border-radius:999px;padding:4px 12px 7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
-
-@media(max-width:390px){
-  .tas2-circle{width:172px;height:172px}
-  .tas2-ring{width:172px;height:172px}
-  .month-big{font-size:24px}
-  .week-pills{gap:4px}
-  .week-pill-day{font-size:11px}
-}
-
-/* layout fixes from screenshot review */
-.week-pills{grid-template-columns:repeat(7,minmax(0,1fr))}
-.week-pill{min-width:0;overflow:hidden}
-.week-pill .dots i{width:5px;height:5px}
-.week-pill small{white-space:nowrap}
-.ttcard{padding:14px 8px}
-.ttscroll{overflow-x:auto}
-.tttable{width:100%;border-collapse:collapse;font-size:13.5px}
-.tttable th,.tttable td{padding:8px 2px;text-align:center;white-space:nowrap}
-.searchinput{font-size:14px}
+/* PDMS Kalam fit in his layout (sizes/line-height only) */
+html,body{font-family:'MohsinUrdu',serif;line-height:1.9}
+.brand h1{line-height:1.9}
+.brand p{font-size:13px;line-height:1.9}
+.phead h1{line-height:1.9}
+.next-name{line-height:1.9}
+.prayer-name{line-height:1.9}
+.moren{font-size:14px;line-height:1.9}
+.note,.dnote,.small{font-size:13px}
+.tas2-dhikr{font-size:24px;line-height:1.9}
+.tas2-dhikr.long{font-size:19px}
+.azkar-ar{font-family:'AzkarArabic',serif;font-size:28px;line-height:2.05}
+.tab{font-size:12px;line-height:1.8}
+.hbtn,.bigbtn,.pillbtn,.ghostbtn{line-height:1.8}

@@ -35,6 +35,7 @@ const METHODS = [
  {v:5, n:'مصری — 19.5°/17.5°', s:'مصری', sub:'19.5° / 17.5°'},
  {v:13, n:'ترکی (دیانت) — فجر/عشاء 18°/17°', s:'ترکی (دیانت)', sub:'18° / 17°'}
 ];
+const APP_ICON_SVG='<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4M21 5h-4"/></svg>';
 const METHOD_ICON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/><path d="m17.5 3.5.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6Z"/></svg>';
 /* علاقے کا مستند طریقہ: موبائل کے ٹائم زون سے صرف رہنمائی/بیج کے لیے۔
    صارف کا اپنا منتخب طریقہ اس سے کبھی خود نہیں بدلتا۔ */
@@ -360,7 +361,7 @@ function aboutHTML(t){
     ['چار خوبصورت تھیمز','پوری ایپ پر لاگو ہوتی ہیں']
   ];
   const h='<div class="hero-card about-hero">'
-  +'<img src="./icons/icon-192.png" alt="" width="92" height="92" class="abouticon">'
+  +'<div class="abouticon">'+APP_ICON_SVG+'</div>'
   +'<div class="abouttitle">اوقاتِ نماز</div>'
   +'<div class="about-sub">اپنی جگہ کے درست نماز اوقات، اردو میں</div>'
   +'<div class="about-badges"><span class="pill">اصل لوکیشن</span><span class="pill">ہجری تاریخ</span><span class="pill">چار تھیمز</span></div>'
@@ -445,7 +446,7 @@ function onboardingHTML(){
   const s = slides[onboardSlide] || slides[0];
   const last = onboardSlide >= slides.length - 1;
   return '<div class="onboard"><div class="onhero">'
-    +'<img src="./icons/icon-192.png" alt="" width="92" height="92" class="abouticon">'
+    +'<div class="abouticon">'+APP_ICON_SVG+'</div>'
     +'<span class="herobadge">'+s.badge+'</span></div>'
     +'<div class="oncard"><h1>'+s.title+'</h1><p>'+s.text+'</p>'+s.body
     +'<div class="ondots">'+slides.map((x,i)=>'<i class="'+(i===onboardSlide?'on':'')+'"></i>').join('')+'</div>'
