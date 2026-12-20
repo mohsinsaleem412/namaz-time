@@ -267,8 +267,12 @@ function clockText(){
   return pad(h%12||12)+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+' '+(h<12?'AM':'PM');
 }
 function brandRow(){
-  const sub = day ? esc(day.hijri)+' · '+urduDate(dayDateObj()) : '';
-  return '<div class="brandrow"><div class="brand"><h1>اوقاتِ نماز</h1>'+(sub?'<p class="brand-date">'+sub+'</p>':'')+'</div>'
+  // English date is long: two lines (Hijri, then Gregorian) so it never
+  // touches the theme dots. Urdu stays one line. Name/dots do not move.
+  const sub = !day ? '' : (prefs.lang === 'en'
+    ? '<p class="brand-date">'+esc(day.hijri)+'</p><p class="brand-date">'+urduDate(dayDateObj())+'</p>'
+    : '<p class="brand-date">'+esc(day.hijri)+' · '+urduDate(dayDateObj())+'</p>');
+  return '<div class="brandrow"><div class="brand"><h1>اوقاتِ نماز</h1>'+sub+'</div>'
     +'<div class="theme-pills" aria-label="تھیم منتخب کریں">'
     +THEMES.map((x,i)=>'<button type="button" class="theme-dot'+(prefs.theme===i?' active':'')+'" data-theme="'+i+'" title="'+esc(x.name)+'" aria-label="'+esc(x.name)+'" aria-pressed="'+(prefs.theme===i)+'" style="background:'+x.dot+'"></button>').join('')
     +'</div></div>';

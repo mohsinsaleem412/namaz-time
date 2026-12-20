@@ -3,14 +3,14 @@
    date and place, and are labelled as last-saved when shown offline.
    v16: code, styles and fonts are network-first so an update (e.g. a new
    font) reaches phones immediately instead of a stale cached copy being
-   served forever; images/icons stay cache-first. Query strings (?v=34)
+   served forever; images/icons stay cache-first. Query strings (?v=35)
    are ignored when matching the cache so offline still works. */
-const CACHE = 'namaz-time-v34';
+const CACHE = 'namaz-time-v35';
 const SHELL = [
-  './', './index.html', './styles.css?v=34', './app.js?v=34', './manifest.webmanifest',
+  './', './index.html', './styles.css?v=35', './app.js?v=35', './manifest.webmanifest',
   './icons/icon-192.png',
   './fonts/pdms-kalam.woff2',
-  './fonts/pdms-saleem-quranfont.woff2?v=34'
+  './fonts/pdms-saleem-quranfont.woff2?v=35'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
