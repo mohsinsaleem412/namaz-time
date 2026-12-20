@@ -372,7 +372,7 @@ function settingsHTML(){
       +(prefs.method===m.v?'<span class="mcheck" aria-hidden="true">✓</span>':'')+'</button>').join('')+'</div>'
     +'<div class="note methodnote">آپ کے علاقے کے لیے مستند طریقہ: <b>'+esc(recName)+'</b> ★<br>'
     +'اوقات آپ کی اصل جگہ (GPS) پر اسی طریقے کے سرکاری زاویوں سے حساب ہوتے ہیں؛ پاکستان میں کراچی والا مستند ہے۔ طریقہ بدلنے سے اوقات اسی طریقے کے زاویوں سے دوبارہ حساب ہوتے ہیں، اور آپ کا اپنا منتخب طریقہ خود نہیں بدلتا۔</div></div>';
-  h+='<div class="wcard setcard"><div class="cardhead"><h2>زبان</h2><span class="small">Language</span></div>'
+  h+='<div class="wcard setcard"><div class="cardhead"><h2>زبان</h2><span class="small">اردو / English</span></div>'
     +'<div class="twobtns"><button id="lang-ur" class="pillbtn '+(prefs.lang!=='en'?'on':'')+'">اردو</button>'
     +'<button id="lang-en" class="pillbtn '+(prefs.lang==='en'?'on':'')+'">English</button></div></div>';
   h+='<div class="wcard setcard"><div class="cardhead"><h2>گھڑی کا فارمیٹ</h2><span class="small">تمام اوقات پر لاگو</span></div>'
@@ -733,6 +733,10 @@ function angleDiff(a, b){ return ((a - b + 540) % 360) - 180; }
 function compassName(h){
   return ['شمال','شمال مشرق','مشرق','جنوب مشرق','جنوب','جنوب مغرب','مغرب','شمال مغرب'][Math.round(h / 45) % 8];
 }
+function dirName(h){
+  if (prefs.lang !== 'en') return compassName(h);
+  return ['North','North-East','East','South-East','South','South-West','West','North-West'][Math.round(h / 45) % 8];
+}
 function qiblaNeedsPermit(){
   return typeof DeviceOrientationEvent !== 'undefined'
     && typeof DeviceOrientationEvent.requestPermission === 'function'
@@ -755,7 +759,7 @@ function qiblaHTML(t){
   const kaabaSvg = '<svg viewBox="0 0 64 56" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d47c"/><stop offset=".5" stop-color="#d9a93b"/><stop offset="1" stop-color="#a97b1e"/></linearGradient></defs><polygon points="32,3 57,15.5 32,28 7,15.5" fill="#2b2f33"/><polygon points="7,15.5 32,28 32,53 7,40.5" fill="#101214"/><polygon points="32,28 57,15.5 57,40.5 32,53" fill="#1b1e21"/><polygon points="7,21.5 32,34 32,40 7,27.5" fill="url(#kg)"/><polygon points="32,34 57,21.5 57,27.5 32,40" fill="url(#kg)"/><polygon points="7,29.5 32,42 32,43.6 7,31.1" fill="#c99b34" opacity=".85"/><polygon points="32,42 57,29.5 57,31.1 32,43.6" fill="#c99b34" opacity=".85"/><g fill="#7a5a12"><circle cx="15" cy="26.4" r="1.5"/><circle cx="23" cy="30.4" r="1.5"/><circle cx="41" cy="30.4" r="1.5"/><circle cx="49" cy="26.4" r="1.5"/></g><polygon points="43.5,36.5 50.5,33 50.5,44.5 43.5,48" fill="url(#kg)" stroke="#6e5010" stroke-width="1"/><line x1="47" y1="34.7" x2="47" y2="46.2" stroke="#6e5010" stroke-width="1"/><polygon points="32,3 57,15.5 32,28 7,15.5" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg>';
   let h = '<div class="wcard q2-card" id="qibla-card">'
     + '<h2 class="q2-title">قبلہ رُخ</h2>'
-    + '<div class="q2-sub"><span class="num" dir="ltr">' + esc(locLabel) + ' → Makkah Al-Mukarramah (' + Math.round(calc.bearing) + '°)</span></div>'
+    + '<div class="q2-sub"><bdi>' + esc(locLabel) + '</bdi> <span class="num" dir="ltr">→ Makkah Al-Mukarramah (' + Math.round(calc.bearing) + '°)</span></div>'
     + '<div class="q2-locrow"><span class="pill">' + PIN + esc(locLabel) + '</span><span class="pill">' + locNote + '</span></div>'
     + '<div class="qstatus" id="qibla-status">کمپاس تیار ہو رہا ہے…</div>'
     + '<div class="qdialwrap q2-dialwrap"><div class="qpointer" aria-hidden="true"></div>'
@@ -776,7 +780,8 @@ function qiblaHTML(t){
     + '<div class="badge"><span>موجودہ سمت</span><strong class="num" dir="ltr" id="qibla-heading">—</strong></div>'
     + '<div class="badge"><span>مکہ سے فاصلہ</span><strong class="num" dir="ltr">' + Math.round(calc.distance).toLocaleString('en-US') + ' km</strong></div>'
     + '</div>'
-    + '<div class="small center" id="qibla-heading-name">کمپاس کا انتظار</div>';
+    + '<div class="small center" id="qibla-heading-name">کمپاس کا انتظار</div>'
+    + '<div class="qslider"><input type="range" id="qibla-slider" min="0" max="360" step="1" value="0" aria-label="سلائیڈر سے سمت آزمائیں"><div class="note center">سلائیڈر سے سمت آزمائیں</div></div>';
   if (qiblaNeedsPermit() && qiblaPermission !== 'denied') {
     h += '<button class="bigbtn qpermit" id="qibla-permit">کمپاس آن کریں</button>'
       + '<div class="note center">فون کمپاس کی اجازت مانگے گا، اجازت دیں تو ڈائل خود گھومے گا۔</div>';
@@ -802,7 +807,7 @@ function updateQiblaDOM(){
     if (headingEl) headingEl.textContent = '—';
     if (headingName) headingName.textContent = trText('کمپاس کا انتظار');
     if (turn) turn.textContent = trText('شمال سے') + ' ' + qiblaBearing.toFixed(1)
-      + ' ' + trText('درجے') + ' (' + trText(compassName(qiblaBearing)) + ') ' + trText('کی سمت قبلہ ہے۔');
+      + ' ' + trText('درجے') + ' (' + dirName(qiblaBearing) + ') ' + trText('کی سمت قبلہ ہے۔');
     return;
   }
   dial.style.transform = 'rotate(' + (-qiblaHeading).toFixed(1) + 'deg)';
@@ -812,7 +817,7 @@ function updateQiblaDOM(){
   const center = document.getElementById('qibla-center');
   if (center) center.style.transform = 'rotate(' + qiblaHeading.toFixed(1) + 'deg)';
   if (headingEl) headingEl.textContent = Math.round(qiblaHeading) + '°';
-  if (headingName) headingName.textContent = trText(compassName(qiblaHeading));
+  if (headingName) headingName.textContent = dirName(qiblaHeading);
   const diff = angleDiff(qiblaBearing, qiblaHeading);
   const aligned = Math.abs(diff) <= 5;
   if (card) card.classList.toggle('qaligned', aligned);
@@ -1371,6 +1376,8 @@ function bindFeature(){
     calHijriBig = b.dataset.calbig === '1'; render();
   });
   on('cal-today', () => { calYear = null; calMonth = null; render(); });
+  const qSlider = document.getElementById('qibla-slider');
+  if (qSlider) qSlider.oninput = () => { qiblaHeading = +qSlider.value; updateQiblaDOM(); };
   on('qibla-permit', async () => {
     try {
       const res = await DeviceOrientationEvent.requestPermission();
@@ -1470,7 +1477,8 @@ const EN = {
 'کمپاس آن کریں':'Turn on compass','فون کمپاس کی اجازت مانگے گا، اجازت دیں تو ڈائل خود گھومے گا۔':'Your phone will ask for compass permission; allow it and the dial will rotate by itself.',
 'صحیح سمت کے لیے':'For the correct direction','فون کو سیدھا (زمین کے برابر) پکڑ کر آہستہ گھمائیں۔ اوپر والا سنہری نشان فون کی سمت ہے؛ جب کعبہ والا نشان اس کے نیچے آ جائے تو قبلہ اسی سمت ہے۔':'Hold the phone flat (level with the ground) and turn slowly. The golden mark at the top is your phone\u2019s direction; when the Kaaba mark comes under it, that is the Qibla.',
 'سمت ہلتی رہے تو فون کو ہوا میں 8 کی شکل میں چند بار گھمائیں، اس سے کمپاس درست ہو جاتا ہے۔ لوہے، مقناطیس اور بجلی کی تاروں سے دور رہیں۔ موبائل کمپاس کی درستگی محدود ہوتی ہے، اس لیے چند درجے کا فرق آ سکتا ہے۔':'If the direction keeps shaking, move the phone in a figure-8 a few times to calibrate the compass. Stay away from iron, magnets and power lines. Phone compass accuracy is limited, so a few degrees of difference is possible.',
-'شمال مشرق':'North-East','جنوب مشرق':'South-East','جنوب مغرب':'South-West','شمال مغرب':'North-West','شمال':'North','مشرق':'East','جنوب':'South','مغرب':'West',
+'شمال مشرق':'North-East','جنوب مشرق':'South-East','جنوب مغرب':'South-West','شمال مغرب':'North-West','شمال':'North','مشرق':'East','جنوب':'South',
+'شمال کی طرف':'North towards','شمال مشرق کی طرف':'North-East towards','مشرق کی طرف':'East towards','جنوب مشرق کی طرف':'South-East towards','جنوب کی طرف':'South towards','جنوب مغرب کی طرف':'South-West towards','مغرب کی طرف':'West towards','شمال مغرب کی طرف':'North-West towards','سلائیڈر سے سمت آزمائیں':'Try the direction with the slider',
 'درجے':'degrees','کی سمت قبلہ ہے۔':'is the Qibla direction.','شمال سے':'From north,','قبلہ اسی سمت ہے ✓':'Qibla is this way ✓','کمپاس چل رہا ہے':'Compass is working',
 'قبلہ اسی سمت ہے، اسی رخ نماز پڑھیں۔':'Qibla is this way; pray facing this direction.','دائیں طرف':'Turn right','بائیں طرف':'Turn left','درجے مڑیں۔':'degrees.',
 'کمپاس سینسر سے جواب نہیں آیا':'No response from the compass sensor','اس فون میں کمپاس دستیاب نہیں':'Compass is not available on this phone',

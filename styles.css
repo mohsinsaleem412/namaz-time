@@ -595,7 +595,9 @@ body::before {
 .qtick { position: absolute; inset: 8px; display: flex; justify-content: center; pointer-events: none; }
 .qtick i { width: 2px; height: 8px; background: rgba(255,255,255,0.28); }
 .qtick.big i { width: 3px; height: 14px; background: var(--gold); }
-.qcardinal { position: absolute; font-size: 14px; font-weight: 800; color: rgba(255,255,255,0.8); }
+.qcardinal { position: absolute; font-size: 14px; font-weight: 800; color: rgba(255,255,255,0.92); z-index: 6; background: rgba(0,0,0,0.38); padding: 1px 6px; border-radius: 999px; line-height: 1.5; }
+.qslider { margin-top: 12px; }
+.qslider input[type=range] { width: 100%; accent-color: var(--gold); }
 .qn { top: 24px; left: 50%; transform: translateX(-50%); color: var(--gold); }
 .qs { bottom: 24px; left: 50%; transform: translateX(-50%); }
 .qe { right: 24px; top: 50%; transform: translateY(-50%); }
