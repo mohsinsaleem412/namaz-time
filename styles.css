@@ -226,7 +226,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .aboutcard .pillbtn.wide{margin-top:14px}
 
 /* صبح و شام کے اذکار — عربی کے لیے الگ کتابی نسخ فونٹ */
-@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=28') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=28') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'AzkarArabic';src:url('./fonts/pdms-saleem-quranfont.woff2?v=30') format('woff2'),url('./fonts/pdms-saleem-quranfont.ttf?v=30') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 .azkar-periods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
 .azkar-period{min-height:132px;border:1px solid color-mix(in srgb,var(--primary) 16%,#fff);border-radius:24px;background:linear-gradient(145deg,#fff,var(--soft));color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;box-shadow:0 10px 24px rgba(20,45,30,.08);font-size:17px}
 .azkar-period span{font-size:34px;line-height:1.2;color:var(--mid)}
@@ -665,3 +665,614 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--glow)}
   .mores{font-size:11.5px}
   .morechev{font-size:19px}
 }
+
+/* ===== v29 — مکمل UI refinement =====
+   Design goals: calmer surfaces, stronger hierarchy, reliable Urdu readability,
+   consistent radii/spacing, accessible touch targets and compact-screen layouts.
+   Existing theme variables, content and application behaviour are preserved. */
+:root{
+  color-scheme:light;
+  --ui-radius-xl:30px;
+  --ui-radius-lg:24px;
+  --ui-radius-md:18px;
+  --ui-line:rgba(255,255,255,.22);
+  --ui-shadow:0 14px 34px rgba(0,0,0,.16);
+}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{min-width:320px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.nmz{width:100%;max-width:560px;min-height:100dvh;padding-bottom:calc(18px + env(safe-area-inset-bottom));}
+#screen{min-height:calc(100dvh - 112px)}
+button,a{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation;transition:transform .16s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+button:active{transform:translateY(1px) scale(.985)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--glow,var(--accent));outline-offset:3px}
+
+/* Home header and prayer dashboard */
+.home{padding:calc(20px + env(safe-area-inset-top)) 18px 24px;min-height:calc(100dvh - 100px)}
+.titlerow{margin:0 2px 20px;min-height:54px}
+.titlerow h1{font-size:clamp(31px,8vw,39px);line-height:1.55;letter-spacing:-.35px}
+.dpill{min-height:34px;padding:3px 13px 6px;font-size:12.5px;white-space:nowrap}
+.prayerwidget{border-radius:var(--ui-radius-xl);padding:20px 16px 14px;background-color:rgba(var(--tint),.48);border:1px solid rgba(255,255,255,.32);box-shadow:0 18px 42px rgba(var(--tint),.28),inset 0 1px 0 rgba(255,255,255,.38);backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%)}
+.pwtop{align-items:center;gap:12px;padding:0 4px 4px}
+.pwnext{flex:1;min-width:0}
+.herobadge{padding:2px 14px 5px;font-size:13px;line-height:1.7;letter-spacing:.1px}
+.pwname{font-size:clamp(26px,7vw,33px);line-height:1.55;margin-top:7px}
+.pwcount{font-size:14px;line-height:1.8;margin-top:3px}
+.pwcount .num{display:inline-block;font-size:clamp(22px,6vw,28px);line-height:1.35;letter-spacing:.6px}
+.pwtime{font-size:14px;margin-top:5px}
+.pwplace{max-width:46%;padding:9px 0 0 2px;text-align:left}
+.pwcity{font-size:16px;line-height:1.7;white-space:normal;overflow-wrap:anywhere}
+.pwhijri{font-size:13px;line-height:1.75}
+.pwdate{font-size:12px;line-height:1.7}
+.pgrid{gap:8px;margin-top:18px}
+.pcard{min-width:0;min-height:92px;justify-content:center;gap:4px;padding:10px 3px 9px;border-radius:18px;background-color:rgba(255,255,255,.105);border-color:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.pcname{font-size:14px;line-height:1.55}
+.pcicon svg{width:21px;height:21px}
+.pctime{font-size:clamp(11px,3vw,13px);line-height:1.45;white-space:nowrap}
+.pcard.passed{opacity:.78}
+.pcard.hot{background:linear-gradient(150deg,rgba(255,255,255,.30),rgba(var(--tint),.12));border:1.5px solid var(--glow);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 8px 20px rgba(var(--tint),.20),inset 0 1px 0 rgba(255,255,255,.55)}
+.pcard.hot .pcname,.pcard.hot .pctime{color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.45)}
+.pwfoot{margin-top:16px;padding:10px 5px 0;font-size:11.5px;border-top-color:rgba(255,255,255,.19)}
+.hbtns{gap:10px;margin-top:16px}
+.hbtn{min-height:46px;padding:7px 12px 9px;border-radius:16px;font-size:14px;line-height:1.7;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.hbtn.gold{background:var(--glow);color:#17251e;text-shadow:none;border-color:rgba(255,255,255,.5);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.dcard{border-radius:var(--ui-radius-lg);padding:16px 17px 18px;background:rgba(var(--tint),.48);border-color:rgba(255,255,255,.24)}
+.dcard h2{font-size:18px}
+.dnote{font-size:14px;line-height:1.95}
+
+/* Feature-page headers and content surfaces */
+.lightpage{min-height:100dvh}
+.phead{padding:calc(22px + env(safe-area-inset-top)) 18px 28px;min-height:92px}
+.phead h1{font-size:25px;line-height:1.6;padding:0 78px}
+.backpill,.todaypill{min-height:42px;top:calc(18px + env(safe-area-inset-top));padding:5px 13px 7px;font-size:13px;line-height:1.65}
+.backpill{right:14px}
+.todaypill{left:14px;max-width:35%;white-space:normal}
+.lbody{padding:18px 16px calc(30px + env(safe-area-inset-bottom));min-height:calc(100dvh - 92px)}
+.wcard,.wlist{border-radius:var(--ui-radius-lg);border-color:rgba(255,255,255,.28);background-color:rgba(var(--tint),.48);box-shadow:0 12px 28px rgba(var(--tint),.13),inset 0 1px 0 rgba(255,255,255,.22);backdrop-filter:blur(15px) saturate(140%);-webkit-backdrop-filter:blur(15px) saturate(140%)}
+.wcard{padding:17px 16px 18px;margin-bottom:13px}
+.wcard h2,.sechead{font-size:18px;line-height:1.75;color:#fff}
+.cardhead{align-items:center;margin-bottom:12px}
+.note,.small{color:rgba(255,255,255,.91);font-size:13.5px;line-height:1.9}
+.sechead{margin:18px 3px 7px}
+.pillbtn,.bigbtn,.installhead{min-height:44px;line-height:1.7}
+.pillbtn{padding:6px 15px 8px;border-radius:14px;font-size:14px}
+.bigbtn{padding:7px 16px 10px;border-radius:16px;box-shadow:0 9px 22px rgba(var(--tint),.25)}
+.twobtns{gap:9px}
+.radio{min-height:46px;border-radius:14px;padding:7px 14px 9px}
+
+/* Settings: clear grouping and legible selection states */
+.setcard{padding:16px 15px 17px;margin-bottom:13px;border-radius:var(--ui-radius-lg)}
+.setcard h2{font-size:18px}
+.setcard .cardhead{margin-bottom:11px}
+.setcard .note{font-size:13px;line-height:1.9;text-align:right}
+.setcard .pillbtn{min-height:46px;border-radius:14px}
+.methodgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mcard{min-height:106px;padding:11px 5px 10px;border-radius:17px;gap:3px}
+.mname{font-size:14px;line-height:1.6}
+.msub{font-size:10.5px;line-height:1.55;white-space:normal}
+.mbadge{font-size:9.5px;line-height:1.5;padding:2px 5px 3px}
+.themegrid{gap:9px}
+.th{height:88px;border-radius:16px}
+.th.on{outline:2px solid var(--glow);outline-offset:2px}
+
+/* More tools: consistent cards and stable text wrapping */
+.moregrid{gap:10px}
+.morecard{min-height:96px;border-radius:20px;padding:12px 10px;background-color:rgba(var(--tint),.46);border-color:rgba(255,255,255,.28);box-shadow:0 8px 20px rgba(var(--tint),.13),inset 0 1px 0 rgba(255,255,255,.24)}
+.moreic{flex-basis:42px;width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);box-shadow:none}
+.moreic svg{width:22px;height:22px}
+.moren{font-size:14.5px;line-height:1.65}
+.mores{font-size:11.5px;line-height:1.65;color:rgba(255,255,255,.82)}
+.morechev{font-size:19px}
+
+/* Lists, trackers, calendar and utilities */
+.wrow,.weekrow{min-height:48px;padding-top:9px;padding-bottom:10px;color:#fff;border-bottom-color:rgba(255,255,255,.14)}
+.wrow:focus-visible,.weekrow:focus-visible{outline-offset:-3px}
+.weekrow.on{background:rgba(255,255,255,.16)}
+.weekpill{background:rgba(255,255,255,.17);color:#fff}
+.weekpill.full{background:var(--glow);color:var(--primary)}
+.dots i{background:rgba(255,255,255,.28)}
+.dots i.on{background:var(--glow)}
+.monthcard{border-radius:20px;flex-wrap:wrap}
+.monthtitle{font-size:18px}
+.calcard{padding:12px 9px 15px}
+.calgrid{gap:4px}
+.calcell{min-height:58px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff}
+.calcell.today{background:var(--glow);color:var(--primary);box-shadow:none}
+.calcell.hstart{background:rgba(255,255,255,.23)}
+.calhead{border-bottom-color:rgba(255,255,255,.2)}
+.calhead span{color:rgba(255,255,255,.88)}
+.calmon{color:var(--glow)}
+.calcell.today .calmon{color:var(--primary)}
+.notepill{display:block;border-radius:16px;padding:9px 13px 11px;color:#fff;background:rgba(var(--tint),.46);border-color:rgba(255,255,255,.24)}
+.locpill{min-height:44px;border-radius:16px;padding:8px 13px 10px;color:#fff;background:rgba(var(--tint),.48);border-color:rgba(255,255,255,.25);flex-wrap:wrap}
+.ttscroll{border:1px solid rgba(255,255,255,.2)}
+.tttable th{position:sticky;top:0;background:rgba(var(--tint),.9)}
+.tttable td,.tttable th{padding:8px 5px}
+.qdialwrap{width:min(262px,76vw);height:min(262px,76vw)}
+.qstats{gap:7px}
+.qstat{border-radius:15px;background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.22)}
+.qstat small,.qstat span{color:rgba(255,255,255,.88)}
+.qstat b{color:#fff}
+
+/* Dhikr, tasbeeh and informational pages */
+.azkar-list{gap:11px}
+.azkar-card{border-radius:20px;padding:16px 15px 13px;background:rgba(var(--tint),.48);border-color:rgba(255,255,255,.25);box-shadow:0 10px 24px rgba(var(--tint),.16)}
+.azkar-meta{color:#fff}
+.azkar-meta span{background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.25)}
+.azkar-ar{font-size:clamp(25px,7vw,30px);line-height:2.05;color:#fff;text-shadow:none}
+.azkar-ref{color:rgba(255,255,255,.82)}
+.azkar-period{min-height:118px;border-radius:20px}
+.aboutcard{padding:23px 18px 20px}
+.abouticon{width:84px;height:84px;border-radius:23px}
+.abouttitle{font-size:29px;color:#fff}
+.abouttext{font-size:14.5px;line-height:2;color:rgba(255,255,255,.94)}
+.aboutnote{border-radius:15px;padding:10px 13px 12px;color:#fff;background:rgba(255,255,255,.14)}
+.credit{border-radius:20px;text-align:center}
+.creditname,.crediturdu,.contact{color:#fff}
+.contact a{color:var(--glow);overflow-wrap:anywhere}
+
+/* Bottom navigation */
+#nav{gap:5px;margin:14px 16px calc(8px + env(safe-area-inset-bottom));padding:6px;border-radius:22px;background:rgba(var(--tint),.78);border:1px solid rgba(255,255,255,.26);box-shadow:0 12px 30px rgba(var(--tint),.28),inset 0 1px 0 rgba(255,255,255,.2);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
+.tab{min-height:50px;padding:6px 2px 5px;border-radius:16px;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.84)}
+.tab svg{width:20px;height:20px;margin-bottom:2px}
+.tab.on{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.34);color:var(--glow);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+
+/* Compact phones: keep prayer times readable instead of squeezing six columns. */
+@media(max-width:390px){
+  .home{padding-left:13px;padding-right:13px}
+  .prayerwidget{padding:16px 11px 12px}
+  .pwtop{gap:8px}
+  .pwplace{max-width:43%}
+  .pgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .pcard{min-height:82px}
+  .pcname{font-size:14px}
+  .pctime{font-size:13px}
+  .morecard{min-height:92px}
+  .mores{font-size:11px}
+  .lbody{padding-left:12px;padding-right:12px}
+  .methodgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .themegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .th{height:82px}
+  .qstats{grid-template-columns:1fr 1fr}
+  .qstat:last-child{grid-column:1/-1}
+}
+@media(min-width:560px){
+  .nmz{border-radius:30px;overflow:hidden;margin:12px auto;min-height:calc(100dvh - 24px)}
+  #nav{position:sticky}
+}
+@media(hover:hover){
+  .morecard:hover,.pcard:hover,.mcard:hover,.th:hover,.hbtn:hover,.pillbtn:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* ===== v30 — محسن کا اپنا UI انداز پوری ایپ پر =====
+   گہرا radial gradient پس منظر (ہر تھیم کا اپنا)، ہلکا اسلامی جالی
+   نقش، شیشے کے کارڈ rgba(255,255,255,.08) + 1px سرحد + blur،
+   accent منتخب حالتوں پر، gold بیج اوقات پر۔ مسجد وال پیپر نہیں۔ */
+:root{
+  --bg1:#042f2e;--bg2:#064e3b;--bg3:#022c22;--accent:#34d399;--gold:#f59e0b;
+  --card:rgba(255,255,255,.08);--card-strong:rgba(255,255,255,.12);
+  --border:rgba(255,255,255,.14);--text:#f8fafc;--muted:rgba(248,250,252,.78);
+  --accent-soft:color-mix(in srgb,var(--accent) 18%,transparent);
+  --gold-soft:color-mix(in srgb,var(--gold) 18%,transparent);
+}
+html{background:var(--bg3)}
+body{background:transparent;color:var(--text)}
+body::before{content:"";position:fixed;inset:0;z-index:0;
+  background:radial-gradient(circle at top right,var(--bg2),var(--bg1) 48%,var(--bg3) 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l8 22 22 8-22 8-8 22-8-22-22-8 22-8z' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E");
+  background-size:56px 56px}
+.nmz{max-width:480px;background:transparent;color:var(--text);box-shadow:none}
+.nmz.dark{background:transparent}
+.home::before,.onboard::before{display:none!important;background:none!important}
+.home,.phead,.lbody,.onboard{background:transparent}
+.num{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+
+/* شیشے کا مٹیریل — سارے کارڈ ایک جیسے */
+.hero,.hero-card,.prayer-list-card,.plist,.dcard,.morecard,.wcard,.wlist,.azkar-card,.azkar-period,.oncard,
+.notepill,.locpill,.dpill,.backpill,.todaypill,.hbtn,.pillbtn,.radio,.chip,
+.azkar-switch,.segwrap,.arrow,.qstat,.calcell,.onfeat,.aboutnote,.oncredit,.qstatus,.qcenter,
+.mcard,.fastbox,.searchinput,.theme-pills{
+  background-image:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 55%);
+  background-color:var(--card);
+  -webkit-backdrop-filter:blur(16px) saturate(125%);backdrop-filter:blur(16px) saturate(125%);
+  border:1px solid var(--border);
+  box-shadow:0 12px 30px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.14)}
+.wcard,.wlist,.plist,.dcard,.oncard,.prayer-list-card{border-radius:24px}
+.morecard,.azkar-card,.azkar-period{border-radius:20px}
+.note,.small,.streak,.todaylabel,.targetlabel,.tastarget,.mores,.msub,
+.azkar-ref,.qstat small,.qstat span,.wtime,.weekday small,.monthtitle small,
+.calhead span,.herofoot,.pwfoot,.tashead,.citysub{color:var(--muted);text-shadow:none}
+.abouttext,.oncard p,.notepill,.count,.dnote{color:rgba(248,250,252,.94);text-shadow:none}
+.wcard h2,.sechead,.abouttitle,.crediturdu,.tracklabel,.trackcount,.makname,
+.dhikrtext,.todaynum,.monthtitle,.qturn,.oncard h1,.phead h1,.dcard h2{color:#fff;text-shadow:none}
+a{color:var(--gold)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+hr{border-top:1px solid var(--border)}
+
+/* ---- ہوم: برانڈ + تھیم نقطے ---- */
+.home{padding:calc(18px + env(safe-area-inset-top)) 16px 20px;min-height:auto}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.brand{min-width:0}
+.brand h1{margin:0;font-size:27px;line-height:1.6;font-weight:700;color:#fff}
+.brand p{margin:0;font-size:13px;line-height:1.8;color:var(--muted);overflow-wrap:anywhere}
+.theme-pills{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:999px;flex:0 0 auto}
+.theme-dot{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.4);padding:0;cursor:pointer;transition:transform .2s,border-color .2s}
+.theme-dot.active{transform:scale(1.18);border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.45)}
+
+/* ---- ہوم: ہیرو کارڈ ---- */
+.hero-card{position:relative;overflow:hidden;border-radius:28px;padding:20px;
+  background-image:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  box-shadow:0 24px 60px rgba(0,0,0,.35);margin-bottom:16px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;position:relative;z-index:2}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 12px 6px;border-radius:999px;
+  background:var(--accent-soft);border:1px solid var(--border);font-size:13.5px;line-height:1.8;color:var(--text);white-space:nowrap}
+.pill svg{width:15px;height:15px;color:var(--accent)}
+.fresh-pill i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+.clock-pill{font-weight:700;font-size:14px;padding-top:6px;padding-bottom:6px}
+.ring-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:2}
+.next-info{min-width:0}
+.next-label{font-size:15px;line-height:1.8;color:var(--muted)}
+.next-name{font-size:36px;line-height:1.5;color:#fff;font-weight:700}
+.next-count{font-size:29px;font-weight:800;color:var(--accent);line-height:1.35;letter-spacing:.5px}
+.next-count-done{font-size:17px;line-height:1.9;color:var(--accent);font-weight:700}
+.next-time{font-size:15px;font-weight:700;color:var(--gold);line-height:1.6;margin-top:2px}
+.svg-ring{width:112px;height:112px;flex-shrink:0}
+.svg-ring text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;position:relative;z-index:2}
+.badge{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:7px 8px 9px;text-align:center}
+.badge span{display:block;font-size:13px;line-height:1.8;color:var(--muted)}
+.badge strong{font-size:15px;color:var(--gold);font-weight:700}
+.mosque-bg{position:absolute;left:0;right:0;bottom:-4px;width:100%;opacity:.12;pointer-events:none}
+
+/* ---- ہوم: نمازوں کی قطاریں ---- */
+.prayer-list-card{padding:14px;margin-bottom:4px}
+.prayer-list{display:flex;flex-direction:column;gap:10px}
+.prayer-row{display:flex;align-items:center;gap:12px;padding:10px 16px 12px;border-radius:18px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.prayer-row.current{background:var(--accent-soft);border-color:var(--accent);box-shadow:0 0 24px rgba(0,0,0,.18)}
+.prayer-row.passed{opacity:.62}
+.prow-icon{display:inline-flex;line-height:0;color:var(--muted);flex:0 0 auto}
+.prow-icon svg{width:23px;height:23px}
+.prayer-row.current .prow-icon{color:var(--accent)}
+.prow-names{flex:1;min-width:0;display:flex;flex-direction:column}
+.prayer-name{font-size:20px;line-height:1.6;font-weight:700;color:#fff}
+.prayer-sub{font-size:11.5px;line-height:1.4;color:var(--muted);text-align:right}
+.prayer-time{font-size:17px;font-weight:700;color:#fff;white-space:nowrap}
+.prayer-row.current .prayer-time{color:var(--accent)}
+.nextbadge{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);
+  border-radius:999px;padding:0 11px 4px;font-size:12px;line-height:1.8;white-space:nowrap;text-shadow:none}
+.pwfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--border);
+  margin-top:14px;padding:9px 4px 0;font-size:12.5px;line-height:1.85}
+.hbtn{border-radius:16px;color:#fff;min-height:48px}
+.hbtn.gold{background-image:none;background-color:var(--accent);color:var(--bg3);font-weight:700;border-color:transparent;text-shadow:none}
+
+/* ---- نیچے والا بار ---- */
+#nav{gap:6px;margin:14px 12px calc(10px + env(safe-area-inset-bottom));padding:8px;border-radius:24px;
+  background:rgba(10,18,22,.72);border:1px solid var(--border);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  box-shadow:0 20px 45px rgba(0,0,0,.45)}
+.tab{min-height:52px;padding:6px 2px 5px;border-radius:16px;font-size:13px;line-height:1.55;color:var(--muted);text-shadow:none;border:1px solid transparent}
+.tab.on{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:700;box-shadow:none}
+
+/* ---- مزید ---- */
+.phead{padding:calc(20px + env(safe-area-inset-top)) 16px 16px;min-height:0}
+.phead h1{font-size:25px;line-height:1.65}
+.backpill,.todaypill{border-radius:999px;color:#fff;text-shadow:none}
+.todaypill{color:var(--gold)}
+.lbody{padding:6px 16px 26px;min-height:auto}
+.morecard{color:#fff;min-height:96px}
+.moreic{background:var(--accent-soft);color:var(--accent);border:1px solid var(--border);box-shadow:none;border-radius:14px}
+.moren{color:#fff}
+.morechev{color:var(--muted)}
+
+/* ---- منتخب حالتیں: accent ---- */
+.pillbtn,.chip,.seg{color:#fff;text-shadow:none}
+.pillbtn{border-radius:14px}
+.chip{border-radius:999px}
+.pillbtn.on,.setcard .pillbtn.on,.chip.on,.seg.on{
+  background-image:none;background-color:var(--accent-soft);color:#fff;
+  border:1.5px solid var(--accent);font-weight:700;box-shadow:0 0 16px color-mix(in srgb,var(--accent) 35%,transparent)}
+.pillbtn.plus{background:var(--accent-soft);color:var(--accent)}
+.bigbtn,.installhead{background-image:none;background-color:var(--accent);color:var(--bg3);
+  border:1px solid transparent;border-radius:16px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.radio{color:#fff;border-radius:14px}
+.radio i{border-color:rgba(255,255,255,.6)}
+.radio.on{background-color:var(--accent-soft);border-color:var(--accent)}
+.radio.on i{border-color:var(--accent);background:radial-gradient(circle,var(--accent) 0 42%,transparent 46%)}
+.check{border-color:rgba(255,255,255,.55)}
+.check.on{background:var(--accent);border-color:var(--accent);color:var(--bg3)}
+.weekrow,.wrow{color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
+.weekrow.on{background:var(--accent-soft)}
+.weekpill{background:rgba(255,255,255,.14);color:#fff}
+.weekpill.full{background:var(--accent);color:var(--bg3)}
+.dots i{background:rgba(255,255,255,.3)}
+.dots i.on{background:var(--accent)}
+.bar{background:rgba(255,255,255,.16)}
+.bar span{background:var(--accent)}
+.calcell{color:#fff;border-radius:12px;background-color:rgba(255,255,255,.05)}
+.calcell.hstart{background-color:var(--accent-soft)}
+.calcell.today{background:var(--accent);color:var(--bg3);box-shadow:none;font-weight:700}
+.calmon{color:var(--gold);text-shadow:none}
+.calcell.today .calmon{color:var(--bg3)}
+.arrow{color:#fff}
+.seg{color:var(--muted)}
+.mcard{border-radius:17px;color:#fff}
+.mcard.on{background-color:var(--accent-soft);border:1.5px solid var(--accent);
+  box-shadow:0 0 16px color-mix(in srgb,var(--accent) 35%,transparent)}
+.mcard.on .mname,.mcard.on .micon{color:var(--accent);text-shadow:none}
+.mcard.on .msub{color:#fff}
+.mcheck{background:var(--accent);color:var(--bg3);box-shadow:none}
+.mbadge{color:var(--bg3);background:var(--gold);border-color:transparent}
+.mcard.rec{border-color:color-mix(in srgb,var(--gold) 70%,transparent)}
+.setcard .methodnote b{color:var(--gold);text-shadow:none}
+.th{border-radius:16px;border:1px solid var(--border);box-shadow:inset 0 -30px 30px rgba(0,0,0,.35)}
+.th.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),inset 0 -30px 30px rgba(0,0,0,.35)}
+.thactive{color:var(--accent);background:rgba(0,0,0,.45);border-color:var(--accent);text-shadow:none}
+.thname{text-shadow:0 1px 7px rgba(0,0,0,.9)}
+
+/* ---- تسبیح / قبلہ / اذکار / باقی ---- */
+.tapring{background:conic-gradient(var(--accent) calc(var(--p)*1%),rgba(255,255,255,.16) 0)}
+.bead{background:rgba(255,255,255,.28)}
+.bead.on{background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 80%,transparent)}
+.tapin{background:radial-gradient(circle at top,var(--accent-soft),rgba(0,0,0,.25));
+  border:2px solid var(--accent);color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#tas-count{color:#fff;text-shadow:none}
+.dhikrtext{color:#fff;text-shadow:none}
+.tasdone{color:var(--accent);text-shadow:none}
+.tashead,.tasfoot{border-color:var(--border)}
+.todaynum{color:#fff}
+.qdial{border:2px solid var(--border);background:radial-gradient(circle,rgba(255,255,255,.10),rgba(0,0,0,.22));
+  box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
+.qn{color:var(--gold);text-shadow:none}
+.qpointer{border-top-color:var(--gold)}
+.qcardinal{color:#fff}
+.qaligned .qstatus{background:var(--accent);color:var(--bg3)}
+.qstat b{color:#fff}
+.azkar-meta{color:#fff}
+.azkar-meta span,.azkar-badge{background:var(--accent-soft);color:#fff;border:1px solid var(--border)}
+.azkar-ar{color:#fff;text-shadow:none}
+.azkar-ref{border-top:1px solid var(--border)}
+.azkar-period,.azkar-period.evening{color:#fff;text-shadow:none}
+.azkar-period span{color:var(--gold)}
+.azkar-switch{color:#fff}
+.makicon{background:var(--accent-soft);color:var(--accent);box-shadow:none}
+.maktime{color:var(--gold);text-shadow:none}
+.makbadge{background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);text-shadow:none}
+.citynow{color:#fff}
+.citynow svg,.cityrow svg,.mosquerow svg{color:var(--accent)}
+.searchinput{background-color:rgba(0,0,0,.2);border:1px solid var(--border);color:#fff;border-radius:16px;box-shadow:none}
+.searchinput::placeholder{color:rgba(248,250,252,.6)}
+.searchinput:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.tttable{color:#fff}
+.tttable th{color:var(--gold);border-bottom:1px solid var(--border);background:transparent}
+.tttable td{border-bottom:1px solid rgba(255,255,255,.1)}
+.tttable tr.today td{background:var(--accent-soft);color:var(--accent)}
+.fastbox{border-radius:18px}
+.fastbox small{color:var(--muted)}
+.fastbox b{color:var(--gold)}
+.fastcount{color:#fff}
+.fastcount .num{color:var(--accent)}
+.fastcell.fasted{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.fastcell.fasted .calsmall{color:var(--accent)}
+.fastcell.today{background:var(--accent);color:var(--bg3)}
+.fastcell.today.fasted .calsmall{color:var(--bg3)}
+.moonname{color:#fff}
+.mosquedist{color:var(--gold)}
+.aboutnote{color:#fff;text-shadow:none}
+.creditname,.contact{color:rgba(248,250,252,.92)}
+.contact a{color:var(--gold);text-shadow:none}
+.abouticon{box-shadow:0 0 0 2px var(--border),0 14px 30px rgba(0,0,0,.35)}
+.onchips span{background:var(--accent-soft);color:#fff;border:1px solid var(--border)}
+.onfeat{color:#fff}
+.ondots i{background:rgba(255,255,255,.35)}
+.ondots i.on{background:var(--accent)}
+.herobadge{border:1px solid var(--border);background:var(--accent-soft);color:var(--accent);text-shadow:none}
+.dpill{color:#fff}
+.dpill svg{color:var(--accent)}
+.fresh i{background:var(--accent)}
+
+@media(max-width:390px){
+  .brand h1{font-size:24px}
+  .brand p{font-size:12px}
+  .next-name{font-size:32px}
+  .next-count{font-size:25px}
+  .svg-ring{width:100px;height:100px}
+  .hero-card{padding:16px}
+  .pill{padding:3px 9px 6px;font-size:12.5px}
+  .clock-pill{font-size:13px}
+  .methodgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .themegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* v30 fixes: fixed nav (reference), no gold outline leaks */
+.nmz{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+#nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  width:min(456px,calc(100% - 24px));margin:0;z-index:50}
+.th.on{outline:none}
+.mcard.on.rec{border-color:var(--accent)}
+
+/* ===== v30 layout redesign (reference components, not just colour) ===== */
+.ghostbtn{background:rgba(255,255,255,.10);border:1px solid var(--border);color:#fff;
+  padding:7px 16px 10px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:14.5px;line-height:1.8;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .12s,background .18s}
+.ghostbtn:active{transform:scale(.96)}
+.ghostbtn.wide{width:100%;margin-top:10px}
+.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.smallpill{border-radius:999px;padding:4px 15px 8px;font-size:14px;min-height:42px}
+.center-card{text-align:center}
+.center-card .bigbtn{margin-top:12px}
+.gold-pill{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:var(--gold-soft)}
+.mini-hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;
+  padding:16px;margin-bottom:14px;text-align:center}
+.mini-hero .note{flex:1 1 100%}
+
+/* --- تسبیح: reference layout --- */
+.tas2-card{text-align:center;padding:22px 16px 18px;border-radius:24px;margin-bottom:6px}
+.tas2-title{margin:0;font-size:23px;line-height:1.7;color:#fff;font-weight:700}
+.tas2-dhikr{color:var(--muted);font-size:20px;line-height:1.9;margin-top:2px}
+.tas2-dhikr.long{font-size:16.5px}
+.tas2-circle{position:relative;width:184px;height:184px;border-radius:50%;margin:16px auto 6px;
+  border:4px solid var(--accent);cursor:pointer;color:#fff;font-family:inherit;
+  background:radial-gradient(circle at top,var(--accent-soft),rgba(0,0,0,.25));
+  box-shadow:0 18px 40px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s ease}
+.tas2-circle:active{transform:scale(.94)}
+.tas2-ring{position:absolute;inset:-4px;width:184px;height:184px;pointer-events:none}
+#tas-count{font-size:56px;font-weight:800;line-height:1.15;color:#fff}
+#tas-count.digits-4{font-size:46px}#tas-count.digits-5{font-size:38px}#tas-count.digits-6{font-size:32px}
+.tas2-of{font-size:14px;color:var(--muted);line-height:1.7}
+.tas2-card .tasdone{min-height:30px;color:var(--accent);font-size:14.5px;line-height:1.9}
+.tas2-badges{margin-top:8px}
+.tas2-ghostrow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+/* --- قبلہ: reference layout --- */
+.q2-card{text-align:center;padding:22px 16px 18px;border-radius:24px}
+.q2-title{margin:0;font-size:24px;line-height:1.7;color:#fff;font-weight:700}
+.q2-sub{color:var(--muted);font-size:12.5px;line-height:1.7;margin-top:2px;overflow-wrap:anywhere}
+.q2-locrow{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
+.q2-dialwrap{width:min(236px,74vw);height:min(236px,74vw);margin:16px auto 8px}
+.q2-dial{border:3px solid var(--border);
+  background:radial-gradient(circle,rgba(255,255,255,.10),rgba(0,0,0,.22));
+  box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
+.q2-needle{width:6px;margin-left:-3px;top:34px;height:calc(50% - 34px);
+  background:linear-gradient(to bottom,var(--gold) 0%,var(--gold) 100%);border-radius:999px;
+  box-shadow:0 0 10px color-mix(in srgb,var(--gold) 70%,transparent)}
+.q2-dir{color:var(--accent);font-size:17px;font-weight:700;line-height:1.9;margin-top:8px}
+.q2-badges{margin-top:12px}
+.q2-card .qturn{min-height:30px;font-size:15.5px}
+.q2-card .qpermit{margin-top:12px}
+
+/* --- تعارف: نئی ترتیب --- */
+.about-hero{text-align:center;padding:24px 18px 20px;margin-bottom:8px}
+.about-hero .abouticon{width:88px;height:88px;border-radius:24px}
+.about-hero .abouttitle{font-size:30px;line-height:1.6;color:#fff;font-weight:700;margin-top:8px}
+.about-sub{color:var(--muted);font-size:14.5px;line-height:1.9}
+.about-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.about-rows{display:flex;flex-direction:column;gap:10px}
+.about-row{display:flex;align-items:center;gap:12px;padding:11px 16px 13px;border-radius:18px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.about-check{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent);font-weight:800;font-size:15px}
+.about-rowtext{display:flex;flex-direction:column;min-width:0}
+.about-rowtext b{color:#fff;font-size:16px;line-height:1.7}
+.about-rowtext small{color:var(--muted);font-size:12.5px;line-height:1.75}
+.about-note{margin:14px 0 4px}
+.credit2{margin-top:14px;padding:8px 18px;border-radius:24px}
+.credit-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 0;border-bottom:1px solid rgba(255,255,255,.10)}
+.credit-row:last-child{border-bottom:0}
+.credit-label{color:var(--muted);font-size:13.5px}
+.credit-row b{color:#fff;font-size:16px}
+.credit-row a{color:var(--gold);font-size:14.5px;overflow-wrap:anywhere;text-align:left}
+
+/* --- کیلنڈر / مہینہ ہیرو --- */
+.month-hero{padding:18px 16px 16px;margin-bottom:14px;text-align:center}
+.month-hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.month-hero-title{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.month-big{font-size:27px;font-weight:700;color:#fff;line-height:1.55}
+.roundghost{flex:0 0 46px;width:46px;height:46px;border-radius:50%;border:1px solid var(--border);
+  background:rgba(255,255,255,.10);color:#fff;font-size:24px;line-height:1;cursor:pointer;font-family:inherit;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.roundghost:active{transform:scale(.94)}
+.month-today{margin-top:14px}
+.month-hero-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill-seg{border-radius:999px;padding:5px;margin-bottom:14px}
+.pill-seg .seg{border-radius:999px}
+.calcard2{padding:16px 12px 14px;border-radius:24px}
+.calcell2{min-height:58px;border-radius:14px;padding:7px 1px 4px;display:flex;flex-direction:column;align-items:center;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#fff;font-family:inherit}
+.calcell2 .calbig{font-size:17px;font-weight:700;line-height:1.35}
+.calcell2 .calsmall{font-size:11.5px;color:var(--muted);line-height:1.5}
+.calcell2.hstart{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.calcell2.hstart .calmon{color:var(--gold);font-size:10.5px;line-height:1.5}
+.calcell2.today{background:var(--accent);border-color:var(--accent);color:var(--bg3);font-weight:700}
+.calcell2.today .calsmall,.calcell2.today .calmon{color:var(--bg3)}
+button.calcell2{cursor:pointer}
+button.calcell2:disabled{opacity:.38;cursor:default}
+.calcell2.fastcell.fasted{background:var(--accent-soft);border-color:var(--accent)}
+.calcell2.fastcell.fasted .calsmall{color:var(--accent)}
+.calcell2.fastcell.today{background:var(--accent);color:var(--bg3)}
+.calcell2.fastcell.today .calsmall{color:var(--bg3)}
+
+/* --- ٹریکر --- */
+.track-hero{padding:20px;margin-bottom:8px}
+.track-big{font-size:38px;font-weight:800;color:var(--accent);line-height:1.35}
+.track-row{width:100%;text-align:right;font-family:inherit;cursor:pointer;color:#fff}
+.week-pills{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.week-pill{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 9px;border-radius:16px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#fff;font-family:inherit;cursor:pointer}
+.week-pill.on{background:var(--accent-soft);border-color:var(--accent)}
+.week-pill-day{font-size:12.5px;line-height:1.6}
+.week-pill .dots{gap:3px}
+.week-pill .dots i{width:7px;height:7px}
+.week-pill-count{font-size:13px;font-weight:700;color:var(--gold)}
+.week-pill.full .week-pill-count{color:var(--accent)}
+.week-pill small{font-size:10px;color:var(--muted);line-height:1.5;text-align:center}
+
+/* --- مکروہ --- */
+.mak2-card{text-align:center;padding:18px 16px 14px;border-radius:24px}
+.mak2-card.active{border-color:var(--gold);box-shadow:0 0 22px color-mix(in srgb,var(--gold) 30%,transparent)}
+.mak2-top{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.mak2-icon{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--accent-soft);border:1px solid var(--border);color:var(--accent)}
+.mak2-name{font-size:21px;font-weight:700;color:#fff;line-height:1.7}
+.mak2-badges{grid-template-columns:1fr 1fr;margin:14px 0 6px}
+
+/* --- روزہ --- */
+.fast-hero{padding:20px;margin-bottom:14px}
+.fast-bigcount{text-align:center;font-size:42px;font-weight:800;color:var(--accent);line-height:1.35;letter-spacing:.5px}
+.fast-bigcount.small-count{font-size:17px;line-height:1.9;color:#fff}
+.fast-hero .badges{margin-top:16px}
+.fast-today-btn{margin-top:16px}
+
+/* --- چاند --- */
+.moon-hero{text-align:center;padding:24px 18px 18px;margin-bottom:14px}
+.moon-circle{width:210px;height:210px;margin:0 auto 10px;border-radius:50%;
+  border:3px solid var(--border);background:radial-gradient(circle,rgba(255,255,255,.10),rgba(0,0,0,.22));
+  box-shadow:inset 0 0 30px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.moon-circle .moonsvg{width:168px;height:168px}
+.moon-hero .moonname{font-size:23px;font-weight:700;color:#fff;line-height:1.7}
+.moon-badges{margin-top:14px}
+
+/* --- اذکار انتخاب / شہر / مساجد --- */
+.azkar-hero{text-align:center;padding:20px 16px 16px;margin-bottom:14px}
+.azkar-hero-title{font-size:24px;font-weight:700;color:#fff;line-height:1.7;margin-top:8px}
+.azkar-period small{color:var(--muted);font-size:12.5px}
+.city-hero .ghostbtn{margin-top:4px}
+.citylist .cityrow,.mosquerow{width:100%;text-align:right;font-family:inherit;color:#fff;text-decoration:none}
+.mosquerow .mosquedist{color:var(--gold);font-weight:700;white-space:nowrap}
+
+/* --- آن بورڈنگ --- */
+.onboard{padding:calc(22px + env(safe-area-inset-top)) 16px 22px;min-height:auto}
+.onhero{margin:14px 0 18px;gap:12px}
+.oncard{min-height:0;border-radius:28px;padding:22px 20px 18px}
+.oncard .onbtns .pillbtn{border-radius:12px;background:rgba(255,255,255,.10)}
+.onfeat{border-radius:999px;padding:4px 12px 7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+
+@media(max-width:390px){
+  .tas2-circle{width:172px;height:172px}
+  .tas2-ring{width:172px;height:172px}
+  .month-big{font-size:24px}
+  .week-pills{gap:4px}
+  .week-pill-day{font-size:11px}
+}
+
+/* layout fixes from screenshot review */
+.week-pills{grid-template-columns:repeat(7,minmax(0,1fr))}
+.week-pill{min-width:0;overflow:hidden}
+.week-pill .dots i{width:5px;height:5px}
+.week-pill small{white-space:nowrap}
+.ttcard{padding:14px 8px}
+.ttscroll{overflow-x:auto}
+.tttable{width:100%;border-collapse:collapse;font-size:13.5px}
+.tttable th,.tttable td{padding:8px 2px;text-align:center;white-space:nowrap}
+.searchinput{font-size:14px}
