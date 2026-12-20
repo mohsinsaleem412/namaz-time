@@ -51,7 +51,7 @@ function recommendedMethod(){
   return 3;                                                  // باقی دنیا: مسلم ورلڈ لیگ
 }
 const NAMES = {Fajr:'فجر', Sunrise:'طلوعِ آفتاب', Dhuhr:'ظہر', Asr:'عصر', Maghrib:'مغرب', Isha:'عشاء'};
-const FALLBACK = {lat:30.34, lon:73.39, label:'پاکپتن', source:'fallback'};
+const FALLBACK = {lat:30.34, lon:73.39, label:'پاکپتن', labelUr:'پاکپتن', labelEn:'Pakpattan', source:'fallback'};
 const MORE_TAB = 'مزید';  // نئے سیکشن کا نام — محسن کے چننے پر صرف یہی بدلیں
 const ICONS = [
  '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>',
@@ -128,6 +128,43 @@ async function fetchDay(loc, offset){
   };
 }
 
+/* جگہ کا اصل نام: GPS پر Nominatim سے شہر/قصبے کا نام (اردو + انگریزی)،
+   لوکیشن کے ساتھ محفوظ، تاکہ آف لائن بھی رہے۔ ناکامی پر میری لوکیشن۔ */
+function placeLabel(loc){
+  if (!loc) return 'لوکیشن';
+  if (prefs.lang === 'en') return loc.labelEn || loc.label || 'My Location';
+  return loc.labelUr || loc.label || 'میری لوکیشن';
+}
+async function reverseName(lat, lon, lang){
+  const u = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10'
+    + '&lat=' + lat + '&lon=' + lon + '&accept-language=' + lang;
+  const r = await fetch(u, {headers:{'Accept':'application/json'}});
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const j = await r.json(); const a = j.address || {};
+  return a.city || a.town || a.village || a.municipality || a.county
+    || a.state_district || j.name || '';
+}
+let placeResolving = false;
+async function resolvePlaceName(){
+  const loc = locationNow;
+  if (!loc || loc.source !== 'gps' || loc.labelUr || placeResolving) return;
+  placeResolving = true;
+  try {
+    const [ur, en] = await Promise.all([
+      reverseName(loc.lat, loc.lon, 'ur').catch(() => ''),
+      reverseName(loc.lat, loc.lon, 'en').catch(() => '')
+    ]);
+    if ((ur || en) && locationNow && locationNow.source === 'gps'
+        && locationNow.lat === loc.lat && locationNow.lon === loc.lon) {
+      locationNow.labelUr = ur || en;
+      locationNow.labelEn = en || ur;
+      locationNow.label = locationNow.labelUr;
+      try { localStorage.setItem('namaz-location', JSON.stringify(locationNow)); } catch(e){}
+      render();
+    }
+  } catch(e){} finally { placeResolving = false; }
+}
+
 async function loadTimes(){
   if (!locationNow) { status = 'need-location'; render(); return; }
   status = 'loading'; statusNote = ''; tomorrowFajr = null; render();
@@ -148,7 +185,7 @@ async function loadTimes(){
     if (cache && cache.day) {
       day = cache.day; status = 'offline-cache';
       statusNote = 'انٹرنیٹ نہیں ملا، اس لیے آخری محفوظ اوقات دکھا رہا ہوں۔ تاریخ: '
-        + esc(day.readable || day.forDate) + ' · جگہ: ' + esc((cache.location && cache.location.label) || '');
+        + esc(day.readable || day.forDate) + ' · جگہ: ' + esc(placeLabel(cache.location));
     } else {
       day = null; status = 'error';
       statusNote = 'اوقات نہیں آ سکے۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔';
@@ -168,7 +205,7 @@ function requestLocation(){
       label:'میری لوکیشن', source:'gps', accuracy:Math.round(p.coords.accuracy || 0)};
     try{ localStorage.setItem('namaz-location', JSON.stringify(locationNow));
          localStorage.removeItem('namaz-city'); }catch(e){}
-    statusNote = ''; loadTimes();
+    statusNote = ''; loadTimes(); resolvePlaceName();
   }, () => {
     locationNow = FALLBACK;
     loadTimes().then(() => {
@@ -230,10 +267,8 @@ function clockText(){
   return pad(h%12||12)+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+' '+(h<12?'AM':'PM');
 }
 function brandRow(){
-  const sub = day
-    ? esc(locationNow?locationNow.label:'لوکیشن')+' · '+esc(day.hijri)+' · '+urduDate(dayDateObj())
-    : esc(locationNow?locationNow.label:'اوقاتِ نماز');
-  return '<div class="brandrow"><div class="brand"><h1>اوقاتِ نماز</h1><p>'+sub+'</p></div>'
+  const sub = day ? esc(day.hijri)+' · '+urduDate(dayDateObj()) : '';
+  return '<div class="brandrow"><div class="brand"><h1>اوقاتِ نماز</h1>'+(sub?'<p class="brand-date">'+sub+'</p>':'')+'</div>'
     +'<div class="theme-pills" aria-label="تھیم منتخب کریں">'
     +THEMES.map((x,i)=>'<button type="button" class="theme-dot'+(prefs.theme===i?' active':'')+'" data-theme="'+i+'" title="'+esc(x.name)+'" aria-label="'+esc(x.name)+'" aria-pressed="'+(prefs.theme===i)+'" style="background:'+x.dot+'"></button>').join('')
     +'</div></div>';
@@ -280,7 +315,7 @@ function homeHTML(t){
   const CIRC=314.16;
   const ringOff=(CIRC-(CIRC*pct/100)).toFixed(1);
   h+='<div class="hero-card">'
-    +'<div class="hero-top"><span class="pill place-pill">'+PIN+esc(locationNow?locationNow.label:'لوکیشن')+'</span>'
+    +'<div class="hero-top"><span class="pill place-pill">'+PIN+esc(placeLabel(locationNow))+'</span>'
     +'<span class="pill fresh-pill"><i></i>'+(status==='offline-cache'?'محفوظ اوقات':'تازہ اوقات')+'</span>'
     +'<span class="pill num clock-pill" dir="ltr" id="live-clock">'+clockText()+'</span></div>'
     +'<div class="ring-wrap"><div class="next-info"><div class="next-label">اگلی نماز</div>'
@@ -650,7 +685,7 @@ function makruhHTML(t){
   }
   const nowM=new Date().getHours()*60+new Date().getMinutes();
   const sun='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.5 4.5l1.8 1.8M17.7 17.7l1.8 1.8M19.5 4.5l-1.8 1.8M6.3 17.7l-1.8 1.8"/></svg>';
-  let h='<div class="hero-card mini-hero"><span class="pill">'+PIN+esc(locationNow?locationNow.label:'')+'</span>'
+  let h='<div class="hero-card mini-hero"><span class="pill">'+PIN+esc(placeLabel(locationNow))+'</span>'
     +'<span class="pill">'+urduDate(dayDateObj())+' • '+esc(day.hijri)+'</span></div>';
   h+=makruhWindows(day.times).map(w=>{
     const active=nowM>=minutesOf(w.from)&&nowM<minutesOf(w.to);
@@ -705,7 +740,7 @@ function qiblaHTML(t){
   const calc = qiblaCalc(loc);
   qiblaBearing = calc.bearing;
   const isGps = !!(locationNow && locationNow.source === 'gps');
-  const locLabel = isGps ? 'میری لوکیشن' : loc.label;
+  const locLabel = placeLabel(loc);
   const locNote = isGps ? 'GPS سے لی گئی جگہ'
     : (loc.source === 'city' ? 'منتخب شہر سے حساب ہے' : 'لوکیشن نہیں ملی، اسی جگہ سے حساب ہے');
   let ticks = '';
@@ -883,13 +918,32 @@ function azkarTextHTML(text){
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
     .replace(/۝/g,'<span class="ayah-end" aria-hidden="true">۝</span>');
 }
+/* ذکر 4: تینوں قل الگ الگ بکس میں۔ متن اصل سٹرنگ کو سورت کی حد سے
+   کاٹ کر ہی دکھایا جاتا ہے — جوڑنے پر اصل متن حرف بہ حرف وہی رہتا ہے۔ */
+const QUL_NAMES = ['سورۃ الاخلاص','سورۃ الفلق','سورۃ الناس'];
+function qulParts(text){
+  const sep = ' \u0642\u064f\u0644\u06e1 \u0627\u064e\u0639\u064f\u0648\u06e1\u0630\u064f';
+  const i1 = text.indexOf(sep), i2 = text.indexOf(sep, i1 + 1);
+  if (i1 < 0 || i2 < 0) return [text];
+  return [text.slice(0, i1), text.slice(i1 + 1, i2), text.slice(i2 + 1)];
+}
+function azkarBodyHTML(z, i, morning){
+  const text = z[morning ? 'm' : 'e'];
+  if (i !== 3) return '<div class="azkar-ar" lang="ar" dir="rtl">' + azkarTextHTML(text) + '</div>';
+  return qulParts(text).map((part, j) =>
+    '<div class="qul-box"><div class="qul-head"><b>' + QUL_NAMES[j] + '</b>'
+    + '<span class="pill gold-pill">3 مرتبہ</span></div>'
+    + '<div class="azkar-ar" lang="ar" dir="rtl">' + azkarTextHTML(part) + '</div>'
+    + '<div class="azkar-ref">' + z.ref + '</div></div>'
+  ).join('');
+}
 function azkarHTML(){
  if(!azkarPeriod){
   const h='<div class="hero-card azkar-hero"><span class="pill gold-pill">مسنون اذکار</span><div class="azkar-hero-title">صبح و شام کے اذکار</div><p class="small center">آپ کس وقت کے اذکار پڑھنا چاہتے ہیں؟</p></div><div class="azkar-periods"><button class="azkar-period morning" data-azkar-period="morning"><span>☀</span><b>صبح کے اذکار</b><small>'+AZKAR.length+' ذکر</small></button><button class="azkar-period evening" data-azkar-period="evening"><span>☾</span><b>شام کے اذکار</b><small>'+AZKAR.length+' ذکر</small></button></div>';
   return featureShell('صبح و شام کے اذکار',h);
  }
  const morning=azkarPeriod==='morning', title=morning?'صبح کے اذکار':'شام کے اذکار';
- const h='<div class="azkar-toprow end"><button class="azkar-switch" data-azkar-change>وقت تبدیل کریں</button></div><div class="azkar-list">'+AZKAR.map((z,i)=>'<article class="azkar-card"><div class="azkar-meta"><b>ذکر نمبر '+(i+1)+'</b><span>'+z.count+'</span></div><div class="azkar-ar" lang="ar" dir="rtl">'+azkarTextHTML(z[morning?'m':'e'])+'</div><div class="azkar-ref">'+z.ref+'</div></article>').join('')+'</div>';
+ const h='<div class="azkar-toprow end"><button class="azkar-switch" data-azkar-change>وقت تبدیل کریں</button></div><div class="azkar-list">'+AZKAR.map((z,i)=>'<article class="azkar-card"><div class="azkar-meta"><b>ذکر نمبر '+(i+1)+'</b><span>'+z.count+'</span></div>'+azkarBodyHTML(z,i,morning)+(i===3?'':'<div class="azkar-ref">'+z.ref+'</div>')+'</article>').join('')+'</div>';
  return featureShell(title,h);
 }
 
@@ -923,7 +977,7 @@ function locIsCity(){ return !!(locationNow && locationNow.source === 'city'); }
 function locDesc(){
   const loc = currentLoc();
   if (loc.source === 'city') return 'منتخب شہر';
-  if (loc.source === 'gps') return 'میری لوکیشن';
+  if (loc.source === 'gps') return 'GPS سے لی گئی جگہ';
   return 'لوکیشن نہیں ملی، پاکپتن سے حساب';
 }
 
@@ -931,7 +985,7 @@ function locDesc(){
 let cityQuery = '', cityResults = null, cityState = 'idle'; // idle|loading|done|error
 function cityHTML(){
   const loc = currentLoc();
-  let h = '<div class="hero-card mini-hero city-hero"><span class="pill">' + PIN + esc(loc.label)
+  let h = '<div class="hero-card mini-hero city-hero"><span class="pill">' + PIN + esc(placeLabel(loc))
     + (loc.country ? '، ' + esc(loc.country) : '') + '</span>'
     + '<span class="pill">' + locDesc() + '</span>'
     + '<div class="note center">اوقات اسی جگہ کے مقامی وقت کے مطابق ہیں، طریقہ: ' + esc(methodName())
@@ -1007,9 +1061,9 @@ function timetableHTML(){
   let h = '<div class="hero-card month-hero">'
     + '<div class="month-hero-top"><button class="roundghost" dir="ltr" data-tt="-1" aria-label="پچھلا مہینہ">›</button>'
     + '<div class="month-hero-title"><div class="month-big">' + GREG_MONTHS[ttMonth] + ' <span class="num">' + ttYear + '</span></div>'
-    + '<span class="pill gold-pill">' + esc(loc.label) + ' کے اوقات</span></div>'
+    + '<span class="pill gold-pill">' + esc(placeLabel(loc)) + ' کے اوقات</span></div>'
     + '<button class="roundghost" dir="ltr" data-tt="1" aria-label="اگلا مہینہ">‹</button></div>'
-    + '<div class="month-hero-pills"><span class="pill">' + PIN + esc(loc.label) + '</span>'
+    + '<div class="month-hero-pills"><span class="pill">' + PIN + esc(placeLabel(loc)) + '</span>'
     + '<span class="pill">' + esc(methodName()) + ' · ' + schoolName() + '</span></div></div>';
   if (ttState === 'loading' || ttState === 'idle') {
     h += '<div class="wcard"><div class="note center">پورے مہینے کے اوقات لائے جا رہے ہیں…</div></div>';
@@ -1026,7 +1080,7 @@ function timetableHTML(){
         + Object.keys(NAMES).map(k => '<td class="num" dir="ltr">' + esc(fmt12(r.times[k])) + '</td>').join('')
         + '</tr>').join('')
       + '</tbody></table></div>'
-      + '<div class="note center">آج کی قطار نمایاں ہے۔ اوقات ' + esc(loc.label)
+      + '<div class="note center">آج کی قطار نمایاں ہے۔ اوقات ' + esc(placeLabel(loc))
       + ' کے مقامی وقت کے مطابق ہیں۔</div>'
       + '<button class="bigbtn" id="tt-download">تصویر محفوظ کریں (PNG)</button></div>';
   }
@@ -1097,7 +1151,7 @@ function downloadTimetablePNG(){
   x.font = '700 46px "PDMS Kalam", sans-serif';
   x.fillText(trText('اوقاتِ نماز') + ' — ' + trText(GREG_MONTHS[ttMonth]) + ' ' + ttYear, W/2, 66);
   x.font = '30px "PDMS Kalam", sans-serif'; x.globalAlpha = .92;
-  x.fillText(trText(loc.label) + ' · ' + trText(methodName()) + ' · ' + trText(schoolName()), W/2, 116);
+  x.fillText(placeLabel(loc) + ' · ' + trText(methodName()) + ' · ' + trText(schoolName()), W/2, 116);
   x.globalAlpha = 1;
   const colW = W / cols.length, todayK = dateKey(new Date());
   const drawRow = (cells, y, bold, highlight) => {
@@ -1139,7 +1193,7 @@ function fastingHTML(){
     else if (now < maghrib) { label = 'افطاری میں باقی'; target = maghrib; targetTime = day.times.Maghrib; }
     else if (tomorrowSehri) { label = 'کل سحری ختم ہونے میں باقی'; target = timeToday(tomorrowSehri, 1); targetTime = tomorrowSehri; }
     h += '<div class="hero-card fast-hero">'
-      + '<div class="hero-top"><span class="pill">' + PIN + esc(loc.label) + '</span>'
+      + '<div class="hero-top"><span class="pill">' + PIN + esc(placeLabel(loc)) + '</span>'
       + '<span class="pill">' + urduDate(now) + (day.hijri ? ' · ' + esc(day.hijri) : '') + '</span></div>'
       + (target ? '<div class="next-label center">' + label + '</div>'
           + '<div class="fast-bigcount num" dir="ltr" id="fast-countdown" data-countdown-to="'
@@ -1418,7 +1472,7 @@ const EN = {
 'کمپاس سینسر سے جواب نہیں آیا':'No response from the compass sensor','اس فون میں کمپاس دستیاب نہیں':'Compass is not available on this phone',
 'کمپاس کی اجازت نہیں ملی، درجوں سے سمت دیکھیں':'Compass permission denied; use the degrees','کمپاس کے لیے اجازت چاہیے':'Compass permission needed',
 'آپ کس وقت کے اذکار پڑھنا چاہتے ہیں؟':'Which adhkar would you like to read?','صبح کے اذکار':'Morning Adhkar','شام کے اذکار':'Evening Adhkar','وقت تبدیل کریں':'Change time',
-'ذکر نمبر':'Dhikr','3 مرتبہ (تینوں سورتیں)':'3 times (all three surahs)','مرتبہ':'times','ذکر':'adhkar',
+'ذکر نمبر':'Dhikr','سورۃ الاخلاص':'Surah Al-Ikhlas','سورۃ الفلق':'Surah Al-Falaq','سورۃ الناس':'Surah An-Nas','3 مرتبہ':'3 times','3 مرتبہ (تینوں سورتیں)':'3 times (all three surahs)','مرتبہ':'times','ذکر':'adhkar',
 'منتخب شہر':'Selected city','لوکیشن نہیں ملی، پاکپتن سے حساب':'Location not found; calculated from Pakpattan','پاکپتن':'Pakpattan',
 'اوقات اسی جگہ کے مقامی وقت کے مطابق ہیں، طریقہ:':'Times follow this place\u2019s local time. Method:','شہر بدلنے سے اوقات اس شہر کے ہو جائیں گے۔':'Changing the city will show that city\u2019s times.',
 'شہر تلاش کریں':'Search City','انگریزی یا اردو نام':'English or Urdu name','مثلاً Lahore، Makkah، لاہور':'e.g. Lahore, Makkah','تلاش':'Search',
@@ -1556,4 +1610,4 @@ if ('serviceWorker' in navigator) {
 
 /* First run: use remembered location if there is one, otherwise ask on screen
    (a clear button is better than a surprise permission popup). */
-if (locationNow) loadTimes(); else { status = 'need-location'; render(); }
+if (locationNow) { loadTimes(); resolvePlaceName(); } else { status = 'need-location'; render(); }
